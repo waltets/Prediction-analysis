@@ -1,324 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ABEKO Football Dashboard</title>
-
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MR ABEKO YENUSU PREDICTIONS</title>
+<meta name="description" content="Live scores, finished matches, next matches and AI predictions.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080f1d;color:#fff;font-family:Arial,sans-serif}
-header{background:#14233a;padding:22px;border-bottom:2px solid #e8aa36}
-header h1{color:#e8aa36;margin:0}
-header p{color:#a9b9ce}
-main{max-width:1100px;margin:auto;padding:15px}
-.panel{background:#14233a;padding:15px;border-radius:10px;margin-bottom:15px}
-input{width:100%;padding:13px;background:#0a1425;border:1px solid #354862;color:white;border-radius:7px;margin:5px 0 12px}
-button{background:#203651;color:white;border:1px solid #405775;padding:12px;border-radius:7px;margin:3px;cursor:pointer}
-button.active{background:#e8aa36;color:#111}
-.tabs{display:flex;overflow-x:auto;margin-bottom:15px}
-.tabs button{white-space:nowrap}
-#matches{margin-top:15px}
-.match{background:#14233a;border:1px solid #30445e;border-radius:10px;padding:16px;margin-bottom:12px}
-.league{font-size:12px;color:#aabbd0;margin-bottom:15px}
-.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}
-.team img{width:38px;height:38px;object-fit:contain}
-.team-name{font-size:13px;margin-top:7px}
-.score{font-size:23px;font-weight:bold;color:#e8aa36}
-.info{text-align:center;font-size:12px;color:#aabbd0;margin-top:15px}
-.badge{display:inline-block;padding:6px;background:#174536;color:#35e3a4;border-radius:5px;margin-top:7px}
-.title{color:#e8aa36}
-#status{color:#35e3a4}
-.empty{text-align:center;padding:30px;background:#14233a;border-radius:10px;color:#aabbd0}
-footer{text-align:center;color:#8294a9;padding:30px}
-</style>
-</head>
-
-<body>
-
-<header>
-<h1>ABEKO FOOTBALL</h1>
-<p>Professional Football Data Dashboard</p>
-</header>
-
-<main>
-
-<div class="panel">
-<h3>API CONNECTION</h3>
-<input id="apiKey" type="password" placeholder="Enter your API-Football key">
-<button onclick="saveKey()">CONNECT API</button>
-<p id="status">NOT CONNECTED</p>
-<p id="updated">Last update: --</p>
-</div>
-
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#07130d;color:#fff}
+header{padding:20px;background:linear-gradient(135deg,#052e16,#14532d);text-align:center}
+h1{margin:0;color:#facc15;font-size:24px}header p{color:#d1fae5}
+.tabs{display:flex;gap:8px;padding:12px;position:sticky;top:0;background:#07130d}
+button{flex:1;padding:12px;border:0;border-radius:10px;background:#1f2937;color:#fff;font-weight:bold}
+button.on{background:#facc15;color:#000}
+select{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10px}
+.card{background:#111827;margin:12px;padding:15px;border-radius:14px;border:1px solid #14532d}
+.league{color:#facc15;font-size:12px;font-weight:bold}
+.teams{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-weight:bold}
+.score{font-size:24px;color:#4ade80}.meta{color:#9ca3af;font-size:13px}
+.pick{background:#052e16;padding:10px;border-radius:10px;margin-top:10px;color:#bbf7d0}
+</style></head><body>
+<header><h1>MR ABEKO YENUSU</h1><p>Live scores • Finished • Next matches • AI Predictions</p></header>
 <div class="tabs">
-<button class="active" onclick="changeMode('today',this)">TODAY</button>
-<button onclick="changeMode('live',this)">LIVE</button>
-<button onclick="changeMode('finished',this)">FINISHED</button>
-<button onclick="changeMode('next',this)">UPCOMING</button>
-<button onclick="changeMode('tomorrow',this)">TOMORROW</button>
+<button id="bToday" class="on" onclick="setTab('today')">Today</button>
+<button id="bLive" onclick="setTab('live')">Live</button>
+<button id="bAi" onclick="setTab('ai')">AI Picks</button>
 </div>
-
-<input id="search" placeholder="Search team or league..." oninput="searchMatches()">
-
-<h3 class="title" id="heading">Today's Matches</h3>
-
-<div id="matches">
-<div class="empty">Connect your API key to load real football data.</div>
-</div>
-
-</main>
-
-<footer>
-ABEKO FOOTBALL DASHBOARD<br>
-Powered by API-Football
-</footer>
-
+<select id="league" onchange="load()">
+<option value="eng.1">Premier League</option><option value="esp.1">La Liga</option>
+<option value="ita.1">Serie A</option><option value="ger.1">Bundesliga</option>
+<option value="fra.1">Ligue 1</option><option value="ksa.1">Saudi Pro League</option>
+<option value="uefa.champions">Champions League</option>
+</select>
+<div id="app"><div class="card">Loading real matches...</div></div>
 <script>
-
-const API="https://v3.football.api-sports.io";
-
-let currentMode="today";
-let allMatches=[];
-
-const labels={
-today:"Today's Matches",
-live:"Live Matches",
-finished:"Finished Matches",
-next:"Upcoming Matches",
-tomorrow:"Tomorrow's Matches"
-};
-
-function saveKey(){
-const key=document.getElementById("apiKey").value.trim();
-
-if(!key){
-alert("Enter your API key");
-return;
+let tab='today',matches=[];
+function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+document.getElementById('b'+t[0].toUpperCase()+t.slice(1)).classList.add('on');render()}
+function formScore(team){
+ let r=team.records?.[0]?.summary||'';let p=r.split('-').map(Number);
+ if(p.length<3||p.some(isNaN))return 1;
+ let games=p[0]+p[1]+p[2];return games?((p[0]*3+p[1])/games):1;
 }
-
-localStorage.setItem("abeko_api_key",key);
-loadMatches(currentMode);
+function aiPick(m){
+ let c=m.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away');
+ let hs=formScore(h)+0.25,as=formScore(a),total=hs+as;
+ let hp=Math.round(hs/total*70),ap=Math.round(as/total*70),dp=100-hp-ap;
+ let best=hp>=ap&&hp>=dp?h.team.displayName+' Win':ap>=dp?a.team.displayName+' Win':'Draw';
+ let conf=Math.max(hp,ap,dp);
+ return {best,conf,hp,dp,ap};
 }
-
-function getDate(offset=0){
-
-const date=new Date();
-
-date.setDate(date.getDate()+offset);
-
-const parts=new Intl.DateTimeFormat("en-CA",{
-timeZone:"Africa/Kampala",
-year:"numeric",
-month:"2-digit",
-day:"2-digit"
-}).formatToParts(date);
-
-const values={};
-parts.forEach(p=>values[p.type]=p.value);
-
-return `${values.year}-${values.month}-${values.day}`;
+async function load(){
+ document.getElementById('app').innerHTML='<div class="card">Loading...</div>';
+ let d=new Date(),date=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ let league=document.getElementById('league').value;
+ try{
+  let r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard?dates=${date}`);
+  let j=await r.json();matches=j.events||[];render();
+ }catch(e){document.getElementById('app').innerHTML='<div class="card">Network error. Refresh.</div>'}
 }
-
-function changeMode(mode,button){
-
-currentMode=mode;
-
-document.querySelectorAll(".tabs button")
-.forEach(b=>b.classList.remove("active"));
-
-button.classList.add("active");
-
-document.getElementById("heading").textContent=labels[mode];
-
-loadMatches(mode);
+function render(){
+ let list=matches;
+ if(tab=='live')list=matches.filter(m=>m.status.type.state=='in');
+ if(tab=='ai')list=matches.filter(m=>m.status.type.state=='pre');
+ if(!list.length){document.getElementById('app').innerHTML='<div class="card">No matches here today. Try another league.</div>';return}
+ document.getElementById('app').innerHTML=list.map(m=>{
+  let c=m.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away');
+  let p=aiPick(m),time=new Date(m.date).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  return `<div class="card"><div class="league">${m.league?.name||''}</div>
+  <div class="teams"><span>${h.team.displayName}</span><span class="score">${h.score} - ${a.score}</span><span>${a.team.displayName}</span></div>
+  <div class="meta">${m.status.type.description} • ${time}</div>
+  ${tab=='ai'?`<div class="pick">🤖 AI Pick: <b>${p.best}</b><br>Confidence: ${p.conf}%<br>1: ${p.hp}% &nbsp; X: ${p.dp}% &nbsp; 2: ${p.ap}%</div>`:''}
+  </div>`}).join('');
 }
-
-async function loadMatches(mode){
-
-const key=localStorage.getItem("abeko_api_key");
-
-if(!key){
-document.getElementById("status").textContent="API KEY REQUIRED";
-return;
-}
-
-const box=document.getElementById("matches");
-
-box.innerHTML='<div class="empty">Loading real football data...</div>';
-
-document.getElementById("status").textContent="CONNECTING...";
-
-let params=new URLSearchParams({
-timezone:"Africa/Kampala"
-});
-
-switch(mode){
-
-case "live":
-params.set("live","all");
-break;
-
-case "today":
-params.set("date",getDate());
-break;
-
-case "finished":
-params.set("date",getDate());
-params.set("status","FT");
-break;
-
-case "tomorrow":
-params.set("date",getDate(1));
-break;
-
-case "next":
-params.set("next","20");
-break;
-
-}
-
-try{
-
-const response=await fetch(`${API}/fixtures?${params}`,{
-headers:{"x-apisports-key":key}
-});
-
-const data=await response.json();
-
-if(!response.ok || data.errors?.length){
-throw new Error(JSON.stringify(data.errors||data));
-}
-
-allMatches=data.response||[];
-
-document.getElementById("status").textContent="CONNECTED ✓";
-
-document.getElementById("updated").textContent=
-"Last update: "+new Date().toLocaleTimeString();
-
-renderMatches(allMatches);
-
-}catch(error){
-
-document.getElementById("status").textContent="CONNECTION ERROR";
-
-box.innerHTML=`
-<div class="empty">
-<h3>Unable to retrieve data</h3>
-<p>${escapeHTML(error.message)}</p>
-<button onclick="loadMatches(currentMode)">RETRY</button>
-</div>`;
-
-}
-
-}
-
-function escapeHTML(value){
-
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-}[c]));
-
-}
-
-function renderMatches(matches){
-
-const box=document.getElementById("matches");
-
-if(!matches.length){
-box.innerHTML='<div class="empty">No matches found.</div>';
-return;
-}
-
-box.innerHTML=matches.map(m=>{
-
-const home=m.teams.home;
-const away=m.teams.away;
-const status=m.fixture.status;
-
-const live=["1H","2H","HT","ET","BT","P"].includes(status.short);
-
-const finished=["FT","AET","PEN"].includes(status.short);
-
-const score=m.goals.home!==null && m.goals.away!==null
-?`${m.goals.home} : ${m.goals.away}`:"- : -";
-
-const date=new Date(m.fixture.date).toLocaleString("en-UG",{
-timeZone:"Africa/Kampala",
-dateStyle:"medium",
-timeStyle:"short"
-});
-
-let badge=status.long;
-
-if(live) badge=`LIVE ${status.elapsed||""}'`;
-if(finished) badge="FULL TIME";
-
-return `
-<div class="match">
-
-<div class="league">
-${escapeHTML(m.league.name)} · ${escapeHTML(m.league.country)}
-</div>
-
-<div class="teams">
-
-<div class="team">
-<img src="${escapeHTML(home.logo)}" alt="">
-<div class="team-name">${escapeHTML(home.name)}</div>
-</div>
-
-<div class="score">${score}</div>
-
-<div class="team">
-<img src="${escapeHTML(away.logo)}" alt="">
-<div class="team-name">${escapeHTML(away.name)}</div>
-</div>
-
-</div>
-
-<div class="info">
-${date}<br>
-<span class="badge">${escapeHTML(badge)}</span>
-</div>
-
-</div>`;
-
-}).join("");
-
-}
-
-function searchMatches(){
-
-const q=document.getElementById("search").value.toLowerCase();
-
-renderMatches(allMatches.filter(m=>
-m.teams.home.name.toLowerCase().includes(q)||
-m.teams.away.name.toLowerCase().includes(q)||
-m.league.name.toLowerCase().includes(q)
-));
-
-}
-
-document.getElementById("apiKey").value=
-localStorage.getItem("abeko_api_key")||"";
-
-if(localStorage.getItem("abeko_api_key")){
-loadMatches("today");
-}
-
-setInterval(()=>{
-if(currentMode==="live"&&localStorage.getItem("abeko_api_key")){
-loadMatches("live");
-}
-},60000);
-
-</script>
-
-</body>
-</html>
+load();setInterval(load,60000);
+</script></body></html>
