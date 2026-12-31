@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction Analysis AI - Real Live Scores</title>
+<style>
+body{font-family:Arial;background:#0b0f0c;color:white;padding:15px;margin:0}
+h1{text-align:center;color:#00c853}
+.card{background:#161d18;padding:15px;margin:12px 0;border-radius:15px;border:1px solid #26332a}
+.live{color:red;font-weight:bold}
+.score{font-size:24px;font-weight:bold;color:#00c853}
+.small{color:#94a3b8;font-size:13px}
+button{width:100%;background:#00c853;border:none;padding:13px;border-radius:10px;font-weight:bold}
+.pick{color:#00c853;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>⚽ Prediction Analysis AI</h1>
+<p style="text-align:center" class="small">Real live scores from API-Football</p>
+<button onclick="loadLive()">🔄 Refresh Live Scores</button>
+<div id="list"><p>Loading real matches...</p></div>
+
+<script>
+const API_KEY = "7c6315b537ab26a59a1949c4323d971a";
+
+async function loadLive(){
+  document.getElementById("list").innerHTML = "<p>Loading...</p>";
+  try{
+    let res = await fetch("https://v3.football.api-sports.io/fixtures?live=all", {
+      headers: {"x-apisports-key": API_KEY}
+    });
+    let data = await res.json();
+    console.log(data);
+
+    if(data.errors && Object.keys(data.errors).length){
+      document.getElementById("list").innerHTML = "<p>API Error: " + JSON.stringify(data.errors) + "</p>";
+      return;
+    }
+
+    let matches = data.response;
+    if(!matches.length){
+      document.getElementById("list").innerHTML = "<p>No live matches right now. Try during match time.</p>";
+      return;
+    }
+
+    let html = "";
+    matches.slice(0,30).forEach(function(m){
+      let home=m.teams.home.name, away=m.teams.away.name;
+      let hs=m.goals.home ?? 0, as=m.goals.away ?? 0;
+      let min=m.fixture.status.elapsed ?? "";
+      let league=m.league.name+" - "+m.league.country;
+
+      // Simple AI: based on current score and minute
+      let pick="Draw / Tight game";
+      if(hs>as) pick=home+" to win";
+      if(as>hs) pick=away+" to win";
+      if(hs+as>=2) pick="Over 2.5 Goals likely";
+      if(min>75 && hs==as) pick="Draw likely";
+
+      html += `
+      <div class="card">
+        <p class="small">${league} <span class="live">● LIVE ${min}'</span></p>
+        <p>${home} <span class="score">${hs} - ${as}</span> ${away}</p>
+        <p class="pick">🤖 AI: ${pick}</p>
+      </div>`;
+    });
+    document.getElementById("list").innerHTML = html;
+
+  }catch(e){
+    document.getElementById("list").innerHTML = "<p>Network error: "+e.message+"</p>";
+  }
+}
+loadLive();
+</script>
+</body>
+</html>
