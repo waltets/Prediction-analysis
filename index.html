@@ -13,6 +13,7 @@ body{margin:0;font-family:Arial;background:#050505;color:#fff}header{padding:18p
 <button onclick="setMode('fin')">Finished</button>
 <button onclick="setMode('hist')">History</button>
 <button onclick="alert('Browser menu, Add to Home screen')">📲 Install</button>
+<button onclick="ownerLogin()">🔑 Owner</button>
 </div>
 <div>
 <button onclick="setOdd(0)">All Matches</button>
@@ -25,11 +26,17 @@ body{margin:0;font-family:Arial;background:#050505;color:#fff}header{padding:18p
 </div>
 <div id="app">Loading world matches...</div></div>
 <script>
-const WA="256752077397",PP=3000,VP=5000,NL=String.fromCharCode(10);
+const WA="256752077397",PP=3000,VP=5000,NL=String.fromCharCode(10),OWNER_PIN="4826";
 const LG="eng.1 eng.2 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 fra.1 fra.2 ned.1 por.1 tur.1 bel.1 sco.1 aut.1 sui.1 den.1 nor.1 swe.1 pol.1 cze.1 cro.1 gre.1 uefa.champions uefa.europa uefa.europa.conf usa.1 mex.1 bra.1 arg.1 jpn.1 kor.1 aus.1 rsa.1 egy.1 mar.1 sau.1".split(" ");
-let all=[],mode="day",dayOff=0,oddT=0,slip="",curPlan="premium";
+let all=[],mode="day",dayOff=0,oddT=0,slip="",curPlan="premium",isOwner=sessionStorage.getItem("owner")=="1";
 const ds=d=>d.toISOString().slice(0,10).replaceAll("-","");
 const dayStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return ds(d)};
+function ownerLogin(){
+if(isOwner){isOwner=false;sessionStorage.removeItem("owner");alert("Owner locked");render();return}
+let pin=prompt("Enter Owner PIN");
+if(pin==OWNER_PIN){isOwner=true;sessionStorage.setItem("owner","1");alert("Welcome WALTERS, all picks unlocked")}else alert("Wrong PIN");
+render();
+}
 function str(t){let p=(t.records?.[0]?.summary||"0-0-0").split("-").map(Number),g=p[0]+p[1]+p[2];return g?(p[0]*3+p[1])/(g*3)*100:50}
 function poi(k,x){let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-x)*Math.pow(x,k)/f}
 function ai(h,a){
@@ -95,16 +102,16 @@ if(d[2].picks.length)localStorage.setItem(k,JSON.stringify(d));
 function histHTML(){
 let keys=Object.keys(localStorage).filter(k=>k.startsWith("hist_")).sort().reverse(),won=0,fin=0;
 if(!keys.length)return '<div class="card">History starts today.</div>';
-let h=keys.map(k=>{let d=JSON.parse(localStorage.getItem(k));return '<div class="card"><h3>'+k.slice(5)+'</h3>'+[2,4,10].map(t=>'<p><b>Odd '+t+'</b> • '+d[t].total+'<br>'+d[t].picks.map(p=>{let m=all.find(x=>x.id==p.id);if(!m||m.state!="post")return t==2?p.home+" vs "+p.away+"<br>"+p.tip+" ("+p.odd+") • Pending":p.home+" vs "+p.away+"<br>🔒 Locked until finished";fin++;let w=check(p.tip,m.hs,m.as);if(w)won++;return p.home+" vs "+p.away+"<br>"+p.tip+" ("+p.odd+") • "+(w?"Won":"Lost")+" "+m.hs+"-"+m.as}).join("<br>")+'</p>').join("")+'</div>'}).join("");
+let h=keys.map(k=>{let d=JSON.parse(localStorage.getItem(k));return '<div class="card"><h3>'+k.slice(5)+'</h3>'+[2,4,10].map(t=>'<p><b>Odd '+t+'</b> • '+d[t].total+'<br>'+d[t].picks.map(p=>{let m=all.find(x=>x.id==p.id);if(!m||m.state!="post")return t==2||isOwner?p.home+" vs "+p.away+"<br>"+p.tip+" ("+p.odd+") • Pending":p.home+" vs "+p.away+"<br>🔒 Locked until finished";fin++;let w=check(p.tip,m.hs,m.as);if(w)won++;return p.home+" vs "+p.away+"<br>"+p.tip+" ("+p.odd+") • "+(w?"Won":"Lost")+" "+m.hs+"-"+m.as}).join("<br>")+'</p>').join("")+'</div>'}).join("");
 return '<div class="card"><div class="total">📊 Accuracy: '+(fin?Math.round(won/fin*100)+"% ("+won+"/"+fin+")":"No finished picks yet")+'</div></div>'+h;
 }
 function render(){
 if(!all.length){app.innerHTML="Loading world matches...";return}
 if(mode=="hist"){app.innerHTML=histHTML();return}
 if(oddT){
-let label=dayOff?"Tomorrow":"Today",a=getSlip(oddT,dayStr(dayOff)),locked=oddT>2,pr=oddT<=4?PP:VP;curPlan=oddT<=4?"premium":"vip";
+let label=dayOff?"Tomorrow":"Today",a=getSlip(oddT,dayStr(dayOff)),locked=oddT>2&&!isOwner,pr=oddT<=4?PP:VP;curPlan=oddT<=4?"premium":"vip";
 slip=locked?"🔥 MR ABEKO YENUSU PREDICTIONS"+NL+label+" "+curPlan.toUpperCase()+" Odd "+oddT+" ready. Total "+a.total+NL+"Pay WhatsApp: 0752077397":"🔥 MR ABEKO YENUSU PREDICTIONS"+NL+label+" Odd "+oddT+" • Total "+a.total+NL+NL+a.picks.map((p,i)=>(i+1)+". "+p.m.home+" vs "+p.m.away+NL+p.c.name+" ("+p.c.odd+")").join(NL+NL)+NL+NL+"Premium/VIP: 0752077397";
-app.innerHTML='<div class="card"><div class="total">📅 '+label+' • Odd '+oddT+' • Total '+a.total+'</div><small>'+a.picks.length+' different games • One safe market per game</small><br><button class="share" onclick="shareSlip()">Share Slip</button><button onclick="copySlip()">Copy Picks</button>'+(locked?'<p>🔒 Locked. Pay UGX '+pr.toLocaleString()+' via WhatsApp, send screenshot, receive picks.</p><button class="pay" onclick="pay()">Pay via WhatsApp</button>':"")+'</div>'+(a.picks.length?a.picks.map(p=>card(p.m,p.c,locked)).join(""):'<div class="card">No games yet.</div>');
+app.innerHTML='<div class="card"><div class="total">📅 '+label+' • Odd '+oddT+' • Total '+a.total+(isOwner?" • 🔑 Owner":"")+'</div><small>'+a.picks.length+' different games • One safe market per game</small><br><button class="share" onclick="shareSlip()">Share Slip</button><button onclick="copySlip()">Copy Picks</button>'+(locked?'<p>🔒 Locked. Pay UGX '+pr.toLocaleString()+' via WhatsApp, send screenshot, receive picks.</p><button class="pay" onclick="pay()">Pay via WhatsApp</button>':"")+'</div>'+(a.picks.length?a.picks.map(p=>card(p.m,p.c,locked)).join(""):'<div class="card">No games yet.</div>');
 return;
 }
 let s=q.value.toLowerCase();
