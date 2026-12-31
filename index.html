@@ -1,10 +1,11 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251b">
 <title>MR ABEKO YENUSU PREDICTIONS</title>
 <style>
 body{margin:0;font-family:Arial;background:#050505;color:#fff}
 header{padding:20px;text-align:center;background:#10251b;border-bottom:3px solid #f5b301}
 h1{color:#f5b301;margin:0;font-size:24px}.wrap{max-width:850px;margin:auto;padding:14px}
-input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b4a3a;background:#142e22;color:#fff}
+input,select{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b4a3a;background:#142e22;color:#fff;margin-top:10px}
 button{background:#1b3528;color:#fff;border:0;padding:11px 15px;border-radius:25px;font-weight:bold;margin:12px 4px 0 0}
 button.active{background:#f5b301;color:#111}
 .card{background:linear-gradient(145deg,#233d2e,#1a3024);border:1px solid #355744;border-radius:28px;padding:18px;margin:16px 0;box-shadow:0 8px 25px #0008}
@@ -13,42 +14,43 @@ button.active{background:#f5b301;color:#111}
 .time{color:#c7d2ca;font-weight:bold}
 .teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:24px 0}
 .team{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:bold}
-.team.away{justify-content:flex-end;text-align:right}
-.team img{width:46px;height:46px;object-fit:contain}
+.team.away{justify-content:flex-end;text-align:right}.team img{width:46px;height:46px;object-fit:contain}
 .vs{color:#93a69a;font-weight:bold}
 .bottom{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid #ffffff22;padding-top:16px;text-align:center}
 .bottom small{color:#9fb2a6;display:block;margin-bottom:7px}
-.pickname{color:#65e6a8;font-size:19px;font-weight:bold}
-.status{color:#c7d2ca}.score{font-size:19px;font-weight:bold}.odds{color:#ffb300;font-size:22px;font-weight:bold}
+.pickname{color:#65e6a8;font-size:19px;font-weight:bold}.status{color:#c7d2ca}
+.score{font-size:19px;font-weight:bold}.odds{color:#ffb300;font-size:22px;font-weight:bold}
 details{margin-top:16px}summary{color:#f5b301;font-weight:bold;cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .m{background:#10251b;padding:10px;border-radius:9px;font-size:14px;line-height:1.5}.m.best{border:2px solid #f5b301}
 .sec{color:#f5b301;font-weight:bold;margin-top:16px}.odd{color:#65e6a8;font-weight:bold}
 .pick{background:#10251b;padding:12px;border-radius:10px;line-height:1.7;margin-top:8px}
-.total{font-size:20px;color:#f5b301}.lock{filter:blur(6px)}
+.total{font-size:20px;color:#f5b301}.lock{filter:blur(7px);user-select:none}
 .pay{width:100%;background:#38e07a;color:#07111f;font-size:17px}
+.share{background:#f5b301;color:#111}.copy{background:#2c4a39}
 .won{color:#65e6a8;font-weight:bold}.lost{color:#ff5b5b;font-weight:bold}.pending{color:#f5b301;font-weight:bold}
 @media(max-width:600px){.team{font-size:16px}.team img{width:36px;height:36px}.pickname{font-size:16px}}
 </style></head>
 <body><header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>WALTERS THE MASTER OF PICKS</p></header>
-<div class="wrap"><input id="q" placeholder="Search team or league..." oninput="render()">
+<div class="wrap">
+<input id="q" placeholder="Search team or league..." oninput="render()">
+<select id="leagueFilter" onchange="render()"><option value="">All Leagues</option></select>
 <div>
 <button data-v="today" onclick="go('today')">Today</button>
 <button data-v="tomorrow" onclick="go('tomorrow')">Tomorrow</button>
 <button data-v="live" onclick="go('live')">🔴 Live</button>
 <button data-v="finished" onclick="go('finished')">Finished</button>
-<button data-v="odd2" onclick="go('odd2')">Odd 2 Single</button>
-<button data-v="odd4" onclick="go('odd4')">Odd 4</button>
-<button data-v="odd10" onclick="go('odd10')">Odd 10</button>
+<button data-v="odd2" onclick="go('odd2')">Odd 2 Free</button>
+<button data-v="odd4" onclick="go('odd4')">⭐ Odd 4 Premium</button>
+<button data-v="odd10" onclick="go('odd10')">👑 Odd 10 VIP</button>
 <button data-v="history" onclick="go('history')">History Results</button>
-<button data-v="premium" onclick="go('premium')">⭐ Premium</button>
-<button data-v="vip" onclick="go('vip')">👑 VIP</button>
+<button onclick="installApp()">📲 Install App</button>
 </div>
 <div id="app">Loading world matches...</div></div>
 <script>
 const CONFIG={whatsapp:"256752077397",premiumPrice:3000,vipPrice:5000};
 const LEAGUES="eng.1 eng.2 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 fra.1 fra.2 ned.1 por.1 por.2 tur.1 bel.1 sco.1 aut.1 sui.1 den.1 nor.1 swe.1 pol.1 cze.1 cro.1 gre.1 isr.1 uefa.champions uefa.europa uefa.europa.conf usa.1 mex.1 bra.1 arg.1 chi.1 col.1 jpn.1 kor.1 aus.1 rsa.1 egy.1 mar.1 sau.1".split(" ");
-let view="today",matches=[],allMatches=[];
+let view="today",matches=[],allMatches=[],currentSlip="";
 function go(v){view=v;render()}
 function ds(d){return d.toISOString().slice(0,10).replaceAll("-","")}
 function strength(t){let p=(t.records?.[0]?.summary||"0-0-0").split("-").map(Number),g=p[0]+p[1]+p[2];return g?((p[0]*3+p[1])/(g*3))*100:50}
@@ -86,6 +88,8 @@ async function load(){
   let k=m.id+m.day;if(seen.has(k))return false;seen.add(k);return true;
  });
  matches=allMatches.filter(m=>m.state=="pre").sort((a,b)=>b.pred.prob-a.pred.prob);
+ let leagues=[...new Set(allMatches.map(m=>m.league))].sort();
+ leagueFilter.innerHTML=`<option value="">All Leagues</option>`+leagues.map(l=>`<option>${l}</option>`).join("");
  saveHistory();render();
 }
 function statusOf(m,p){
@@ -106,93 +110,9 @@ function card(m,chosen,locked=false){
  </div>
  <div class="${locked?"lock":""}">
  <div class="bottom">
-  <div><small>Pick</small><div class="pickname">${p.name}</div></div>
+  <div><small>Pick</small><div class="pickname">${locked?"🔒 Locked":p.name}</div></div>
   <div><small>Status</small><div>${statusOf(m,p)}</div></div>
   <div><small>Score</small><div class="score">${score}</div></div>
-  <div><small>Odds</small><div class="odds">${p.odd.toFixed(2)}</div></div>
+  <div><small>Odds</small><div class="odds">${locked?"🔒":p.odd.toFixed(2)}</div></div>
  </div>
- <details><summary>View Markets • Confidence ${p.prob}%</summary>
- ${m.pred.sections.map(sec=>{
-   let bestName=[...sec[1]].sort((a,b)=>b.prob-a.prob)[0].name;
-   return `<div class="sec">${sec[0]}</div><div class="grid">${sec[1].map(x=>`<div class="m ${x.name==bestName?"best":""}">${x.name==bestName?"⭐ ":""}${x.name}<br><b>${x.prob}%</b> • <span class="odd">${x.odd}</span></div>`).join("")}</div>`;
- }).join("")}
- <div class="sec">Correct Score</div><div class="pick">${m.pred.scores.map(s=>`${s.score} • ${s.prob}% • <span class="odd">${s.odd}</span>`).join("<br>")}</div>
- </details></div></div>`;
-}
-function safeMarket(m,minProb){
- let o=m.pred.markets.filter(x=>x.prob>=minProb&&x.odd>=1.25&&x.odd<=1.85).sort((a,b)=>b.prob-a.prob);
- return o[0]||null;
-}
-function acc(t){
- let picks=[],total=1,used=new Set();
- for(let minProb of [68,65,62,60,58]){
-  for(let m of matches){
-   if(total>=t)break;if(used.has(m.id))continue;
-   let chosen=safeMarket(m,minProb);if(!chosen)continue;
-   picks.push({m,chosen});used.add(m.id);total*=chosen.odd;
-  }
-  if(total>=t)break;
- }
- return{picks,total:total.toFixed(2)};
-}
-function saveHistory(){
- let key="history_"+ds(new Date());
- if(localStorage.getItem(key)||!matches.length)return;
- let data={};
- [2,4,10].forEach(t=>{let a=acc(t);data["odd"+t]={total:a.total,picks:a.picks.map(p=>({id:p.m.id,home:p.m.home,away:p.m.away,tip:p.chosen.name,odd:p.chosen.odd}))}});
- localStorage.setItem(key,JSON.stringify(data));
-}
-function check(tip,hs,as){
- let total=hs+as;
- if(tip=="Home Win")return hs>as;if(tip=="Draw")return hs==as;if(tip=="Away Win")return as>hs;
- if(tip=="1X")return hs>=as;if(tip=="X2")return as>=hs;if(tip=="12")return hs!=as;
- if(tip=="BTTS Yes")return hs>0&&as>0;if(tip=="BTTS No")return hs==0||as==0;
- if(tip.startsWith("Over"))return total>+tip.split(" ")[1];
- if(tip.startsWith("Under"))return total<+tip.split(" ")[1];
- return false;
-}
-function historyHTML(){
- let keys=Object.keys(localStorage).filter(k=>k.startsWith("history_")).sort().reverse();
- if(!keys.length)return `<div class="card">History starts today.</div>`;
- return keys.map(k=>{
-  let d=JSON.parse(localStorage.getItem(k));
-  return `<div class="card"><h3>${k.replace("history_","")}</h3>`+[2,4,10].map(t=>{
-   let g=d["odd"+t];
-   return `<p><b>Odd ${t}</b> • Total ${g.total}<br>${g.picks.map(p=>{
-    let m=allMatches.find(x=>x.id==p.id);
-    let st=(!m||m.state!="post")?`<span class="pending">Pending</span>`:check(p.tip,m.hs,m.as)?`<span class="won">Won ${m.hs}-${m.as}</span>`:`<span class="lost">Lost ${m.hs}-${m.as}</span>`;
-    return `${p.home} vs ${p.away}<br>${p.tip} (${p.odd}) • ${st}`;
-   }).join("<br>")}</p>`;
-  }).join("")+"</div>";
- }).join("");
-}
-function pay(plan){
- let price=plan=="premium"?CONFIG.premiumPrice:CONFIG.vipPrice;
- let msg=`Hello WALTERS, I want ${plan.toUpperCase()} picks UGX ${price}. Send me payment number.`;
- location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);
-}
-function render(){
- document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("active",b.dataset.v==view));
- let s=q.value.toLowerCase(),today=ds(new Date()),tom=new Date();tom.setDate(tom.getDate()+1);tom=ds(tom);
- if(view=="history"){app.innerHTML=historyHTML();return}
- if(view=="premium"||view=="vip"){
-  let a=acc(view=="premium"?4:10),price=view=="premium"?CONFIG.premiumPrice:CONFIG.vipPrice;
-  app.innerHTML=`<div class="card"><div class="total">${view=="premium"?"⭐ Premium":"👑 VIP"} • UGX ${price.toLocaleString()}</div><p>Locked picks. Pay via WhatsApp, send screenshot, receive picks.</p><button class="pay" onclick="pay('${view}')">Pay via WhatsApp</button></div>`+a.picks.map(p=>card(p.m,p.chosen,true)).join("");
-  return;
- }
- if(view.startsWith("odd")){
-  let t=+view.replace("odd",""),a=acc(t);
-  app.innerHTML=`<div class="card"><div class="total">🎯 Odd ${t}${t==2?" Single":""} • Total ${a.total}</div><small>${a.picks.length} different games • One safe market per game</small></div>`+a.picks.map(p=>card(p.m,p.chosen)).join("");
-  return;
- }
- let list=allMatches.filter(m=>{
-  if(view=="today")return m.day==today&&m.state=="pre";
-  if(view=="tomorrow")return m.day==tom&&m.state=="pre";
-  if(view=="live")return m.state=="in";
-  if(view=="finished")return m.day==today&&m.state=="post";
-  return true;
- }).filter(m=>(m.home+m.away+m.league).toLowerCase().includes(s)).sort((a,b)=>b.pred.prob-a.pred.prob);
- app.innerHTML=list.length?list.slice(0,120).map(m=>card(m)).join(""):"No matches found here.";
-}
-load();
-</script></body></html>
+ ${locked?"
