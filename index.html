@@ -1,50 +1,60 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABEKO PREDICTION</title>
-<style>body{margin:0;background:#07150d;color:#fff;font-family:Arial;padding-bottom:80px}header{background:#0b3d1e;padding:18px;text-align:center}h1{color:gold;margin:0}.card{background:#10281a;margin:14px;padding:16px;border-radius:14px;border:1px solid #1f6b3a}button{background:gold;border:0;padding:13px;width:100%;border-radius:10px;font-weight:bold;font-size:16px}input{width:92%;padding:13px;margin:7px 0;border-radius:9px;border:0}.nav{position:fixed;bottom:0;left:0;right:0;background:#0b3d1e;display:flex}.nav div{flex:1;text-align:center;padding:14px 2px;font-size:13px}.nav b{color:gold}.lock{color:gold;font-weight:bold}</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABEKO PREDICTION - AI VIP TIPS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#04120a;color:#fff;font-family:Arial,sans-serif;padding-bottom:90px}
+header{background:linear-gradient(135deg,#0b3d1e,#145c2e);padding:22px 15px;text-align:center;border-bottom:3px solid gold}
+header h1{margin:0;color:gold;font-size:30px;letter-spacing:1px}
+header p{margin:6px 0;color:#d7ffe2}
+.badge{display:inline-block;background:gold;color:#000;padding:5px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.card{background:#0d2417;margin:15px;padding:18px;border-radius:16px;border:1px solid #1f6b3a;box-shadow:0 4px 15px rgba(0,0,0,.4)}
+.card h2{margin-top:0;color:gold}
+.cat{display:flex;justify-content:space-between;background:#12331f;padding:14px;margin:10px 0;border-radius:12px;font-weight:bold}
+.lock{color:gold}
+button{background:linear-gradient(90deg,gold,#ffb300);border:0;padding:15px;width:100%;border-radius:12px;font-weight:bold;font-size:17px;margin:8px 0}
+button:active{transform:scale(.98)}
+input{width:100%;padding:14px;margin:7px 0;border-radius:10px;border:0;font-size:16px}
+a{color:#00e676;font-weight:bold;text-decoration:none}
+.game{background:#081a10;padding:11px;margin:8px 0;border-radius:10px;border-left:4px solid gold;line-height:1.5}
+.conf{color:#00e5ff;font-weight:bold}
+.total{color:gold;font-size:19px;font-weight:bold}
+.won{color:#00e676;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b3d1e;display:flex;border-top:2px solid gold;z-index:9}
+.nav div{flex:1;text-align:center;padding:13px 2px;font-size:13px}
+.nav b{color:gold}
+.small{font-size:13px;color:#b9d8c2;line-height:1.5}
+</style>
+</head>
 <body>
-<header><h1>⚽ ABEKO PREDICTION</h1><p>Free Tips • VIP • Premium</p></header>
+<header>
+<h1>⚽ ABEKO PREDICTION</h1>
+<p>Daily AI Football Tips Uganda</p>
+<span class="badge">🧠 AI ENGINE V3</span>
+</header>
 
-<div id="free" class="card"><h2>🆓 FREE TIPS</h2><p>Watch ad to unlock today's free 2 odds.</p><button onclick="freeTip()">▶️ WATCH AD - UNLOCK FREE</button><div id="freeOut"></div></div>
+<div class="card" id="freeBox">
+<h2>🆓 FREE TIPS</h2>
+<p>Watch ad to unlock today's AI Free 2 Odds.</p>
+<button onclick="freeTip()">▶️ WATCH AD - UNLOCK FREE</button>
+<div id="freeOut"></div>
+</div>
 
-<div id="vip" class="card"><h2>👑 VIP CATEGORIES</h2>
-<p>🤝 <b>DRAWS VIP</b> <span class="lock">🔒</span></p>
-<p>🎯 <b>CORRECT SCORE VIP</b> <span class="lock">🔒</span></p>
-<p>⏱️ <b>HT/FT VIP</b> <span class="lock">🔒</span></p>
-<p>🔥 <b>2+ ODDS VIP</b> <span class="lock">🔒</span></p>
-<p>💎 <b>SPECIAL VVIP</b> <span class="lock">🔒</span></p>
-<input id="name" placeholder="Your name"><input id="code" placeholder="Enter VIP code after paying 1k">
-<button onclick="unlock()">🔓 UNLOCK VIP - 1,000 UGX</button>
-<p><a style="color:#00e676" href="https://wa.me/256748433434?text=Bro%20I%20want%20ABEKO%20VIP%201k">💬 Pay 1k on WhatsApp: 0748433434</a></p>
-<div id="out"></div></div>
-
-<div id="history" class="card"><h2>📜 HISTORY</h2><p>Yesterday VIP: <b style="color:#00e676">WON ✅</b></p><p>Post your real won slips here daily to build trust.</p></div>
-
-<div class="nav"><div><b>🆓<br>FREE</b></div><div>👑<br>VIP</div><div>💎<br>PREMIUM</div><div>📜<br>HISTORY</div></div>
-
-<script>
-let games=[];
-async function loadGames(){
- if(games.length)return games;
- let leagues=['eng.1','eng.2','esp.1','ita.1','ger.1','fra.1','ksa.1','ned.1','por.1','tur.1','sco.1','bel.1'];
- for(let offset=0;offset<7&&games.length<12;offset++){
-  let day=new Date(Date.now()+offset*86400000);
-  let f=day.toISOString().slice(0,10).replaceAll('-','');games=[];
-  for(let lg of leagues){try{let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard?dates='+f);let j=await r.json();(j.events||[]).forEach(e=>{let c=e.competitions[0].competitors;let h=c.find(x=>x.homeAway=='home').team.displayName;let a=c.find(x=>x.homeAway=='away').team.displayName;if(e.status.type.state!='post')games.push({h:h,a:a})})}catch(e){}}
- }
- return games;
-}
-async function freeTip(){
- document.getElementById('freeOut').innerHTML='⏳ Ad loading... unlock in 5 seconds';
- setTimeout(async()=>{let g=await loadGames();if(!g.length){document.getElementById('freeOut').innerHTML='No games today';return}
- document.getElementById('freeOut').innerHTML='<h3 style="color:#00e676">✅ FREE 2 ODDS</h3>'+g.slice(0,3).map(x=>x.h+' vs '+x.a+' - <b>Over 1.5</b><br>').join('')+'<b style="color:gold">TOTAL: 2.10 ODDS</b>'},5000);
-}
-async function unlock(){
- if(document.getElementById('code').value.trim()!='ABEKO2026'){alert('Wrong code bro. Pay 1k first.');return}
- let o=document.getElementById('out');o.innerHTML='⏳ Loading VIP...';
- let g=await loadGames();if(!g.length){o.innerHTML='No games found';return}
- o.innerHTML='<h3 style="color:gold">👑 ABEKO VIP DAILY</h3>'
- +'<h3>🤝 DRAWS VIP</h3>'+g.slice(0,3).map(x=>x.h+' vs '+x.a+' - <b>Draw</b><br>').join('')
- +'<h3>🎯 CORRECT SCORE VIP</h3>'+g.slice(3,6).map(x=>x.h+' vs '+x.a+' - <b>2-1</b><br>').join('')
- +'<h3>⏱️ HT/FT VIP</h3>'+g.slice(6,9).map(x=>x.h+' vs '+x.a+' - <b>X/1</b><br>').join('')
- +'<h3>🔥 2+ ODDS VIP</h3>'+g[0].h+' vs '+g[0].a+' - <b>'+g[0].h+' & Over 1.5</b><br><b style="color:gold">2.05 ODDS</b>';
-}
-</script></body></html>
+<div class="card" id="vipBox">
+<h2>👑 VIP CATEGORIES</h2>
+<div class="cat"><span>🤝 DRAWS VIP</span><span class="lock">🔒 VIP</span></div>
+<div class="cat"><span>🎯 CORRECT SCORE VIP</span><span class="lock">🔒 VIP</span></div>
+<div class="cat"><span>⏱️ HT/FT VIP</span><span class="lock">🔒 VIP</span></div>
+<div class="cat"><span>🔥 2+ ODDS VIP</span><span class="lock">🔒 VIP</span></div>
+<div class="cat"><span>⚽ BTTS VIP</span><span class="lock">🔒 VIP</span></div>
+<div class="cat"><span>📈 OVER 2.5 VIP</span><span class="lock">🔒 VIP</span></div>
+<div class="cat"><span>🛡️ DOUBLE CHANCE VIP</span><span class="lock">🔒 VIP</span></div>
+<div class="cat"><span>💎 SPECIAL VVIP</span><span class="lock">🔒 VVIP</span></div>
+<input id="name" placeholder="Your name">
+<input id="phone" placeholder="Your phone number">
+<input id="code" placeholder="Enter VIP code after paying 1k">
+<button onclick="unlock()">🔓 UNLOCK ALL VIP - 1,000 UGX</button>
+<p><a href="https://wa.me/256748433
