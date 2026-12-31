@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>MR ABEKO YENUSU PREDICTIONS</title>
 <style>
-body{margin:0;font-family:Arial;background:#050505;color:#fff}header{padding:18px;text-align:center;background:#10251b;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:23px}.wrap{max-width:850px;margin:auto;padding:14px}input,select{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #2b4a3a;background:#142e22;color:#fff;margin-top:9px}button{background:#1b3528;color:#fff;border:0;padding:11px 14px;border-radius:25px;font-weight:bold;margin:10px 4px 0 0}.share{background:#f5b301;color:#111}.card{background:linear-gradient(145deg,#233d2e,#1a3024);border:1px solid #355744;border-radius:26px;padding:17px;margin:15px 0}.top{display:flex;justify-content:space-between;gap:9px}.league{background:#2c4a39;color:#65e6a8;padding:8px 13px;border-radius:25px;font-size:13px;font-weight:bold}.time{color:#c7d2ca;font-weight:bold}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px;margin:22px 0}.team{display:flex;align-items:center;gap:9px;font-weight:bold}.away{justify-content:flex-end;text-align:right}.team img{width:42px;height:42px;object-fit:contain}.vs{color:#93a69a;font-weight:bold}.bottom{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid #ffffff22;padding-top:14px;text-align:center}.bottom small{color:#9fb2a6;display:block;margin-bottom:6px}.pickname{color:#65e6a8;font-size:18px;font-weight:bold}.score{font-size:18px;font-weight:bold}.odds{color:#ffb300;font-size:21px;font-weight:bold}details{margin-top:14px}summary{color:#f5b301;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.m{background:#10251b;padding:9px;border-radius:9px;font-size:14px;line-height:1.5}.best{border:2px solid #f5b301}.sec{color:#f5b301;font-weight:bold;margin-top:14px}.odd,.won{color:#65e6a8;font-weight:bold}.lost{color:#ff5b5b;font-weight:bold}.pending{color:#f5b301;font-weight:bold}.total{font-size:20px;color:#f5b301}.lock{filter:blur(7px)}.pay{width:100%;background:#38e07a;color:#07111f;font-size:16px}.pick{background:#10251b;padding:11px;border-radius:10px;line-height:1.7;margin-top:8px}
+body{margin:0;font-family:Arial;background:#050505;color:#fff}header{padding:18px;text-align:center;background:#10251b;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:23px}.wrap{max-width:850px;margin:auto;padding:14px}input,select{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #2b4a3a;background:#142e22;color:#fff;margin-top:9px}button{background:#1b3528;color:#fff;border:0;padding:11px 14px;border-radius:25px;font-weight:bold;margin:10px 4px 0 0}.share{background:#f5b301;color:#111}.card{background:linear-gradient(145deg,#233d2e,#1a3024);border:1px solid #355744;border-radius:26px;padding:17px;margin:15px 0}.top{display:flex;justify-content:space-between;gap:9px}.league{background:#2c4a39;color:#65e6a8;padding:8px 13px;border-radius:25px;font-size:13px;font-weight:bold}.time{color:#c7d2ca;font-weight:bold;text-align:right}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px;margin:22px 0}.team{display:flex;align-items:center;gap:9px;font-weight:bold}.away{justify-content:flex-end;text-align:right}.team img{width:42px;height:42px;object-fit:contain}.vs{color:#93a69a;font-weight:bold}.bottom{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid #ffffff22;padding-top:14px;text-align:center}.bottom small{color:#9fb2a6;display:block;margin-bottom:6px}.pickname{color:#65e6a8;font-size:18px;font-weight:bold}.score{font-size:18px;font-weight:bold}.odds{color:#ffb300;font-size:21px;font-weight:bold}.won{color:#65e6a8;font-weight:bold}.lost{color:#ff5b5b;font-weight:bold}.pending{color:#f5b301;font-weight:bold}.total{font-size:20px;color:#f5b301}.lock{filter:blur(7px)}.pay{width:100%;background:#38e07a;color:#07111f;font-size:16px}
 </style></head><body>
 <header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>WALTERS THE MASTER OF PICKS</p></header>
 <div class="wrap">
@@ -33,13 +33,13 @@ const dayStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return ds(d)};
 function str(t){let p=(t.records?.[0]?.summary||"0-0-0").split("-").map(Number),g=p[0]+p[1]+p[2];return g?(p[0]*3+p[1])/(g*3)*100:50}
 function poi(k,x){let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-x)*Math.pow(x,k)/f}
 function ai(h,a){
-let xh=.75+str(h)/55,xa=.55+str(a)/65,hp=0,dp=0,ap=0,bt=0,sc=[];
-for(let i=0;i<7;i++)for(let j=0;j<7;j++){let p=poi(i,xh)*poi(j,xa);i>j?hp+=p:i==j?dp+=p:ap+=p;if(i&&j)bt+=p;sc.push([i+"-"+j,p])}
-sc.sort((x,y)=>y[1]-x[1]);let o15=1-poi(0,xh+xa)-poi(1,xh+xa),o25=o15-poi(2,xh+xa),o35=o25-poi(3,xh+xa),pc=x=>Math.round(x*100);
+let xh=.75+str(h)/55,xa=.55+str(a)/65,hp=0,dp=0,ap=0,bt=0;
+for(let i=0;i<7;i++)for(let j=0;j<7;j++){let p=poi(i,xh)*poi(j,xa);i>j?hp+=p:i==j?dp+=p:ap+=p;if(i&&j)bt+=p}
+let o15=1-poi(0,xh+xa)-poi(1,xh+xa),o25=o15-poi(2,xh+xa),o35=o25-poi(3,xh+xa),pc=x=>Math.round(x*100);
 let mk=(name,prob)=>({name,prob,odd:+(100/Math.max(5,prob)*1.05).toFixed(2)});
-let sec=[["Match Result",[mk("Home Win",pc(hp)),mk("Draw",pc(dp)),mk("Away Win",pc(ap))]],["Double Chance",[mk("1X",pc(hp+dp)),mk("X2",pc(ap+dp)),mk("12",pc(hp+ap))]],["BTTS / GG",[mk("BTTS Yes",pc(bt)),mk("BTTS No",100-pc(bt))]],["Over / Under",[mk("Over 1.5",pc(o15)),mk("Under 1.5",100-pc(o15)),mk("Over 2.5",pc(o25)),mk("Under 2.5",100-pc(o25)),mk("Over 3.5",pc(o35)),mk("Under 3.5",100-pc(o35))]]];
-let mkts=sec.flatMap(s=>s[1]),best=[...mkts].sort((x,y)=>y.prob-x.prob)[0];
-return{...best,sec,mkts,scores:sc.slice(0,3).map(s=>s[0]+" • "+pc(s[1])+"%")};
+let mkts=[mk("Home Win",pc(hp)),mk("Draw",pc(dp)),mk("Away Win",pc(ap)),mk("1X",pc(hp+dp)),mk("X2",pc(ap+dp)),mk("12",pc(hp+ap)),mk("BTTS Yes",pc(bt)),mk("BTTS No",100-pc(bt)),mk("Over 1.5",pc(o15)),mk("Under 1.5",100-pc(o15)),mk("Over 2.5",pc(o25)),mk("Under 2.5",100-pc(o25)),mk("Over 3.5",pc(o35)),mk("Under 3.5",100-pc(o35))];
+let best=[...mkts].sort((x,y)=>y.prob-x.prob)[0];
+return{...best,mkts};
 }
 async function getLG(c,d){
 let ct=new AbortController();setTimeout(()=>ct.abort(),5000);
@@ -57,20 +57,29 @@ saveHist();render();
 function check(t,h,a){let s=h+a;let r={"Home Win":h>a,"Draw":h==a,"Away Win":a>h,"1X":h>=a,"X2":a>=h,"12":h!=a,"BTTS Yes":h>0&&a>0,"BTTS No":!h||!a}[t];return r!==undefined?r:(t.startsWith("Over")?s>+t.split(" ")[1]:s<+t.split(" ")[1])}
 function card(m,p,locked){
 p=p||m.pred;let st=m.state=="in"?'<span class="pending">Live</span>':m.state!="post"?"Pending":check(p.name,m.hs,m.as)?'<span class="won">Won</span>':'<span class="lost">Lost</span>';
-return '<div class="card"><div class="top"><div class="league">'+m.league+'</div><div class="time">🕐 '+new Date(m.time).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</div></div>'
+let dt=new Date(m.time);
+let when=dt.toLocaleDateString([],{day:"numeric",month:"short"})+" • "+dt.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+return '<div class="card"><div class="top"><div class="league">'+m.league+'</div><div class="time">📅 '+when+'</div></div>'
 +'<div class="teams"><div class="team">'+(m.hl?'<img src="'+m.hl+'">':"")+'<span>'+m.home+'</span></div><div class="vs">vs</div><div class="team away"><span>'+m.away+'</span>'+(m.al?'<img src="'+m.al+'">':"")+'</div></div>'
-+'<div class="'+(locked?"lock":"")+'"><div class="bottom"><div><small>Pick</small><div class="pickname">'+(locked?"🔒 Locked":p.name)+'</div></div><div><small>Status</small>'+st+'</div><div><small>Score</small><div class="score">'+(m.state=="pre"?"- : -":m.hs+" : "+m.as)+'</div></div><div><small>Odds</small><div class="odds">'+(locked?"🔒":p.odd.toFixed(2))+'</div></div></div>'
-+(locked?"":'<details><summary>View Markets • '+p.prob+'%</summary>'+m.pred.sec.map(s=>{let b=[...s[1]].sort((x,y)=>y.prob-x.prob)[0].name;return '<div class="sec">'+s[0]+'</div><div class="grid">'+s[1].map(x=>'<div class="m '+(x.name==b?"best":"")+'">'+(x.name==b?"⭐ ":"")+x.name+'<br><b>'+x.prob+'%</b> • <span class="odd">'+x.odd+'</span></div>').join("")+'</div>'}).join("")+'<div class="sec">Correct Score</div><div class="pick">'+m.pred.scores.join("<br>")+'</div></details>')
-+'</div></div>';
++'<div class="'+(locked?"lock":"")+'"><div class="bottom"><div><small>Pick</small><div class="pickname">'+(locked?"🔒 Locked":p.name)+'</div></div><div><small>Status</small>'+st+'</div><div><small>Score</small><div class="score">'+(m.state=="pre"?"- : -":m.hs+" : "+m.as)+'</div></div><div><small>Odds</small><div class="odds">'+(locked?"🔒":p.odd.toFixed(2))+'</div></div></div></div></div>';
 }
-function acc(t,day){
-let pool=all.filter(m=>m.state=="pre"&&m.day==day).sort((a,b)=>b.pred.prob-a.pred.prob),picks=[],total=1,used=new Set();
-for(let min of[68,65,62,60,58])for(let m of pool){
+function acc(t,day,exclude){
+let pool=all.filter(m=>m.state=="pre"&&m.day==day&&!exclude.has(m.id)).sort((a,b)=>b.pred.prob-a.pred.prob),picks=[],total=1,used=new Set();
+for(let min of[68,65,62,60,58,55])for(let m of pool){
 if(total>=t||used.has(m.id))continue;
 let c=m.pred.mkts.filter(x=>x.prob>=min&&x.odd>=1.25&&x.odd<=1.85).sort((a,b)=>b.prob-a.prob)[0];
 if(c){picks.push({m,c});used.add(m.id);total*=c.odd}
 }
 return{picks,total:total.toFixed(2)};
+}
+function getSlip(t,day){
+let exclude=new Set(),result=null;
+for(let cat of[2,3,4,5,6,10]){
+let a=acc(cat,day,exclude);
+a.picks.forEach(p=>exclude.add(p.m.id));
+if(cat==t)result=a;
+}
+return result;
 }
 function setDay(o){mode="day";dayOff=o;oddT=0;render()}
 function setMode(m){mode=m;oddT=0;render()}
@@ -80,7 +89,7 @@ function shareSlip(){location.href="https://wa.me/?text="+encodeURIComponent(sli
 async function copySlip(){try{await navigator.clipboard.writeText(slip);alert("Picks copied")}catch(e){alert(slip)}}
 function saveHist(){
 let k="hist_"+dayStr(0);if(localStorage.getItem(k))return;let d={};
-[2,4,10].forEach(t=>{let a=acc(t,dayStr(0));d[t]={total:a.total,picks:a.picks.map(p=>({id:p.m.id,home:p.m.home,away:p.m.away,tip:p.c.name,odd:p.c.odd}))}});
+[2,4,10].forEach(t=>{let a=getSlip(t,dayStr(0));d[t]={total:a.total,picks:a.picks.map(p=>({id:p.m.id,home:p.m.home,away:p.m.away,tip:p.c.name,odd:p.c.odd}))}});
 if(d[2].picks.length)localStorage.setItem(k,JSON.stringify(d));
 }
 function histHTML(){
@@ -93,7 +102,7 @@ function render(){
 if(!all.length){app.innerHTML="Loading world matches...";return}
 if(mode=="hist"){app.innerHTML=histHTML();return}
 if(oddT){
-let label=dayOff?"Tomorrow":"Today",a=acc(oddT,dayStr(dayOff)),locked=oddT>2,pr=oddT<=4?PP:VP;curPlan=oddT<=4?"premium":"vip";
+let label=dayOff?"Tomorrow":"Today",a=getSlip(oddT,dayStr(dayOff)),locked=oddT>2,pr=oddT<=4?PP:VP;curPlan=oddT<=4?"premium":"vip";
 slip=locked?"🔥 MR ABEKO YENUSU PREDICTIONS"+NL+label+" "+curPlan.toUpperCase()+" Odd "+oddT+" ready. Total "+a.total+NL+"Pay WhatsApp: 0752077397":"🔥 MR ABEKO YENUSU PREDICTIONS"+NL+label+" Odd "+oddT+" • Total "+a.total+NL+NL+a.picks.map((p,i)=>(i+1)+". "+p.m.home+" vs "+p.m.away+NL+p.c.name+" ("+p.c.odd+")").join(NL+NL)+NL+NL+"Premium/VIP: 0752077397";
 app.innerHTML='<div class="card"><div class="total">📅 '+label+' • Odd '+oddT+' • Total '+a.total+'</div><small>'+a.picks.length+' different games • One safe market per game</small><br><button class="share" onclick="shareSlip()">Share Slip</button><button onclick="copySlip()">Copy Picks</button>'+(locked?'<p>🔒 Locked. Pay UGX '+pr.toLocaleString()+' via WhatsApp, send screenshot, receive picks.</p><button class="pay" onclick="pay()">Pay via WhatsApp</button>':"")+'</div>'+(a.picks.length?a.picks.map(p=>card(p.m,p.c,locked)).join(""):'<div class="card">No games yet.</div>');
 return;
