@@ -1,6 +1,35 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MR ABEKO YENUSU PREDICTIONS</title>
-<style>body{margin:0;font-family:Arial;background:#07111f;color:#fff}header{padding:20px;text-align:center;background:#0b1b31;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:24px}.wrap{max-width:850px;margin:auto;padding:14px}input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #29476d;background:#0d213c;color:#fff}.card{background:#0d213c;border:1px solid #21456e;border-radius:15px;padding:16px;margin:12px 0}.league{color:#8fb7e8;font-size:13px}.teams{font-size:19px;font-weight:bold;margin:9px 0}.pick{background:#07182c;padding:12px;border-radius:10px;line-height:1.7}.odd{color:#38e07a;font-weight:bold}button{background:#132c4c;color:#fff;border:0;padding:11px 15px;border-radius:25px;font-weight:bold;margin:12px 4px 0 0}button.active{background:#f5b301;color:#111}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.m{background:#10263f;padding:10px;border-radius:9px;font-size:14px;line-height:1.5}.m.best{border:2px solid #f5b301}.sec{color:#f5b301;font-weight:bold;margin-top:16px}.total{font-size:20px;color:#f5b301}.lock{filter:blur(6px)}.pay{width:100%;background:#38e07a;color:#07111f;font-size:17px}.won{color:#38e07a;font-weight:bold}.lost{color:#ff5b5b;font-weight:bold}.pending{color:#f5b301;font-weight:bold}</style></head>
+<style>
+body{margin:0;font-family:Arial;background:#050505;color:#fff}
+header{padding:20px;text-align:center;background:#10251b;border-bottom:3px solid #f5b301}
+h1{color:#f5b301;margin:0;font-size:24px}.wrap{max-width:850px;margin:auto;padding:14px}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b4a3a;background:#142e22;color:#fff}
+button{background:#1b3528;color:#fff;border:0;padding:11px 15px;border-radius:25px;font-weight:bold;margin:12px 4px 0 0}
+button.active{background:#f5b301;color:#111}
+.card{background:linear-gradient(145deg,#233d2e,#1a3024);border:1px solid #355744;border-radius:28px;padding:18px;margin:16px 0;box-shadow:0 8px 25px #0008}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.league{background:#2c4a39;color:#65e6a8;padding:9px 14px;border-radius:25px;font-size:14px;font-weight:bold}
+.time{color:#c7d2ca;font-weight:bold}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:24px 0}
+.team{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:bold}
+.team.away{justify-content:flex-end;text-align:right}
+.team img{width:46px;height:46px;object-fit:contain}
+.vs{color:#93a69a;font-weight:bold}
+.bottom{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid #ffffff22;padding-top:16px;text-align:center}
+.bottom small{color:#9fb2a6;display:block;margin-bottom:7px}
+.pickname{color:#65e6a8;font-size:19px;font-weight:bold}
+.status{color:#c7d2ca}.score{font-size:19px;font-weight:bold}.odds{color:#ffb300;font-size:22px;font-weight:bold}
+details{margin-top:16px}summary{color:#f5b301;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.m{background:#10251b;padding:10px;border-radius:9px;font-size:14px;line-height:1.5}.m.best{border:2px solid #f5b301}
+.sec{color:#f5b301;font-weight:bold;margin-top:16px}.odd{color:#65e6a8;font-weight:bold}
+.pick{background:#10251b;padding:12px;border-radius:10px;line-height:1.7;margin-top:8px}
+.total{font-size:20px;color:#f5b301}.lock{filter:blur(6px)}
+.pay{width:100%;background:#38e07a;color:#07111f;font-size:17px}
+.won{color:#65e6a8;font-weight:bold}.lost{color:#ff5b5b;font-weight:bold}.pending{color:#f5b301;font-weight:bold}
+@media(max-width:600px){.team{font-size:16px}.team img{width:36px;height:36px}.pickname{font-size:16px}}
+</style></head>
 <body><header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>WALTERS THE MASTER OF PICKS</p></header>
 <div class="wrap"><input id="q" placeholder="Search team or league..." oninput="render()">
 <div>
@@ -18,7 +47,7 @@
 <div id="app">Loading world matches...</div></div>
 <script>
 const CONFIG={whatsapp:"256752077397",premiumPrice:3000,vipPrice:5000};
-const LEAGUES="eng.1 eng.2 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 fra.1 fra.2 ned.1 por.1 tur.1 bel.1 sco.1 aut.1 sui.1 den.1 nor.1 swe.1 pol.1 cze.1 cro.1 gre.1 uefa.champions uefa.europa uefa.europa.conf usa.1 mex.1 bra.1 arg.1 chi.1 col.1 jpn.1 kor.1 aus.1 rsa.1 egy.1 mar.1 sau.1".split(" ");
+const LEAGUES="eng.1 eng.2 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 fra.1 fra.2 ned.1 por.1 por.2 tur.1 bel.1 sco.1 aut.1 sui.1 den.1 nor.1 swe.1 pol.1 cze.1 cro.1 gre.1 isr.1 uefa.champions uefa.europa uefa.europa.conf usa.1 mex.1 bra.1 arg.1 chi.1 col.1 jpn.1 kor.1 aus.1 rsa.1 egy.1 mar.1 sau.1".split(" ");
 let view="today",matches=[],allMatches=[];
 function go(v){view=v;render()}
 function ds(d){return d.toISOString().slice(0,10).replaceAll("-","")}
@@ -45,7 +74,7 @@ async function getLeague(code,date){
  let j=await(await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${ds(date)}`,{signal:ctrl.signal})).json();
  return (j.events||[]).map(e=>{
   let c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=="home"),a=c.competitors.find(x=>x.homeAway=="away");
-  return{id:e.id,league:j.leagues?.[0]?.name||code,time:e.date,day:ds(date),home:h.team.displayName,away:a.team.displayName,hs:+h.score,as:+a.score,state:e.status.type.state,detail:e.status.type.shortDetail,pred:ai(h,a)};
+  return{id:e.id,league:j.leagues?.[0]?.name||code,time:e.date,day:ds(date),home:h.team.displayName,away:a.team.displayName,homeLogo:h.team.logo||"",awayLogo:a.team.logo||"",hs:+h.score,as:+a.score,state:e.status.type.state,detail:e.status.type.shortDetail,pred:ai(h,a)};
  });
 }
 async function load(){
@@ -59,31 +88,47 @@ async function load(){
  matches=allMatches.filter(m=>m.state=="pre").sort((a,b)=>b.pred.prob-a.pred.prob);
  saveHistory();render();
 }
+function statusOf(m,p){
+ if(m.state=="in")return `<span class="pending">Live</span>`;
+ if(m.state!="post")return `<span class="status">Pending</span>`;
+ return check(p.name,m.hs,m.as)?`<span class="won">Won</span>`:`<span class="lost">Lost</span>`;
+}
 function card(m,chosen,locked=false){
- let p=chosen||m.pred,score=m.state=="pre"?"vs":m.hs+" - "+m.as;
- return `<div class="card"><div class="league">${m.league} • ${new Date(m.time).toLocaleString()} • ${m.detail}</div><div class="teams">${m.home} ${score} ${m.away}</div>
- <div class="${locked?"lock":""}"><div class="pick">🎯 Best Pick: <b>${p.name}</b><br>Confidence: ${p.prob}% • Estimated Odd: <span class="odd">${p.odd}</span><br>Expected Goals: ${m.pred.xh} - ${m.pred.xa}</div>
+ let p=chosen||m.pred;
+ let time=new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+ let score=m.state=="pre"?"- : -":m.hs+" : "+m.as;
+ return `<div class="card">
+ <div class="top"><div class="league">${m.league}</div><div class="time">🕐 ${time}</div></div>
+ <div class="teams">
+  <div class="team">${m.homeLogo?`<img src="${m.homeLogo}">`:""}<span>${m.home}</span></div>
+  <div class="vs">vs</div>
+  <div class="team away"><span>${m.away}</span>${m.awayLogo?`<img src="${m.awayLogo}">`:""}</div>
+ </div>
+ <div class="${locked?"lock":""}">
+ <div class="bottom">
+  <div><small>Pick</small><div class="pickname">${p.name}</div></div>
+  <div><small>Status</small><div>${statusOf(m,p)}</div></div>
+  <div><small>Score</small><div class="score">${score}</div></div>
+  <div><small>Odds</small><div class="odds">${p.odd.toFixed(2)}</div></div>
+ </div>
+ <details><summary>View Markets • Confidence ${p.prob}%</summary>
  ${m.pred.sections.map(sec=>{
    let bestName=[...sec[1]].sort((a,b)=>b.prob-a.prob)[0].name;
    return `<div class="sec">${sec[0]}</div><div class="grid">${sec[1].map(x=>`<div class="m ${x.name==bestName?"best":""}">${x.name==bestName?"⭐ ":""}${x.name}<br><b>${x.prob}%</b> • <span class="odd">${x.odd}</span></div>`).join("")}</div>`;
  }).join("")}
- <div class="sec">Correct Score</div><div class="pick">${m.pred.scores.map(s=>`${s.score} • ${s.prob}% • <span class="odd">${s.odd}</span>`).join("<br>")}</div></div></div>`;
+ <div class="sec">Correct Score</div><div class="pick">${m.pred.scores.map(s=>`${s.score} • ${s.prob}% • <span class="odd">${s.odd}</span>`).join("<br>")}</div>
+ </details></div></div>`;
 }
 function safeMarket(m,minProb){
- // One safe market only for this game
- let options=m.pred.markets
-  .filter(x=>x.prob>=minProb&&x.odd>=1.25&&x.odd<=1.85)
-  .sort((a,b)=>b.prob-a.prob);
- return options[0]||null;
+ let o=m.pred.markets.filter(x=>x.prob>=minProb&&x.odd>=1.25&&x.odd<=1.85).sort((a,b)=>b.prob-a.prob);
+ return o[0]||null;
 }
 function acc(t){
  let picks=[],total=1,used=new Set();
  for(let minProb of [68,65,62,60,58]){
   for(let m of matches){
-   if(total>=t)break;
-   if(used.has(m.id))continue; // different game every time
-   let chosen=safeMarket(m,minProb);
-   if(!chosen)continue;
+   if(total>=t)break;if(used.has(m.id))continue;
+   let chosen=safeMarket(m,minProb);if(!chosen)continue;
    picks.push({m,chosen});used.add(m.id);total*=chosen.odd;
   }
   if(total>=t)break;
@@ -112,11 +157,11 @@ function historyHTML(){
  return keys.map(k=>{
   let d=JSON.parse(localStorage.getItem(k));
   return `<div class="card"><h3>${k.replace("history_","")}</h3>`+[2,4,10].map(t=>{
-   let group=d["odd"+t];
-   return `<p><b>Odd ${t}</b> • Total ${group.total}<br>${group.picks.map(p=>{
+   let g=d["odd"+t];
+   return `<p><b>Odd ${t}</b> • Total ${g.total}<br>${g.picks.map(p=>{
     let m=allMatches.find(x=>x.id==p.id);
-    let status=(!m||m.state!="post")?`<span class="pending">Pending</span>`:check(p.tip,m.hs,m.as)?`<span class="won">Won ${m.hs}-${m.as}</span>`:`<span class="lost">Lost ${m.hs}-${m.as}</span>`;
-    return `${p.home} vs ${p.away}<br>${p.tip} (${p.odd}) • ${status}`;
+    let st=(!m||m.state!="post")?`<span class="pending">Pending</span>`:check(p.tip,m.hs,m.as)?`<span class="won">Won ${m.hs}-${m.as}</span>`:`<span class="lost">Lost ${m.hs}-${m.as}</span>`;
+    return `${p.home} vs ${p.away}<br>${p.tip} (${p.odd}) • ${st}`;
    }).join("<br>")}</p>`;
   }).join("")+"</div>";
  }).join("");
