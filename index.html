@@ -1,8 +1,8 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MR ABEKO YENUSU PREDICTIONS</title>
 <style>body{margin:0;font-family:Arial;background:#07111f;color:#fff}header{padding:20px;text-align:center;background:#0b1b31;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:24px}.wrap{max-width:850px;margin:auto;padding:14px}input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #29476d;background:#0d213c;color:#fff}.card{background:#0d213c;border:1px solid #21456e;border-radius:15px;padding:16px;margin:12px 0}.league{color:#8fb7e8;font-size:13px}.teams{font-size:19px;font-weight:bold;margin:9px 0}.pick{background:#07182c;padding:12px;border-radius:10px;line-height:1.7}.odd{color:#38e07a;font-weight:bold}button{background:#132c4c;color:#fff;border:0;padding:11px 15px;border-radius:25px;font-weight:bold;margin:12px 4px 0 0}button.active{background:#f5b301;color:#111}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.m{background:#10263f;padding:10px;border-radius:9px;font-size:14px;line-height:1.5}.total{font-size:20px;color:#f5b301}</style></head>
-<body><header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>AI does the work • World Leagues</p></header>
-<div class="wrap"><input id="q" placeholder="Search team or league..." oninput="render()"><div id="menu"></div><div id="app">AI loading world matches...</div></div>
+<body><header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>WALTERS THE MASTER OF PICKS</p></header>
+<div class="wrap"><input id="q" placeholder="Search team or league..." oninput="render()"><div id="menu"></div><div id="app">Loading world matches...</div></div>
 <script>
 const CODES="eng.1 eng.2 eng.3 eng.4 eng.5 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 ger.3 fra.1 fra.2 ned.1 ned.2 por.1 tur.1 bel.1 sco.1 sco.2 aut.1 sui.1 den.1 nor.1 swe.1 fin.1 isl.1 irl.1 pol.1 cze.1 svk.1 hun.1 cro.1 srb.1 rou.1 bul.1 gre.1 ukr.1 rus.1 isr.1 cyp.1 uefa.champions uefa.europa uefa.europa.conf usa.1 mex.1 can.1 bra.1 bra.2 arg.1 chi.1 col.1 per.1 uru.1 par.1 ecu.1 bol.1 ven.1 conmebol.libertadores conmebol.sudamericana jpn.1 kor.1 chn.1 ind.1 tha.1 idn.1 aus.1 nzl.1 afc.champions rsa.1 egy.1 mar.1 tun.1 alg.1 nga.1 gha.1 ken.1 tan.1 uga.1 zam.1 caf.champions sau.1 uae.1 qat.1 irn.1 irq.1 fifa.world";
 const LEAGUES=CODES.split(" ");
@@ -29,43 +29,4 @@ function ai(h,a){
  let pct=x=>Math.round(x*100);
  let markets=[
   ["Home Win",pct(hp)],["Draw",pct(dp)],["Away Win",pct(ap)],
-  ["1X",pct(hp+dp)],["X2",pct(ap+dp)],["12",pct(hp+ap)],
-  ["BTTS / GG Yes",pct(btts)],["BTTS No",100-pct(btts)],
-  ["Over 1.5",pct(over15)],["Under 1.5",100-pct(over15)],
-  ["Over 2.5",pct(over25)],["Under 2.5",100-pct(over25)],
-  ["Over 3.5",pct(over35)],["Under 3.5",100-pct(over35)]
- ].map(m=>({name:m[0],prob:m[1],odd:+(100/Math.max(5,m[1])*1.05).toFixed(2)}));
- let best=[...markets].sort((x,y)=>y.prob-x.prob)[0];
- return{...best,markets,xh,xa,scores:scores.slice(0,3).map(s=>({score:s[0],prob:pct(s[1]),odd:+(100/Math.max(2,pct(s[1]))*1.05).toFixed(2)}))};
-}
-async function load(){
- app.innerHTML="AI loading world matches...";matches=[];
- let date=new Date();if(view=="tomorrow")date.setDate(date.getDate()+1);
- let res=await Promise.allSettled(LEAGUES.map(async code=>{
-  let j=await(await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${ds(date)}`)).json();
-  return (j.events||[]).filter(e=>e.status.type.state=="pre").map(e=>{
-   let c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=="home"),a=c.competitors.find(x=>x.homeAway=="away");
-   return{league:j.leagues?.[0]?.name||code,time:e.date,home:h.team.displayName,away:a.team.displayName,pred:ai(h,a)};
-  });
- }));
- matches=res.flatMap(r=>r.status=="fulfilled"?r.value:[]).sort((a,b)=>b.pred.prob-a.pred.prob);
- render();
-}
-function card(m){
- return `<div class="card"><div class="league">${m.league} • ${new Date(m.time).toLocaleString()}</div>
- <div class="teams">${m.home} vs ${m.away}</div>
- <div class="pick">🤖 Best AI Pick: <b>${m.pred.name}</b><br>Confidence: ${m.pred.prob}% • Estimated Odd: <span class="odd">${m.pred.odd}</span><br>Expected Goals: ${m.pred.xh} - ${m.pred.xa}</div>
- <div class="grid">${m.pred.markets.map(x=>`<div class="m">${x.name}<br><b>${x.prob}%</b> • <span class="odd">${x.odd}</span></div>`).join("")}</div>
- <div class="pick" style="margin-top:10px">🎯 Correct Scores<br>${m.pred.scores.map(s=>`${s.score} • ${s.prob}% • <span class="odd">${s.odd}</span>`).join("<br>")}</div></div>`;
-}
-function acc(t){let picks=[],total=1;for(let m of matches){if(total>=t)break;if(m.pred.odd>=1.15&&m.pred.odd<=2.2){picks.push(m);total*=m.pred.odd}}return{picks,total:total.toFixed(2)}}
-function render(){
- document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("active",b.dataset.v==view));
- let s=q.value.toLowerCase(),list=matches.filter(m=>(m.home+m.away+m.league).toLowerCase().includes(s));
- if(view.startsWith("odd")){
-  let t=+view.replace("odd",""),a=acc(t);
-  app.innerHTML=`<div class="card"><div class="total">🎯 Odd ${t}${t==2?" Single":""} • Total ${a.total}</div><small>AI selected ${a.picks.length} matches</small></div>`+a.picks.map(card).join("");
- }else app.innerHTML=list.length?list.slice(0,150).map(card).join(""):"No upcoming matches found.";
-}
-load();
-</script></body></html>
+  ["1X",pct(hp+dp)],["X2",pct(ap+dp)],["12",pct(hp
