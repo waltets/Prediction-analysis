@@ -1,74 +1,37 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MR ABEKO YENUSU PREDICTIONS</title>
-<meta name="description" content="Live scores, finished matches, next matches and AI predictions.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#07130d;color:#fff}
-header{padding:20px;background:linear-gradient(135deg,#052e16,#14532d);text-align:center}
-h1{margin:0;color:#facc15;font-size:24px}header p{color:#d1fae5}
-.tabs{display:flex;gap:8px;padding:12px;position:sticky;top:0;background:#07130d}
-button{flex:1;padding:12px;border:0;border-radius:10px;background:#1f2937;color:#fff;font-weight:bold}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#06120c;color:#fff}
+header{background:linear-gradient(135deg,#052e16,#166534);padding:22px;text-align:center}
+h1{margin:0;color:#facc15;font-size:25px}header p{margin:6px 0 0;color:#dcfce7}
+.controls{padding:12px;display:grid;gap:10px;background:#06120c;position:sticky;top:0;z-index:5}
+.tabs{display:flex;gap:8px}
+button{flex:1;padding:13px;border:0;border-radius:11px;background:#1f2937;color:#fff;font-weight:700}
 button.on{background:#facc15;color:#000}
-select{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10px}
-.card{background:#111827;margin:12px;padding:15px;border-radius:14px;border:1px solid #14532d}
-.league{color:#facc15;font-size:12px;font-weight:bold}
-.teams{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-weight:bold}
-.score{font-size:24px;color:#4ade80}.meta{color:#9ca3af;font-size:13px}
-.pick{background:#052e16;padding:10px;border-radius:10px;margin-top:10px;color:#bbf7d0}
-</style></head><body>
-<header><h1>MR ABEKO YENUSU</h1><p>Live scores • Finished • Next matches • AI Predictions</p></header>
+input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #14532d;background:#111827;color:#fff}
+.card{background:#111827;margin:12px;padding:16px;border-radius:16px;border:1px solid #14532d}
+.league{color:#facc15;font-size:12px;font-weight:700;text-transform:uppercase}
+.row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:14px 0}
+.team{font-weight:700}.team.right{text-align:right}
+.score{font-size:26px;color:#4ade80;font-weight:800;white-space:nowrap}
+.meta{color:#9ca3af;font-size:13px;text-align:center}
+.live{color:#ef4444;font-weight:800}
+.pick{background:#052e16;border:1px solid #166534;padding:12px;border-radius:12px;margin-top:12px;line-height:1.6}
+.bar{height:8px;background:#374151;border-radius:99px;overflow:hidden;display:flex;margin-top:8px}
+.bar i{display:block;height:100%}.h{background:#22c55e}.d{background:#facc15}.a{background:#3b82f6}
+.small{font-size:12px;color:#d1d5db}
+</style>
+</head>
+<body>
+<header>
+<h1>MR ABEKO YENUSU</h1>
+<p>Real Live Scores • Real Fixtures • AI Form Predictions</p>
+</header>
+
+<div class="controls">
 <div class="tabs">
-<button id="bToday" class="on" onclick="setTab('today')">Today</button>
-<button id="bLive" onclick="setTab('live')">Live</button>
-<button id="bAi" onclick="setTab('ai')">AI Picks</button>
-</div>
-<select id="league" onchange="load()">
-<option value="eng.1">Premier League</option><option value="esp.1">La Liga</option>
-<option value="ita.1">Serie A</option><option value="ger.1">Bundesliga</option>
-<option value="fra.1">Ligue 1</option><option value="ksa.1">Saudi Pro League</option>
-<option value="uefa.champions">Champions League</option>
-</select>
-<div id="app"><div class="card">Loading real matches...</div></div>
-<script>
-let tab='today',matches=[];
-function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
-document.getElementById('b'+t[0].toUpperCase()+t.slice(1)).classList.add('on');render()}
-function formScore(team){
- let r=team.records?.[0]?.summary||'';let p=r.split('-').map(Number);
- if(p.length<3||p.some(isNaN))return 1;
- let games=p[0]+p[1]+p[2];return games?((p[0]*3+p[1])/games):1;
-}
-function aiPick(m){
- let c=m.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away');
- let hs=formScore(h)+0.25,as=formScore(a),total=hs+as;
- let hp=Math.round(hs/total*70),ap=Math.round(as/total*70),dp=100-hp-ap;
- let best=hp>=ap&&hp>=dp?h.team.displayName+' Win':ap>=dp?a.team.displayName+' Win':'Draw';
- let conf=Math.max(hp,ap,dp);
- return {best,conf,hp,dp,ap};
-}
-async function load(){
- document.getElementById('app').innerHTML='<div class="card">Loading...</div>';
- let d=new Date(),date=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
- let league=document.getElementById('league').value;
- try{
-  let r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard?dates=${date}`);
-  let j=await r.json();matches=j.events||[];render();
- }catch(e){document.getElementById('app').innerHTML='<div class="card">Network error. Refresh.</div>'}
-}
-function render(){
- let list=matches;
- if(tab=='live')list=matches.filter(m=>m.status.type.state=='in');
- if(tab=='ai')list=matches.filter(m=>m.status.type.state=='pre');
- if(!list.length){document.getElementById('app').innerHTML='<div class="card">No matches here today. Try another league.</div>';return}
- document.getElementById('app').innerHTML=list.map(m=>{
-  let c=m.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away');
-  let p=aiPick(m),time=new Date(m.date).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  return `<div class="card"><div class="league">${m.league?.name||''}</div>
-  <div class="teams"><span>${h.team.displayName}</span><span class="score">${h.score} - ${a.score}</span><span>${a.team.displayName}</span></div>
-  <div class="meta">${m.status.type.description} • ${time}</div>
-  ${tab=='ai'?`<div class="pick">🤖 AI Pick: <b>${p.best}</b><br>Confidence: ${p.conf}%<br>1: ${p.hp}% &nbsp; X: ${p.dp}% &nbsp; 2: ${p.ap}%</div>`:''}
-  </div>`}).join('');
-}
-load();setInterval(load,60000);
-</script></body></html>
+<button id="tab-all" class="on" onclick="setTab('all')">All</
