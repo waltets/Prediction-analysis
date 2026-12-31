@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction Analysis</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;padding:15px;margin:0}
+h1{text-align:center;color:#22c55e}
+.sub{text-align:center;color:#cbd5e1}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;box-sizing:border-box}
+.card{background:#1e293b;padding:15px;margin:12px 0;border-radius:15px}
+.teams{font-size:19px;font-weight:bold}
+.pick{color:#22c55e;font-weight:bold;font-size:18px}
+.bar{background:#334155;height:10px;border-radius:10px;overflow:hidden}
+.fill{background:#22c55e;height:100%}
+button{width:100%;background:#22c55e;color:black;padding:13px;border:none;border-radius:10px;font-weight:bold}
+.small{color:#94a3b8;font-size:13px}
+</style>
+</head>
+<body>
+
+<h1>⚽ Prediction Analysis</h1>
+<p class="sub">Daily football predictions, form analysis and confidence</p>
+
+<input id="search" placeholder="Search team... e.g Arsenal" onkeyup="showMatches()">
+
+<select id="filter" onchange="showMatches()">
+  <option value="all">All Predictions</option>
+  <option value="high">High Confidence 80%+</option>
+  <option value="goals">Over 2.5 Goals</option>
+  <option value="btts">Both Teams Score</option>
+</select>
+
+<div id="list"></div>
+
+<p class="small">Analysis is based on form, goals and head to head. No prediction is 100% sure.</p>
+
+<script>
+// DATABASE OF MATCHES
+let matches = [
+ {home:"Arsenal", away:"Chelsea", league:"Premier League", pick:"Arsenal Win", type:"home", confidence:82, form:"Arsenal won 4 of last 5, Chelsea defence leaking goals"},
+ {home:"Man City", away:"Liverpool", league:"Premier League", pick:"Over 2.5 Goals", type:"goals", confidence:88, form:"Both teams score many goals, last meetings high scoring"},
+ {home:"Real Madrid", away:"Barcelona", league:"La Liga", pick:"Both Teams Score", type:"btts", confidence:85, form:"El Clasico, both attacks strong, both defences make mistakes"},
+ {home:"Bayern Munich", away:"Dortmund", league:"Bundesliga", pick:"Over 2.5 Goals", type:"goals", confidence:90, form:"Bayern average 3 goals per home game"},
+ {home:"Inter", away:"AC Milan", league:"Serie A", pick:"Under 3.5 Goals", type:"under", confidence:76, form:"Italian derby, tight and tactical game expected"},
+ {home:"PSG", away:"Marseille", league:"Ligue 1", pick:"PSG Win", type:"home", confidence:84, form:"PSG stronger squad and home record"}
+];
+
+function showMatches(){
+  let word = document.getElementById("search").value.toLowerCase();
+  let filter = document.getElementById("filter").value;
+  let html = "";
+
+  matches.forEach(function(m){
+    let team = (m.home + " " + m.away).toLowerCase();
+    if(!team.includes(word)) return;
+    if(filter=="high" && m.confidence < 80) return;
+    if(filter=="goals" && m.type != "goals") return;
+    if(filter=="btts" && m.type != "btts") return;
+
+    html += `
+    <div class="card">
+      <p class="small">${m.league}</p>
+      <p class="teams">${m.home} vs ${m.away}</p>
+      <p class="pick">Prediction: ${m.pick}</p>
+      <p>${m.form}</p>
+      <p>Confidence: ${m.confidence}%</p>
+      <div class="bar"><div class="fill" style="width:${m.confidence}%"></div></div>
+    </div>`;
+  });
+
+  document.getElementById("list").innerHTML = html || "<p>No match found</p>";
+}
+
+showMatches();
+</script>
+</body>
+</html>
