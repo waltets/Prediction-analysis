@@ -135,5 +135,59 @@ setInterval(() => { if(current === "live") load("live"); }, 60000);
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
+<div style="background:#111;border:2px solid #00c853;border-radius:16px;padding:20px;margin:20px;text-align:center;color:white;font-family:sans-serif">
+<div id="regBox">
+<h2 style="color:#00e676">📧 REGISTER FIRST</h2>
+<p>Register with your email to access ABEKO PREDICTION VIP</p>
+<input id="regName" placeholder="Your name" style="width:92%;padding:14px;border-radius:10px;margin:6px 0;font-size:16px">
+<input id="regEmail" type="email" placeholder="Your email" style="width:92%;padding:14px;border-radius:10px;margin:6px 0;font-size:16px">
+<button onclick="registerUser()" style="background:#00c853;color:white;border:0;padding:14px;border-radius:10px;width:100%;font-weight:bold;font-size:16px">✅ REGISTER</button>
+</div>
+<div id="vipBox" style="display:none">
+<h2 style="color:#00e676">👑 VIP TIPS</h2>
+<p id="welcome"></p>
+<p>Daily tips for only <b>UGX 1,000</b></p>
+<p style="font-size:22px"><b>Airtel: 0748433434</b></p>
+<button onclick="navigator.clipboard.writeText('0748433434');alert('Number copied!')" style="background:#00c853;color:white;border:0;padding:14px;border-radius:10px;width:100%;margin:6px 0;font-size:16px">📋 COPY AIRTEL NUMBER</button>
+<a id="waPay" href="#" style="display:block;background:#25D366;color:white;padding:14px;border-radius:10px;text-decoration:none;margin:6px 0">💬 I HAVE PAID - WHATSAPP ME</a>
+<input id="vipCode" placeholder="Enter VIP unlock code" style="width:92%;padding:14px;border-radius:10px;margin:10px 0;font-size:16px">
+<button onclick="unlockVIP()" style="background:gold;color:black;border:0;padding:14px;border-radius:10px;width:100%;font-weight:bold;font-size:16px">🔓 UNLOCK VIP</button>
+<div id="vipTips" style="display:none;margin-top:16px;text-align:left;line-height:1.7"></div>
+</div>
+</div>
+<script>
+function registerUser(){
+ let n=document.getElementById('regName').value.trim(),e=document.getElementById('regEmail').value.trim();
+ if(!n||!e.includes('@')){alert('Enter correct name and email bro');return}
+ localStorage.setItem('abekoUser',JSON.stringify({n,e}));
+ showVIP();
+}
+function showVIP(){
+ let u=JSON.parse(localStorage.getItem('abekoUser')||'null');if(!u)return;
+ document.getElementById('regBox').style.display='none';
+ document.getElementById('vipBox').style.display='block';
+ document.getElementById('welcome').innerHTML='Welcome <b>'+u.n+'</b><br>'+u.e;
+ document.getElementById('waPay').href='https://wa.me/256748433434?text='+encodeURIComponent('Bro I have paid 1k for VIP. Name: '+u.n+' Email: '+u.e+' Send me unlock code');
+}
+showVIP();
+const POWER={'Arsenal':92,'Manchester City':91,'Liverpool':90,'Chelsea':86,'Manchester United':84,'Tottenham Hotspur':84,'Real Madrid':93,'Barcelona':92,'Atlético Madrid':87,'Bayern Munich':92,'Borussia Dortmund':86,'Inter Milan':88,'AC Milan':86,'Juventus':85,'Paris Saint-Germain':91,'Al-Ittihad':84,'Al-Hilal':88,'Al-Nassr':87};
+function pick(h,a){let d=(POWER[h]||75)-(POWER[a]||75);if(d>=10)return[h+' Win',1.45];if(d<=-10)return[a+' Win',1.50];if(Math.abs(d)<=3)return['BTTS Yes',1.75];return['Over 1.5',1.35]}
+function singlePick(h,a){let d=(POWER[h]||75)-(POWER[a]||75);if(d>=8)return[h+' & Over 1.5',2.05];if(d<=-8)return[a+' & Over 1.5',2.10];return['BTTS & Over 2.5',2.20]}
+async function unlockVIP(){
+ if(document.getElementById('vipCode').value.trim()!='ABEKO2026'){alert('Wrong code bro. Pay 1k first.');return}
+ let v=document.getElementById('vipTips');v.style.display='block';v.innerHTML='⏳ ABEKO PREDICTION loading daily games...';
+ let leagues=['eng.1','esp.1','ita.1','ger.1','fra.1','ksa.1'],games=[];
+ let d=new Date(),d2=new Date(Date.now()+86400000),f=x=>x.toISOString().slice(0,10).replaceAll('-','');
+ for(let lg of leagues){try{let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard?dates='+f(d)+'-'+f(d2));let j=await r.json();(j.events||[]).forEach(e=>{let c=e.competitions[0].competitors;let h=c.find(x=>x.homeAway=='home').team.displayName;let a=c.find(x=>x.homeAway=='away').team.displayName;if(e.status.type.state=='pre')games.push({h,a,p:pick(h,a),s:singlePick(h,a)})})}catch(e){}}
+ if(!games.length){v.innerHTML='No upcoming games found today bro. Try tomorrow.';return}
+ function slip(t,col,list){let total=list.reduce((x,g)=>x*g.p[1],1);return `<h3 style="color:${col}">${t}</h3>`+list.map(g=>`${g.h} vs ${g.a} - <b>${g.p[0]}</b> (${g.p[1]})<br>`).join('')+`<b style="color:gold">TOTAL: ${total.toFixed(2)} ODDS</b><br>`}
+ let sg=games[0];
+ v.innerHTML='<h3 style="color:gold">✅ VIP UNLOCKED - ABEKO PREDICTION<br>'+new Date().toDateString()+'</h3>'
+ +`<h3 style="color:#00e5ff">🎯 SINGLE - 2 ODDS</h3>${sg.h} vs ${sg.a} - <b>${sg.s[0]}</b><br><b style="color:gold">TOTAL: ${sg.s[1].toFixed(2)} ODDS</b><br>`
+ +slip('✅ 2 ODDS - WHEN SURE','#00e676',games.slice(0,3))
+ +slip('🔥 10 ODDS - WHEN SURE','orange',games.slice(0,7))
+ +slip('🚶‍♂️💣 30+ ODDS - AKATAMBULA','red',games.slice(0,12));
+}
+</script>
 </body>
 </html>
