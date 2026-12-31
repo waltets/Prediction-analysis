@@ -132,5 +132,8 @@ document.getElementById("search").addEventListener("input", render);
 load("live");
 setInterval(() => { if(current === "live") load("live"); }, 60000);
 </script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
 </body>
 </html>
