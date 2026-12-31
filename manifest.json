@@ -1,12 +1,14 @@
 {
-  "name": "MR ABEKO YENUSU PREDICTIONS",
-  "short_name": "ABEKO PREDICTIONS",
+  "name": "ABEKO PREDICTION",
+  "short_name": "ABEKO",
+  "description": "Football prediction analysis app",
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
   ]
 }
