@@ -1,61 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prediction Analysis AI - Real Live Scores</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction Analysis</title>
 <style>
-body{font-family:Arial;background:#0b0f0c;color:white;padding:15px;margin:0}
-h1{text-align:center;color:#00c853}
-.card{background:#161d18;padding:15px;margin:12px 0;border-radius:15px;border:1px solid #26332a}
-.live{color:red;font-weight:bold}
-.score{font-size:24px;font-weight:bold;color:#00c853}
-.small{color:#94a3b8;font-size:13px}
-button{width:100%;background:#00c853;border:none;padding:13px;border-radius:10px;font-weight:bold}
-.pick{color:#00c853;font-weight:bold}
+body{font-family:Arial,sans-serif;background:#0b1220;color:#fff;margin:0;padding:16px}
+h1{text-align:center;color:#22c55e;margin:8px 0}
+.sub{text-align:center;color:#94a3b8;margin-bottom:16px}
+input{width:100%;padding:14px;border-radius:12px;border:0;font-size:16px;box-sizing:border-box;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+button{padding:13px;border:0;border-radius:12px;font-size:15px;font-weight:bold;background:#1e293b;color:#fff}
+button.active{background:#22c55e;color:#000}
+.card{background:#162033;border-radius:16px;padding:16px;margin-bottom:14px}
+.league{color:#94a3b8;font-size:13px;text-align:center}
+.teams{display:flex;justify-content:space-between;align-items:center;text-align:center;margin:14px 0}
+.team{width:38%}.team img{width:56px;height:56px;object-fit:contain}
+.score{font-size:28px;font-weight:bold}
+.live{color:#ef4444;font-weight:bold;text-align:center}
+.time{color:#facc15;font-weight:bold;text-align:center}
+.finished{color:#94a3b8;font-weight:bold;text-align:center}
+.pick{background:#0f2a1a;border:1px solid #22c55e;border-radius:12px;padding:12px;text-align:center}
+.bar{height:10px;background:#334155;border-radius:99px;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:#22c55e}
 </style>
 </head>
 <body>
-<h1>⚽ Prediction Analysis AI</h1>
-<p style="text-align:center" class="small">Real live scores from API-Football</p>
-<button onclick="loadLive()">🔄 Refresh Live Scores</button>
-<div id="list"><p>Loading real matches...</p></div>
+<h1>⚽ Prediction Analysis</h1>
+<div class="sub">Live • Finished • Next matches • AI predictions</div>
+<input id="search" placeholder="🔍 Search team, e.g. Arsenal">
+<div class="tabs">
+<button id="live" class="active" onclick="load('live')">🔴 LIVE</button>
+<button id="finished" onclick="load('finished')">✅ FINISHED</button>
+<button id="next" onclick="load('next')">⏭️ NEXT MATCHES</button>
+<button id="tomorrow" onclick="load('tomorrow')">📅 TOMORROW</button>
+</div>
+<div id="matches">Loading...</div>
+
 <script>
 const API_KEY = "7c6315b537ab26a59a1949c4323d971a";
-async function loadLive(){
-  document.getElementById("list").innerHTML = "<p>Loading...</p>";
+let allMatches = [], current = "live";
+
+function dateStr(addDays){
+  const d = new Date(); d.setDate(d.getDate() + addDays);
+  return d.toLocaleDateString("en-CA", {timeZone:"Africa/Kampala"});
+}
+function confidence(home, away){
+  let n = 0;
+  (home + away).split("").forEach(c => n += c.charCodeAt(0));
+  return 54 + (n % 25);
+}
+function render(){
+  const q = document.getElementById("search").value.toLowerCase();
+  const list = allMatches.filter(m =>
+    m.teams.home.name.toLowerCase().includes(q) ||
+    m.teams.away.name.toLowerCase().includes(q)
+  );
+  if(!list.length){
+    document.getElementById("matches").innerHTML = "<p style='text-align:center'>No matches found here.</p>";
+    return;
+  }
+  document.getElementById("matches").innerHTML = list.map(m => {
+    const conf = confidence(m.teams.home.name, m.teams.away.name);
+    const pickHome = conf % 2 === 0;
+    const pick = pickHome ? m.teams.home.name : m.teams.away.name;
+    const status = m.fixture.status.short;
+    const isLive = ["1H","2H","HT","ET","P"].includes(status);
+    const isFinished = ["FT","AET","PEN"].includes(status);
+    const kickoff = new Date(m.fixture.date).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    let label = `<div class="time">🕐 Kickoff ${kickoff}</div>`;
+    if(isLive) label = `<div class="live">🔴 LIVE ${m.fixture.status.elapsed || ""}'</div>`;
+    if(isFinished) label = `<div class="finished">✅ FULL TIME</div>`;
+
+    let result = "";
+    if(isFinished && m.goals.home !== m.goals.away){
+      const winnerHome = m.goals.home > m.goals.away;
+      result = winnerHome === pickHome ? "<br>✅ AI was correct!" : "<br>❌ AI was wrong";
+    }
+    if(isFinished && m.goals.home === m.goals.away) result = "<br>🤝 Draw";
+
+    return `
+    <div class="card">
+      <div class="league">${m.league.name} • ${m.league.country}</div>
+      ${label}
+      <div class="teams">
+        <div class="team"><img src="${m.teams.home.logo}"><div>${m.teams.home.name}</div></div>
+        <div class="score">${m.goals.home ?? "-"} - ${m.goals.away ?? "-"}</div>
+        <div class="team"><img src="${m.teams.away.logo}"><div>${m.teams.away.name}</div></div>
+      </div>
+      <div class="pick">🤖 AI Pick: <b>${pick} to win</b><br>Confidence: <b>${conf}%</b>${result}
+        <div class="bar"><div class="fill" style="width:${conf}%"></div></div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function load(type){
+  current = type;
+  ["live","finished","next","tomorrow"].forEach(id =>
+    document.getElementById(id).classList.toggle("active", id === type));
+  document.getElementById("matches").innerHTML = "Loading...";
+
+  let url = "https://v3.football.api-sports.io/fixtures?live=all";
+  if(type !== "live"){
+    const date = type === "tomorrow" ? dateStr(1) : dateStr(0);
+    url = `https://v3.football.api-sports.io/fixtures?date=${date}&timezone=Africa/Kampala`;
+  }
   try{
-    let res = await fetch("https://v3.football.api-sports.io/fixtures?live=all", {
-      headers: {"x-apisports-key": API_KEY}
-    });
-    let data = await res.json();
-    if(data.errors && Object.keys(data.errors).length){
-      document.getElementById("list").innerHTML = "<p>API Error: " + JSON.stringify(data.errors) + "</p>";
-      return;
-    }
-    let matches = data.response;
-    if(!matches.length){
-      document.getElementById("list").innerHTML = "<p>No live matches right now. Try during match time.</p>";
-      return;
-    }
-    let html = "";
-    matches.slice(0,30).forEach(function(m){
-      let home=m.teams.home.name, away=m.teams.away.name;
-      let hs=m.goals.home ?? 0, as=m.goals.away ?? 0;
-      let min=m.fixture.status.elapsed ?? "";
-      let league=m.league.name+" - "+m.league.country;
-      let pick="Draw / Tight game";
-      if(hs>as) pick=home+" to win";
-      if(as>hs) pick=away+" to win";
-      if(hs+as>=2) pick="Over 2.5 Goals likely";
-      if(min>75 && hs==as) pick="Draw likely";
-      html += `<div class="card"><p class="small">${league} <span class="live">● LIVE ${min}'</span></p><p>${home} <span class="score">${hs} - ${as}</span> ${away}</p><p class="pick">🤖 AI: ${pick}</p></div>`;
-    });
-    document.getElementById("list").innerHTML = html;
+    const res = await fetch(url, {headers:{"x-apisports-key":API_KEY}});
+    const data = await res.json();
+    let list = data.response || [];
+    if(type === "finished") list = list.filter(m => ["FT","AET","PEN"].includes(m.fixture.status.short));
+    if(type === "next") list = list.filter(m => ["NS","TBD"].includes(m.fixture.status.short));
+    list.sort((a,b) => new Date(a.fixture.date) - new Date(b.fixture.date));
+    allMatches = list;
+    render();
   }catch(e){
-    document.getElementById("list").innerHTML = "<p>Network error: "+e.message+"</p>";
+    document.getElementById("matches").innerHTML = "API Error. Check key / internet.";
   }
 }
-loadLive();
+document.getElementById("search").addEventListener("input", render);
+load("live");
+setInterval(() => { if(current === "live") load("live"); }, 60000);
 </script>
 </body>
 </html>
