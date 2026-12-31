@@ -1,19 +1,18 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>MR ABEKO YENUSU PREDICTIONS</title>
 <style>
-body{margin:0;font-family:Arial;background:#050505;color:#fff}header{padding:18px;text-align:center;background:#10251b;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:23px}.wrap{max-width:850px;margin:auto;padding:14px}input,select{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #2b4a3a;background:#142e22;color:#fff;margin-top:9px}button{background:#1b3528;color:#fff;border:0;padding:11px 14px;border-radius:25px;font-weight:bold;margin:10px 4px 0 0}.share{background:#f5b301;color:#111}.card{background:linear-gradient(145deg,#233d2e,#1a3024);border:1px solid #355744;border-radius:26px;padding:17px;margin:15px 0}.top{display:flex;justify-content:space-between;gap:9px}.league{background:#2c4a39;color:#65e6a8;padding:8px 13px;border-radius:25px;font-size:13px;font-weight:bold}.time{color:#c7d2ca;font-weight:bold;text-align:right}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px;margin:22px 0}.team{display:flex;align-items:center;gap:9px;font-weight:bold}.away{justify-content:flex-end;text-align:right}.team img{width:42px;height:42px;object-fit:contain}.vs{color:#93a69a;font-weight:bold}.bottom{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid #ffffff22;padding-top:14px;text-align:center}.bottom small{color:#9fb2a6;display:block;margin-bottom:6px}.pickname{color:#65e6a8;font-size:18px;font-weight:bold}.score{font-size:18px;font-weight:bold}.odds{color:#ffb300;font-size:21px;font-weight:bold}.won{color:#65e6a8;font-weight:bold}.lost{color:#ff5b5b;font-weight:bold}.pending{color:#f5b301;font-weight:bold}.total{font-size:20px;color:#f5b301}.lock{filter:blur(7px)}.pay{width:100%;background:#38e07a;color:#07111f;font-size:16px}
+body{margin:0;font-family:Arial;background:#050505;color:#fff}header{padding:18px;text-align:center;background:#10251b;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:23px}.wrap{max-width:850px;margin:auto;padding:14px}input,select{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #2b4a3a;background:#142e22;color:#fff;margin-top:9px}button{background:#1b3528;color:#fff;border:0;padding:11px 14px;border-radius:25px;font-weight:bold;margin:10px 4px 0 0}.share{background:#f5b301;color:#111}.card{background:linear-gradient(145deg,#233d2e,#1a3024);border:1px solid #355744;border-radius:26px;padding:17px;margin:15px 0;line-height:1.6}.top{display:flex;justify-content:space-between;gap:9px}.league{background:#2c4a39;color:#65e6a8;padding:8px 13px;border-radius:25px;font-size:13px;font-weight:bold}.time{color:#c7d2ca;font-weight:bold;text-align:right}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px;margin:22px 0}.team{display:flex;align-items:center;gap:9px;font-weight:bold}.away{justify-content:flex-end;text-align:right}.team img{width:42px;height:42px;object-fit:contain}.vs{color:#93a69a;font-weight:bold}.bottom{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid #ffffff22;padding-top:14px;text-align:center}.bottom small{color:#9fb2a6;display:block;margin-bottom:6px}.pickname{color:#65e6a8;font-size:18px;font-weight:bold}.score{font-size:18px;font-weight:bold}.odds{color:#ffb300;font-size:21px;font-weight:bold}.won{color:#65e6a8;font-weight:bold}.lost{color:#ff5b5b;font-weight:bold}.pending{color:#f5b301;font-weight:bold}.total{font-size:20px;color:#f5b301}.lock{filter:blur(7px)}.pay{width:100%;background:#38e07a;color:#07111f;font-size:16px}label{display:block;margin-top:14px;color:#c7d2ca;font-weight:bold}
 </style></head><body>
-<header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>WALTERS THE MASTER OF PICKS</p></header>
+<header id="hdr"><h1 id="ttl">MR ABEKO YENUSU PREDICTIONS</h1><p>WALTERS THE MASTER OF PICKS</p></header>
 <div class="wrap">
 <input id="q" placeholder="Search team or league..." oninput="render()">
 <select id="lf" onchange="render()"><option value="">All Leagues</option></select>
 <div>
 <button onclick="setDay(0)">📅 Today</button>
 <button onclick="setDay(1)">📅 Tomorrow</button>
+<button onclick="setMode('premium')">⭐ Premium</button>
 <button onclick="setMode('live')">🔴 Live</button>
 <button onclick="setMode('fin')">Finished</button>
 <button onclick="setMode('hist')">History</button>
-<button onclick="alert('Browser menu, Add to Home screen')">📲 Install</button>
-<button onclick="ownerLogin()">🔑 Owner</button>
 </div>
 <div>
 <button onclick="setOdd(0)">All Matches</button>
@@ -24,15 +23,32 @@ body{margin:0;font-family:Arial;background:#050505;color:#fff}header{padding:18p
 <button onclick="setOdd(6)">Odd 6 👑</button>
 <button onclick="setOdd(10)">Odd 10 👑</button>
 </div>
+<div>
+<button onclick="setMode('settings')">⚙️ Settings</button>
+<button onclick="setMode('privacy')">🔒 Privacy</button>
+<button onclick="setMode('contact')">📞 Contact Us</button>
+<button onclick="setMode('info')">ℹ️ Information</button>
+<button onclick="alert('Browser menu, Add to Home screen')">📲 Install</button>
+<button onclick="ownerLogin()">🔑 Owner</button>
+</div>
 <div id="app">Loading world matches...</div></div>
 <script>
-const WA="256752077397",PP=3000,VP=5000,NL=String.fromCharCode(10),OWNER_PIN="4826";
+const NL=String.fromCharCode(10);
+let WA=localStorage.getItem("cfgWA")||"256752077397";
+let PP=+(localStorage.getItem("cfgPP")||3000);
+let VP=+(localStorage.getItem("cfgVP")||5000);
+let OWNER_PIN=localStorage.getItem("cfgPIN")||"4826";
 const LG="eng.1 eng.2 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 fra.1 fra.2 ned.1 por.1 tur.1 bel.1 sco.1 aut.1 sui.1 den.1 nor.1 swe.1 pol.1 cze.1 cro.1 gre.1 uefa.champions uefa.europa uefa.europa.conf usa.1 mex.1 bra.1 arg.1 jpn.1 kor.1 aus.1 rsa.1 egy.1 mar.1 sau.1".split(" ");
 let all=[],mode="day",dayOff=0,oddT=0,slip="",curPlan="premium",isOwner=sessionStorage.getItem("owner")=="1";
 const pad=n=>String(n).padStart(2,"0");
 const localDay=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
 const ds=d=>d.toISOString().slice(0,10).replaceAll("-","");
 const dayStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return localDay(d)};
+function applyTheme(){
+let t=localStorage.getItem("cfgTheme")||"gold";
+let c=t=="blue"?"#38b6ff":t=="green"?"#38e07a":"#f5b301";
+ttl.style.color=c;hdr.style.borderBottom="3px solid "+c;
+}
 function ownerLogin(){
 if(isOwner){isOwner=false;sessionStorage.removeItem("owner");alert("Owner locked");render();return}
 let pin=prompt("Enter Owner PIN");
@@ -57,6 +73,7 @@ return(j.events||[]).map(e=>{let x=e.competitions[0],h=x.competitors.find(v=>v.h
 return{id:e.id,league:j.leagues?.[0]?.name||c,time:e.date,day:localDay(new Date(e.date)),home:h.team.displayName,away:a.team.displayName,hl:h.team.logo||"",al:a.team.logo||"",hs:+h.score,as:+a.score,state:e.status.type.state,pred:ai(h,a)}});
 }
 async function load(){
+applyTheme();
 let jobs=[];[-1,0,1,2].forEach(n=>{let d=new Date();d.setDate(d.getDate()+n);LG.forEach(c=>jobs.push(getLG(c,d)))});
 let r=await Promise.allSettled(jobs),seen=new Set();
 all=r.flatMap(x=>x.status=="fulfilled"?x.value:[]).filter(m=>{let k=m.id+m.day;return seen.has(k)?false:(seen.add(k),true)});
@@ -107,12 +124,68 @@ if(!keys.length)return '<div class="card">History starts today.</div>';
 let h=keys.map(k=>{let d=JSON.parse(localStorage.getItem(k));return '<div class="card"><h3>'+k.slice(5)+'</h3>'+[2,4,10].map(t=>'<p><b>Odd '+t+'</b> • '+d[t].total+'<br>'+d[t].picks.map(p=>{let m=all.find(x=>x.id==p.id);if(!m||m.state!="post")return t==2||isOwner?p.home+" vs "+p.away+"<br>"+p.tip+" ("+p.odd+") • Pending":p.home+" vs "+p.away+"<br>🔒 Locked until finished";fin++;let w=check(p.tip,m.hs,m.as);if(w)won++;return p.home+" vs "+p.away+"<br>"+p.tip+" ("+p.odd+") • "+(w?"Won":"Lost")+" "+m.hs+"-"+m.as}).join("<br>")+'</p>').join("")+'</div>'}).join("");
 return '<div class="card"><div class="total">📊 Accuracy: '+(fin?Math.round(won/fin*100)+"% ("+won+"/"+fin+")":"No finished picks yet")+'</div></div>'+h;
 }
+function premiumHTML(){
+let label=dayOff?"Tomorrow":"Today";
+return '<div class="card"><div class="total">⭐ Premium Matches • '+label+'</div><p>Different matches in every category. Tap a category to view.</p></div>'
++[3,4,5,6,10].map(t=>{let a=getSlip(t,dayStr(dayOff));let plan=t<=4?"⭐ Premium":"👑 VIP";let pr=t<=4?PP:VP;
+return '<div class="card"><div class="total">'+plan+' • Odd '+t+' • Total '+a.total+'</div><p>'+a.picks.length+' matches • UGX '+pr.toLocaleString()+'</p><p>'+a.picks.map(p=>p.m.home+" vs "+p.m.away).join("<br>")+'</p><button class="share" onclick="setOdd('+t+')">View Odd '+t+'</button></div>'}).join("");
+}
+function settingsHTML(){
+if(!isOwner)return '<div class="card"><div class="total">⚙️ Settings</div><p>Owner only. Tap 🔑 Owner and enter PIN first.</p><button class="share" onclick="ownerLogin()">🔑 Owner Login</button></div>';
+return '<div class="card"><div class="total">⚙️ Advanced Settings</div>'
++'<label>WhatsApp Number</label><input id="setWA" value="'+WA+'">'
++'<label>Premium Price UGX</label><input id="setPP" type="number" value="'+PP+'">'
++'<label>VIP Price UGX</label><input id="setVP" type="number" value="'+VP+'">'
++'<label>Theme</label><select id="setTheme"><option value="gold">Gold</option><option value="green">Green</option><option value="blue">Blue</option></select>'
++'<button class="pay" onclick="saveSettings()">Save Settings</button>'
++'<label>Current PIN</label><input id="oldPin" type="password" placeholder="Current PIN">'
++'<label>New PIN</label><input id="newPin" type="password" placeholder="New PIN">'
++'<label>Confirm New PIN</label><input id="newPin2" type="password" placeholder="Confirm PIN">'
++'<button class="share" onclick="changePin()">Change PIN</button>'
++'<label>Danger Zone</label>'
++'<button onclick="clearHistory()">Clear History</button>'
++'<button onclick="resetSettings()">Reset All Settings</button>'
++'<p><small>Settings save on this phone only.</small></p></div>';
+}
+function saveSettings(){
+WA=setWA.value.trim();PP=+setPP.value;VP=+setVP.value;
+localStorage.setItem("cfgWA",WA);localStorage.setItem("cfgPP",PP);localStorage.setItem("cfgVP",VP);localStorage.setItem("cfgTheme",setTheme.value);
+applyTheme();alert("Settings saved");render();
+}
+function changePin(){
+if(oldPin.value!=OWNER_PIN){alert("Current PIN wrong");return}
+if(newPin.value.length<4){alert("PIN must be at least 4 numbers");return}
+if(newPin.value!=newPin2.value){alert("New PINs do not match");return}
+OWNER_PIN=newPin.value;localStorage.setItem("cfgPIN",OWNER_PIN);alert("PIN changed successfully");
+}
+function clearHistory(){
+Object.keys(localStorage).filter(k=>k.startsWith("hist_")).forEach(k=>localStorage.removeItem(k));
+alert("History cleared");render();
+}
+function resetSettings(){
+["cfgWA","cfgPP","cfgVP","cfgPIN","cfgTheme"].forEach(k=>localStorage.removeItem(k));
+alert("Settings reset. Reloading.");location.reload();
+}
+function privacyHTML(){
+return '<div class="card"><div class="total">🔒 Privacy Policy</div><p>MR ABEKO YENUSU PREDICTIONS does not collect your name, password, or bank details.</p><p>Settings and history are saved only on your phone.</p><p>When you tap Pay via WhatsApp, you go to WhatsApp and chat directly with WALTERS.</p><p>Never share your Owner PIN with anyone.</p></div>';
+}
+function contactHTML(){
+return '<div class="card"><div class="total">📞 Contact Us</div><p><b>WALTERS THE MASTER OF PICKS</b></p><p>WhatsApp: '+WA+'</p><p>Premium: UGX '+PP.toLocaleString()+' • VIP: UGX '+VP.toLocaleString()+'</p><button class="pay" onclick="location.href=\'https://wa.me/\'+WA">Chat on WhatsApp</button></div>';
+}
+function infoHTML(){
+return '<div class="card"><div class="total">ℹ️ Information</div><p><b>MR ABEKO YENUSU PREDICTIONS</b></p><p>Daily football predictions for Today and Tomorrow.</p><p>Odd 2 is free. Odd 3 to 4 is Premium. Odd 5 to 10 is VIP.</p><p>Every category uses different matches, one safe market per game.</p><p>Predictions are opinions, not guarantees. Bet responsibly, 18+ only.</p><p>Version 2.0</p></div>';
+}
 function render(){
+if(mode=="settings"){app.innerHTML=settingsHTML();let th=document.getElementById("setTheme");if(th)th.value=localStorage.getItem("cfgTheme")||"gold";return}
+if(mode=="privacy"){app.innerHTML=privacyHTML();return}
+if(mode=="contact"){app.innerHTML=contactHTML();return}
+if(mode=="info"){app.innerHTML=infoHTML();return}
 if(!all.length){app.innerHTML="Loading world matches...";return}
 if(mode=="hist"){app.innerHTML=histHTML();return}
+if(mode=="premium"){app.innerHTML=premiumHTML();return}
 if(oddT){
 let label=dayOff?"Tomorrow":"Today",a=getSlip(oddT,dayStr(dayOff)),locked=oddT>2&&!isOwner,pr=oddT<=4?PP:VP;curPlan=oddT<=4?"premium":"vip";
-slip=locked?"🔥 MR ABEKO YENUSU PREDICTIONS"+NL+label+" "+curPlan.toUpperCase()+" Odd "+oddT+" ready. Total "+a.total+NL+"Pay WhatsApp: 0752077397":"🔥 MR ABEKO YENUSU PREDICTIONS"+NL+label+" Odd "+oddT+" • Total "+a.total+NL+NL+a.picks.map((p,i)=>(i+1)+". "+p.m.home+" vs "+p.m.away+NL+p.c.name+" ("+p.c.odd+")").join(NL+NL)+NL+NL+"Premium/VIP: 0752077397";
+slip=locked?"🔥 MR ABEKO YENUSU PREDICTIONS"+NL+label+" "+curPlan.toUpperCase()+" Odd "+oddT+" ready. Total "+a.total+NL+"Pay WhatsApp: "+WA:"🔥 MR ABEKO YENUSU PREDICTIONS"+NL+label+" Odd "+oddT+" • Total "+a.total+NL+NL+a.picks.map((p,i)=>(i+1)+". "+p.m.home+" vs "+p.m.away+NL+p.c.name+" ("+p.c.odd+")").join(NL+NL)+NL+NL+"Premium/VIP: "+WA;
 app.innerHTML='<div class="card"><div class="total">📅 '+label+' • Odd '+oddT+' • Total '+a.total+(isOwner?" • 🔑 Owner":"")+'</div><small>'+a.picks.length+' different games • One safe market per game</small><br><button class="share" onclick="shareSlip()">Share Slip</button><button onclick="copySlip()">Copy Picks</button>'+(locked?'<p>🔒 Locked. Pay UGX '+pr.toLocaleString()+' via WhatsApp, send screenshot, receive picks.</p><button class="pay" onclick="pay()">Pay via WhatsApp</button>':"")+'</div>'+(a.picks.length?a.picks.map(p=>card(p.m,p.c,locked)).join(""):'<div class="card">No games yet.</div>');
 return;
 }
