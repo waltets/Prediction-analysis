@@ -3,58 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ABEKO PREDICTION - AI VIP TIPS</title>
+<meta name="theme-color" content="#06130b">
+<title>ABEKO PREDICTION | Football Intelligence</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#04120a;color:#fff;font-family:Arial,sans-serif;padding-bottom:90px}
-header{background:linear-gradient(135deg,#0b3d1e,#145c2e);padding:22px 15px;text-align:center;border-bottom:3px solid gold}
-header h1{margin:0;color:gold;font-size:30px;letter-spacing:1px}
-header p{margin:6px 0;color:#d7ffe2}
-.badge{display:inline-block;background:gold;color:#000;padding:5px 12px;border-radius:20px;font-weight:bold;font-size:13px}
-.card{background:#0d2417;margin:15px;padding:18px;border-radius:16px;border:1px solid #1f6b3a;box-shadow:0 4px 15px rgba(0,0,0,.4)}
-.card h2{margin-top:0;color:gold}
-.cat{display:flex;justify-content:space-between;background:#12331f;padding:14px;margin:10px 0;border-radius:12px;font-weight:bold}
-.lock{color:gold}
-button{background:linear-gradient(90deg,gold,#ffb300);border:0;padding:15px;width:100%;border-radius:12px;font-weight:bold;font-size:17px;margin:8px 0}
-button:active{transform:scale(.98)}
-input{width:100%;padding:14px;margin:7px 0;border-radius:10px;border:0;font-size:16px}
-a{color:#00e676;font-weight:bold;text-decoration:none}
-.game{background:#081a10;padding:11px;margin:8px 0;border-radius:10px;border-left:4px solid gold;line-height:1.5}
-.conf{color:#00e5ff;font-weight:bold}
-.total{color:gold;font-size:19px;font-weight:bold}
-.won{color:#00e676;font-weight:bold}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0b3d1e;display:flex;border-top:2px solid gold;z-index:9}
-.nav div{flex:1;text-align:center;padding:13px 2px;font-size:13px}
-.nav b{color:gold}
-.small{font-size:13px;color:#b9d8c2;line-height:1.5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06130b;color:#fff;font-family:Arial,sans-serif;padding-bottom:80px}
+header{background:linear-gradient(120deg,#063d20,#0d2818);padding:20px 15px;border-bottom:2px solid #d9ae24}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#f4ca45}
+.logo span{color:white}
+.live{font-size:11px;color:#00e59b;background:#103b27;padding:8px 12px;border-radius:20px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.hero{background:linear-gradient(120deg,#104b29,#092416);border:1px solid #27623b;border-radius:16px;padding:22px;margin-bottom:18px}
+.hero h1{font-size:25px;color:#f4ca45;margin-bottom:8px}
+.hero p{font-size:13px;color:#b9d6c0;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#071a0f;padding:14px;border-radius:11px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#f4ca45}
+.stat small{font-size:11px;color:#a9c5b0}
+.grid{display:grid;grid-template-columns:1fr 290px;gap:16px}
+.panel{background:#10251a;border:1px solid #28553a;border-radius:14px;padding:16px;margin-bottom:15px}
+.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.title h2{font-size:17px;color:#f4ca45}
+.title small{color:#00df92;font-size:11px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+input,select{background:#071a0f;border:1px solid #315b40;color:white;padding:12px;border-radius:9px;min-width:0;flex:1}
+.match{background:#081b10;border:1px solid #254a32;padding:15px;border-radius:12px;margin-bottom:12px}
+.match-head{display:flex;justify-content:space-between;color:#a5bba9;font-size:11px;margin-bottom:15px}
+.league{color:#f4ca45;font-weight:bold}
+.teams{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:10px}
+.team{flex:1;font-weight:bold;font-size:14px}
+.vs{color:#f4ca45;font-size:11px}
+.market{background:#102b1b;border-radius:9px;padding:12px;margin-top:13px}
+.market h4{color:#f4ca45;font-size:12px;margin-bottom:9px}
+.predictions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.pred{background:#07180e;padding:10px;border-radius:7px;font-size:12px}
+.pred b{display:block;color:#00df92;margin-top:5px}
+.badge{display:inline-block;background:#173e27;color:#00e59b;padding:5px 8px;border-radius:5px;font-size:10px;margin-top:10px}
+.sidebar h3{color:#f4ca45;font-size:15px;margin-bottom:12px}
+.side-item{border-bottom:1px solid #294b34;padding:12px 0;font-size:12px;color:#c1d5c6;line-height:1.6}
+.side-item strong{color:#fff}
+button{background:#e4b62e;border:0;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer;color:#101010}
+button.secondary{background:#183d27;color:white;border:1px solid #376344}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b2918;border-top:2px solid #d9ae24;display:flex;z-index:10}
+.nav button{flex:1;background:transparent;color:#adc5b4;border-radius:0;font-size:11px;padding:12px 3px}
+.nav button.active{color:#f4ca45}
+.hidden{display:none}
+.empty{text-align:center;padding:30px;color:#a8c0ae;font-size:13px}
+footer{text-align:center;color:#789681;font-size:11px;padding:25px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.logo{font-size:20px}}
+@media(max-width:400px){.team{font-size:12px}.hero h1{font-size:21px}.stats{gap:5px}}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>⚽ ABEKO PREDICTION</h1>
-<p>Daily AI Football Tips Uganda</p>
-<span class="badge">🧠 AI ENGINE V3</span>
+<div class="top">
+<div class="logo">⚽ ABEKO <span>PREDICTION</span></div>
+<div class="live">● FOOTBALL ANALYTICS</div>
+</div>
 </header>
 
-<div class="card" id="freeBox">
-<h2>🆓 FREE TIPS</h2>
-<p>Watch ad to unlock today's AI Free 2 Odds.</p>
-<button onclick="freeTip()">▶️ WATCH AD - UNLOCK FREE</button>
-<div id="freeOut"></div>
+<div class="container">
+
+<div class="hero">
+<h1>AI FOOTBALL INTELLIGENCE</h1>
+<p>Football statistics, match analysis and data-driven forecasting in one professional platform.</p>
+
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><small>Fixtures</small></div>
+<div class="stat"><strong id="pending">0</strong><small>Upcoming</small></div>
+<div class="stat"><strong id="done">0</strong><small>Completed</small></div>
+</div>
 </div>
 
-<div class="card" id="vipBox">
-<h2>👑 VIP CATEGORIES</h2>
-<div class="cat"><span>🤝 DRAWS VIP</span><span class="lock">🔒 VIP</span></div>
-<div class="cat"><span>🎯 CORRECT SCORE VIP</span><span class="lock">🔒 VIP</span></div>
-<div class="cat"><span>⏱️ HT/FT VIP</span><span class="lock">🔒 VIP</span></div>
-<div class="cat"><span>🔥 2+ ODDS VIP</span><span class="lock">🔒 VIP</span></div>
-<div class="cat"><span>⚽ BTTS VIP</span><span class="lock">🔒 VIP</span></div>
-<div class="cat"><span>📈 OVER 2.5 VIP</span><span class="lock">🔒 VIP</span></div>
-<div class="cat"><span>🛡️ DOUBLE CHANCE VIP</span><span class="lock">🔒 VIP</span></div>
-<div class="cat"><span>💎 SPECIAL VVIP</span><span class="lock">🔒 VVIP</span></div>
-<input id="name" placeholder="Your name">
-<input id="phone" placeholder="Your phone number">
-<input id="code" placeholder="Enter VIP code after paying 1k">
-<button onclick="unlock()">🔓 UNLOCK ALL VIP - 1,000 UGX</button>
-<p><a href="https://wa.me/256748433
+<div class="grid">
+
+<main>
+
+<section id="home" class="panel">
+<div class="title">
+<h2>⚽ MATCH CENTRE</h2>
+<small id="today"></small>
+</div>
+
+<div class="filters">
+<input id="search" placeholder="Search teams..." oninput="render()">
+<select id="league" onchange="render()">
+<option value="all">All leagues</option>
+<option>Premier League</option>
+<option>La Liga</option>
+<option>Serie A</option>
+<option>Bundesliga</option>
+</select>
+</div>
+
+<div id="matches"></div>
+</section>
+
+<section id="analysis" class="panel hidden">
+<div class="title"><h2>📊 ANALYSIS CENTRE</h2></div>
+<div class="side-item">Team form — Requires verified recent match data.</div>
+<div class="side-item">Head-to-head — Requires historical match records.</div>
+<div class="side-item">Home and away performance — Requires team statistics.</div>
+<div class="side-item">Goals analysis — Requires verified scoring records.</div>
+</section>
+
+<section id="results" class="panel hidden">
+<div class="title"><h2>🏆 RESULTS CENTRE</h2></div>
+<div id="resultList" class="empty">No verified completed matches available.</div>
+</section>
+
+<section id="about" class="panel hidden">
+<div class="title"><h2>ABOUT ABEKO</h2></div>
+<p style="font-size:13px;color:#b9d6c0;line-height:1.8">
+ABEKO PREDICTION is a football analytics project focused on match statistics, historical performance and data-driven forecasts.
+<br><br>
+All forecasts are uncertain and must not be treated as guaranteed outcomes.
+</p>
+</section>
+
+</main>
+
+<aside class="sidebar">
+
+<div class="panel">
+<h3>🧠 AI ENGINE</h3>
+<div class="side-item"><strong>Forecasting</strong><br>Data-driven analysis interface.</div>
+<div class="side-item"><strong>Statistics</strong><br>Team performance information.</div>
+<div class="side-item"><strong>Results</strong><br>Historical match evaluation.</div>
+<span class="badge">DEMO MODE</span>
+</div>
+
+<div class="panel">
+<h3>📈 PREDICTION MARKETS</h3>
+<div class="side-item">Match Result</div>
+<div class="side-item">Correct Score</div>
+<div class="side-item">Both Teams To Score</div>
+<div class="side-item">Over / Under Goals</div>
+<div class="side-item">Double Chance</div>
+<div class="side-item">Half Time / Full Time</div>
+</div>
+
+<div class="panel">
+<h3>⚙️ SYSTEM STATUS</h3>
+<div class="side-item">Website: <strong>Online</strong></div>
+<div class="side-item">Football API: <strong>Not connected</strong></div>
+<div class="side-item">AI service: <strong>Not connected</strong></div>
+<div class="side-item">Results API: <strong>Not connected</strong></div>
+</div>
+
+</aside>
+
+</div>
+</div>
+
+<footer>
+ABEKO PREDICTION © 2026<br>
+Football intelligence and statistical analysis.
+</footer>
+
+<nav class="nav">
+<button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
+<button onclick="showPage('analysis',this)">📊<br>Analysis</button>
+<button onclick="showPage('results',this)">🏆<br>Results</button>
+<button onclick="showPage('about',this)">ℹ️<br>About</button>
+</nav>
+
+<script>
+
+const fixtures=[
+{home:"Arsenal",away:"Chelsea",league:"Premier League",status:"demo"},
+{home:"Liverpool",away:"Manchester City",league:"Premier League",status:"demo"},
+{home:"Barcelona",away:"Real Madrid",league:"La Liga",status:"demo"},
+{home:"Inter Milan",away:"AC Milan",league:"Serie A",status:"demo"},
+{home:"Bayern Munich",away:"Borussia Dortmund",league:"Bundesliga",status:"demo"}
+];
+
+function render(){
+
+const query=document.getElementById("search").value.toLowerCase();
+const league=document.getElementById("league").value;
+
+let list=fixtures.filter(m=>
+(m.home+" "+m.away).toLowerCase().includes(query)&&
+(league==="all"||m.league===league)
+);
+
+document.getElementById("matches").innerHTML=list.length?
+list.map(m=>`
+<div class="match">
+
+<div class="match-head">
+<span class="league">${m.league}</span>
+<span>Illustrative fixture</span>
+</div>
+
+<div class="teams">
+<div class="team">${m.home}</div>
+<div class="vs">VS</div>
+<div class="team">${m.away}</div>
+</div>
+
+<div class="market">
+<h4>AVAILABLE ANALYSIS MARKETS</h4>
+<div class="predictions">
+<div class="pred">Match result<b>Awaiting data</b></div>
+<div class="pred">Correct score<b>Awaiting data</b></div>
+<div class="pred">BTTS<b>Awaiting data</b></div>
+<div class="pred">Over/Under<b>Awaiting data</b></div>
+</div>
+</div>
+
+<span class="badge">DEMO DATA — NOT A REAL FIXTURE</span>
+</div>
+`).join(""):'<div class="empty">No matches found.</div>';
+
+document.getElementById("total").textContent="—";
+document.getElementById("pending").textContent="—";
+document.getElementById("done").textContent="—";
+
+}
+
+function showPage(id,button){
+
+document.querySelectorAll("main section").forEach(el=>{
+el.classList.add("hidden");
+});
+
+document.getElementById(id).classList.remove("hidden");
+
+document.querySelectorAll(".nav button").forEach(el=>{
+el.classList.remove("active");
+});
+
+button.classList.add("active");
+
+}
+
+document.getElementById("today").textContent=
+new Date().toLocaleDateString("en-UG");
+
+render();
+
+</script>
+
+</body>
+</html>
