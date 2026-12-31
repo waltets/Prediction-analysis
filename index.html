@@ -1,43 +1,43 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google-site-verification" content="8e7Q5L3b1r1aM1p6s2t0v9w8x7y6z5a4b3c2d1e0f">
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MR ABEKO YENUSU PREDICTIONS</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#07111f;color:#fff}
-header{padding:22px 14px;text-align:center;background:#0b1b31;border-bottom:3px solid #f5b301}
-h1{margin:0;color:#f5b301;font-size:25px;letter-spacing:1px}
-.sub{color:#bcd0ea;margin-top:7px;font-size:14px}
-.wrap{max-width:900px;margin:auto;padding:14px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #29476d;background:#0d213c;color:#fff;font-size:16px}
-.tabs,.cats{display:flex;gap:8px;overflow:auto;padding:14px 0}
-button{border:0;border-radius:25px;padding:11px 17px;background:#132c4c;color:#fff;font-weight:bold;white-space:nowrap;cursor:pointer}
-button.active{background:#f5b301;color:#111}
-.cats button{background:#10263f;border:1px solid #f5b301;color:#f5b301}
-.cats button.active{background:#f5b301;color:#111}
-.card{background:#0d213c;border:1px solid #21456e;border-radius:16px;padding:16px;margin:12px 0}
-.league{color:#8fb7e8;font-size:13px}.teams{font-size:19px;font-weight:bold;margin:9px 0}
-.score{color:#f5b301;font-size:22px}.pick{margin-top:10px;background:#07182c;padding:12px;border-radius:11px;line-height:1.6}
-.odd{color:#38e07a;font-weight:bold}.lock{filter:blur(5px);user-select:none}
-.pay{width:100%;background:#38e07a;color:#07111f;font-size:17px;margin-top:12px}
-small{color:#a9bfd9}.won{color:#38e07a}.lost{color:#ff5b5b}.pending{color:#f5b301}
-.modal{display:none;position:fixed;inset:0;background:#000c;padding:20px;z-index:9}
-.box{background:#0d213c;max-width:450px;margin:70px auto;padding:22px;border-radius:18px}
-.box input{margin:9px 0}.close{background:#29476d;width:100%;margin-top:9px}
-</style></head><body>
-<header><h1>MR ABEKO YENUSU PREDICTIONS</h1><div class="sub">AI Football Predictions • Daily Sure Tips</div></header>
-<div class="wrap">
-<input id="search" placeholder="Search team or league..." oninput="render()">
-<div class="tabs" id="tabs"></div>
-<div class="cats" id="cats"></div>
-<div id="app">Loading real matches...</div>
-</div>
-
-<div class="modal" id="modal"><div class="box">
-<h2 id="planTitle">Premium</h2><p id="planPrice"></p>
-<input id="email" placeholder="Email address">
-<input id="phone" placeholder="MTN / Airtel number e.g. 2567...">
-<button class="pay" onclick="pay()">Pay with Pesapal</button>
-<button class="close" onclick="modal.style.display='none'">Close</button>
-<p><small>MTN MoMo • Airtel Money • Visa • Mastercard</small></p>
-</div
+<style>body{margin:0;font-family:Arial;background:#07111f;color:#fff}header{padding:20px;text-align:center;background:#0b1b31;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:24px}.wrap{max-width:850px;margin:auto;padding:14px}.card{background:#0d213c;border:1px solid #21456e;border-radius:15px;padding:16px;margin:12px 0}.league{color:#8fb7e8;font-size:13px}.teams{font-size:19px;font-weight:bold;margin:9px 0}.pick{background:#07182c;padding:12px;border-radius:10px;line-height:1.7}.odd{color:#38e07a;font-weight:bold}button{background:#f5b301;border:0;padding:11px 16px;border-radius:25px;font-weight:bold;margin:4px}.off{background:#132c4c;color:#fff}</style></head>
+<body><header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>AI does the work</p></header>
+<div class="wrap"><div id="days"></div><div id="app">AI loading matches...</div></div>
+<script>
+const LEAGUES=[["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["ned.1","Eredivisie"],["por.1","Primeira Liga"],["eng.2","Championship"]];
+let offset=0;
+days.innerHTML=[0,1].map(d=>`<button id="d${d}" onclick="offset=${d};load()">${d==0?"Today":"Tomorrow"}</button>`).join("");
+function ds(d){return d.toISOString().slice(0,10).replaceAll("-","")}
+function strength(team){
+ let r=team.records?.[0]?.summary||"0-0-0",p=r.split("-").map(Number);
+ let games=p[0]+p[1]+p[2]; if(!games)return 50;
+ return ((p[0]*3+p[1])/(games*3))*100;
+}
+function ai(home,away){
+ let hs=strength(home)+8, as=strength(away); // home advantage
+ let total=hs+as, hp=Math.round(hs/total*72), ap=Math.round(as/total*72), dp=100-hp-ap;
+ let options=[["1X",hp+dp],["X2",ap+dp],["Home Win",hp],["Away Win",ap],["Over 1.5",Math.min(88,58+Math.round((hs+as)/8))]];
+ options.sort((a,b)=>b[1]-a[1]);
+ let best=options[0];
+ return{tip:best[0],prob:best[1],odd:(100/best[1]*1.05).toFixed(2),hp,dp,ap,formH:home.records?.[0]?.summary||"-",formA:away.records?.[0]?.summary||"-"};
+}
+async function load(){
+ d0.className=offset==0?"":"off";d1.className=offset==1?"":"off";
+ app.innerHTML="AI loading matches...";
+ let date=new Date();date.setDate(date.getDate()+offset);
+ let all=[];
+ for(let [code,name] of LEAGUES){
+  try{
+   let j=await(await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${ds(date)}`)).json();
+   for(let e of j.events||[]){
+    let c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=="home"),a=c.competitors.find(x=>x.homeAway=="away");
+    if(e.status.type.state!="pre")continue;
+    all.push({league:name,time:e.date,home:h.team.displayName,away:a.team.displayName,pred:ai(h,a)});
+   }
+  }catch(e){}
+ }
+ all.sort((a,b)=>b.pred.prob-a.pred.prob);
+ app.innerHTML=all.length?all.map(m=>`<div class="card"><div class="league">${m.league} • ${new Date(m.time).toLocaleString()}</div><div class="teams">${m.home} vs ${m.away}</div><div class="pick">🤖 AI Pick: <b>${m.pred.tip}</b><br>Confidence: ${m.pred.prob}% • Estimated Odd: <span class="odd">${m.pred.odd}</span><br>Home ${m.pred.hp}% • Draw ${m.pred.dp}% • Away ${m.pred.ap}%<br><small>Form W-D-L: ${m.pred.formH} vs ${m.pred.formA}</small></div></div>`).join(""):"No upcoming matches found today.";
+}
+load();
+</script></body></html>
