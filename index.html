@@ -1,46 +1,32 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MR ABEKO YENUSU PREDICTIONS</title>
-<style>body{margin:0;font-family:Arial;background:#07111f;color:#fff}header{padding:20px;text-align:center;background:#0b1b31;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:24px}.wrap{max-width:850px;margin:auto;padding:14px}input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #29476d;background:#0d213c;color:#fff}.card{background:#0d213c;border:1px solid #21456e;border-radius:15px;padding:16px;margin:12px 0}.league{color:#8fb7e8;font-size:13px}.teams{font-size:19px;font-weight:bold;margin:9px 0}.pick{background:#07182c;padding:12px;border-radius:10px;line-height:1.7}.odd{color:#38e07a;font-weight:bold}button{background:#132c4c;color:#fff;border:0;padding:11px 15px;border-radius:25px;font-weight:bold;margin:12px 4px 0 0}button.active{background:#f5b301;color:#111}.total{font-size:20px;color:#f5b301}</style></head>
-<body><header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>AI does the work</p></header>
-<div class="wrap"><input id="q" placeholder="Search team or league..." oninput="render()"><div id="menu"></div><div id="app">AI loading...</div></div>
+<style>body{margin:0;font-family:Arial;background:#07111f;color:#fff}header{padding:20px;text-align:center;background:#0b1b31;border-bottom:3px solid #f5b301}h1{color:#f5b301;margin:0;font-size:24px}.wrap{max-width:850px;margin:auto;padding:14px}input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #29476d;background:#0d213c;color:#fff}.card{background:#0d213c;border:1px solid #21456e;border-radius:15px;padding:16px;margin:12px 0}.league{color:#8fb7e8;font-size:13px}.teams{font-size:19px;font-weight:bold;margin:9px 0}.pick{background:#07182c;padding:12px;border-radius:10px;line-height:1.7}.odd{color:#38e07a;font-weight:bold}button{background:#132c4c;color:#fff;border:0;padding:11px 15px;border-radius:25px;font-weight:bold;margin:12px 4px 0 0}button.active{background:#f5b301;color:#111}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.m{background:#10263f;padding:10px;border-radius:9px;font-size:14px;line-height:1.5}.total{font-size:20px;color:#f5b301}</style></head>
+<body><header><h1>MR ABEKO YENUSU PREDICTIONS</h1><p>WALTERS THE MASTER OF PICKS</p></header>
+<div class="wrap"><input id="q" placeholder="Search team or league..." oninput="render()"><div id="menu"></div><div id="app">AI loading world matches...</div></div>
 <script>
-const LEAGUES=[["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["ned.1","Eredivisie"],["por.1","Primeira Liga"],["tur.1","Super Lig"],["bel.1","Belgium Pro League"],["sco.1","Scotland"],["eng.2","Championship"],["esp.2","La Liga 2"],["ita.2","Serie B"],["ger.2","Bundesliga 2"],["fra.2","Ligue 2"],["usa.1","MLS"],["bra.1","Brazil Serie A"],["arg.1","Argentina"],["mex.1","Liga MX"],["jpn.1","J1 League"],["kor.1","K League"],["aus.1","A-League"],["rsa.1","South Africa"]];
+const CODES="eng.1 eng.2 eng.3 eng.4 eng.5 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 ger.3 fra.1 fra.2 ned.1 ned.2 por.1 tur.1 bel.1 sco.1 sco.2 aut.1 sui.1 den.1 nor.1 swe.1 fin.1 isl.1 irl.1 pol.1 cze.1 svk.1 hun.1 cro.1 srb.1 rou.1 bul.1 gre.1 ukr.1 rus.1 isr.1 cyp.1 uefa.champions uefa.europa uefa.europa.conf usa.1 mex.1 can.1 bra.1 bra.2 arg.1 chi.1 col.1 per.1 uru.1 par.1 ecu.1 bol.1 ven.1 conmebol.libertadores conmebol.sudamericana jpn.1 kor.1 chn.1 ind.1 tha.1 idn.1 aus.1 nzl.1 afc.champions rsa.1 egy.1 mar.1 tun.1 alg.1 nga.1 gha.1 ken.1 tan.1 uga.1 zam.1 caf.champions sau.1 uae.1 qat.1 irn.1 irq.1 fifa.world";
+const LEAGUES=CODES.split(" ");
 let view="today",matches=[];
 const MENU=[["today","Today"],["tomorrow","Tomorrow"],["odd2","Odd 2 Single"],["odd4","Odd 4"],["odd10","Odd 10"]];
-menu.innerHTML=MENU.map(x=>`<button data-v="${x[0]}" onclick="view='${x[0]}';view=='tomorrow'||view=='today'?load():render()">${x[1]}</button>`).join("");
+menu.innerHTML=MENU.map(x=>`<button data-v="${x[0]}" onclick="view='${x[0]}';(view=='today'||view=='tomorrow')?load():render()">${x[1]}</button>`).join("");
 function ds(d){return d.toISOString().slice(0,10).replaceAll("-","")}
 function strength(t){let p=(t.records?.[0]?.summary||"0-0-0").split("-").map(Number),g=p[0]+p[1]+p[2];return g?((p[0]*3+p[1])/(g*3))*100:50}
+function pois(k,x){let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-x)*Math.pow(x,k)/f}
 function ai(h,a){
- let hs=strength(h)+8,as=strength(a),hp=Math.round(hs/(hs+as)*72),ap=Math.round(as/(hs+as)*72),dp=100-hp-ap;
- let o=[["1X",hp+dp],["X2",ap+dp],["Home Win",hp],["Away Win",ap],["Over 1.5",Math.min(88,58+Math.round((hs+as)/8))]].sort((x,y)=>y[1]-x[1]);
- return{tip:o[0][0],prob:o[0][1],odd:+(100/o[0][1]*1.05).toFixed(2),hp,dp,ap,fh:h.records?.[0]?.summary||"-",fa:a.records?.[0]?.summary||"-"};
-}
-async function load(){
- app.innerHTML="AI loading matches...";matches=[];
- let date=new Date();if(view=="tomorrow")date.setDate(date.getDate()+1);
- let res=await Promise.allSettled(LEAGUES.map(async([code,name])=>{
-  let j=await(await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${ds(date)}`)).json();
-  return (j.events||[]).filter(e=>e.status.type.state=="pre").map(e=>{
-   let c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=="home"),a=c.competitors.find(x=>x.homeAway=="away");
-   return{league:name,time:e.date,home:h.team.displayName,away:a.team.displayName,pred:ai(h,a)};
-  });
- }));
- matches=res.flatMap(r=>r.status=="fulfilled"?r.value:[]).sort((a,b)=>b.pred.prob-a.pred.prob);
- render();
-}
-function card(m){return `<div class="card"><div class="league">${m.league} • ${new Date(m.time).toLocaleString()}</div><div class="teams">${m.home} vs ${m.away}</div><div class="pick">🤖 AI Pick: <b>${m.pred.tip}</b><br>Confidence: ${m.pred.prob}% • Estimated Odd: <span class="odd">${m.pred.odd}</span><br>Home ${m.pred.hp}% • Draw ${m.pred.dp}% • Away ${m.pred.ap}%<br><small>Form W-D-L: ${m.pred.fh} vs ${m.pred.fa}</small></div></div>`}
-function acc(target){
- let picks=[],total=1;
- for(let m of matches){if(total>=target)break;if(m.pred.odd>=1.15&&m.pred.odd<=2.2){picks.push(m);total*=m.pred.odd}}
- return{picks,total:total.toFixed(2)};
-}
-function render(){
- document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("active",b.dataset.v==view));
- let s=q.value.toLowerCase(),list=matches.filter(m=>(m.home+m.away+m.league).toLowerCase().includes(s));
- if(view.startsWith("odd")){
-  let t=+view.replace("odd",""),a=acc(t);
-  app.innerHTML=`<div class="card"><div class="total">🎯 Odd ${t}${t==2?" Single":""} • Total ${a.total}</div><small>AI selected ${a.picks.length} matches</small></div>`+(a.picks.length?a.picks.map(card).join(""):"Not enough matches.");
- }else app.innerHTML=list.length?list.map(card).join(""):"No upcoming matches found.";
-}
-load();
-</script></body></html>
+ let hs=strength(h),as=strength(a);
+ let xh=+(0.75+hs/55).toFixed(2),xa=+(0.55+as/65).toFixed(2);
+ let hp=0,dp=0,ap=0,btts=0,scores=[];
+ for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){
+  let p=pois(i,xh)*pois(j,xa);
+  if(i>j)hp+=p;else if(i==j)dp+=p;else ap+=p;
+  if(i>0&&j>0)btts+=p;
+  scores.push([i+"-"+j,p]);
+ }
+ scores.sort((x,y)=>y[1]-x[1]);
+ let over15=1-pois(0,xh+xa)-pois(1,xh+xa);
+ let over25=1-pois(0,xh+xa)-pois(1,xh+xa)-pois(2,xh+xa);
+ let over35=over25-pois(3,xh+xa);
+ let pct=x=>Math.round(x*100);
+ let markets=[
+  ["Home Win",pct(hp)],["Draw",pct(dp)],["Away Win",pct(ap)],
+  ["1X",pct(hp+dp)],["X2",pct(ap+dp)],["12",pct(h
