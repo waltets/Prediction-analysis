@@ -25,7 +25,7 @@ body{margin:0;font-family:Arial;background:#050505;color:#fff}header{position:re
 <script>
 const NL=String.fromCharCode(10);
 let WA=localStorage.getItem("cfgWA")||"256752077397",PP=+(localStorage.getItem("cfgPP")||3000),VP=+(localStorage.getItem("cfgVP")||5000),PIN=localStorage.getItem("cfgPIN")||"4826";
-const LG="eng.1 eng.2 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 fra.1 fra.2 ned.1 por.1 tur.1 bel.1 sco.1 aut.1 sui.1 den.1 nor.1 swe.1 pol.1 cze.1 cro.1 gre.1 uefa.champions uefa.europa usa.1 mex.1 bra.1 arg.1 jpn.1 kor.1 aus.1 rsa.1 egy.1 mar.1 sau.1".split(" ");
+const LG="eng.1 eng.2 eng.3 eng.4 eng.5 eng.fa eng.league_cup esp.1 esp.2 esp.3 esp.copa_del_rey ita.1 ita.2 ita.3 ita.coppa_italia ger.1 ger.2 ger.3 ger.dfb_pokal fra.1 fra.2 fra.3 fra.coupe_de_france ned.1 ned.2 por.1 por.2 tur.1 tur.2 bel.1 bel.2 sco.1 sco.2 sco.3 aut.1 aut.2 sui.1 sui.2 den.1 den.2 nor.1 nor.2 swe.1 swe.2 pol.1 pol.2 cze.1 cze.2 cro.1 cro.2 gre.1 gre.2 isr.1 rus.1 ukr.1 rou.1 hun.1 svk.1 svn.1 srb.1 bul.1 uefa.champions uefa.europa uefa.europa.conf usa.1 usa.2 can.1 mex.1 mex.2 bra.1 bra.2 arg.1 arg.2 col.1 chi.1 per.1 ecu.1 uru.1 par.1 jpn.1 jpn.2 kor.1 chn.1 ind.1 tha.1 vie.1 idn.1 mas.1 aus.1 alg.1 tun.1 nga.1 gha.1 ken.1 zam.1 uga.1 tan.1 rsa.1 egy.1 mar.1 sau.1 sau.2 uae.1 qat.1 irn.1".split(" ");
 let all=[],mode="day",dayOff=0,oddT=0,slip="",curPlan="premium",isOwner=sessionStorage.getItem("owner")=="1";
 const pad=n=>String(n).padStart(2,"0"),localDay=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),ds=d=>d.toISOString().slice(0,10).replaceAll("-",""),dayStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return localDay(d)};
 function toggleMenu(){drawer.classList.toggle("open");overlay.classList.toggle("open")}
@@ -71,7 +71,7 @@ function clearHistory(){Object.keys(localStorage).filter(k=>k.startsWith("hist_"
 function resetSettings(){["cfgWA","cfgPP","cfgVP","cfgPIN"].forEach(k=>localStorage.removeItem(k));alert("Reset");location.reload()}
 function pageHTML(){if(mode=="privacy")return '<div class="card"><div class="total">🔒 Privacy</div><p>We do not collect name, password or bank details. Settings and history stay on your phone. Pay via WhatsApp chats directly with WALTERS. Never share Owner PIN.</p></div>';
 if(mode=="contact")return '<div class="card"><div class="total">📞 Contact Us</div><p><b>WALTERS THE MASTER OF PICKS</b></p><p>WhatsApp: '+WA+'</p><p>Premium UGX '+PP.toLocaleString()+' • VIP UGX '+VP.toLocaleString()+'</p><button class="pay" onclick="contactWA()">Chat on WhatsApp</button></div>';
-return '<div class="card"><div class="total">ℹ️ Information</div><p>Daily predictions Today and Tomorrow. Odd 2 free, Odd 3-4 Premium, Odd 5-10 VIP. Different matches every category, one safe market per game. Predictions are not guarantees. Bet responsibly 18+. Version 2.1</p></div>'}
+return '<div class="card"><div class="total">ℹ️ Information</div><p>Daily predictions Today and Tomorrow. Odd 2 free, Odd 3-4 Premium, Odd 5-10 VIP. Different matches every category, one safe market per game. Predictions are not guarantees. Bet responsibly 18+. Version 2.2</p></div>'}
 function render(){if(mode=="settings"){app.innerHTML=settingsHTML();return}
 if(["privacy","contact","info"].includes(mode)){app.innerHTML=pageHTML();return}
 if(!all.length){app.innerHTML="Loading...";return}
@@ -80,6 +80,6 @@ if(oddT){let label=dayOff?"Tomorrow":"Today",a=getSlip(oddT,dayStr(dayOff)),lock
 slip=locked?"🔥 MR ABEKO YENUSU"+NL+label+" "+curPlan.toUpperCase()+" Odd "+oddT+" Total "+a.total+NL+"Pay WhatsApp: "+WA:"🔥 MR ABEKO YENUSU"+NL+label+" Odd "+oddT+" Total "+a.total+NL+NL+a.picks.map((p,i)=>(i+1)+". "+p.m.home+" vs "+p.m.away+NL+p.c.name+" ("+p.c.odd+")").join(NL+NL);
 app.innerHTML='<div class="card"><div class="total">📅 '+label+' Odd '+oddT+' Total '+a.total+(isOwner?" 🔑":"")+'</div><small>'+a.picks.length+' different games</small><br><button class="share" onclick="shareSlip()">Share</button><button onclick="copySlip()">Copy</button>'+(locked?'<p>🔒 Pay UGX '+pr.toLocaleString()+' via WhatsApp.</p><button class="pay" onclick="pay()">Pay via WhatsApp</button>':"")+'</div>'+a.picks.map(p=>card(p.m,p.c,locked)).join("");return}
 let s=q.value.toLowerCase(),list=all.filter(m=>mode=="live"?m.state=="in":mode=="fin"?m.day==dayStr(0)&&m.state=="post":m.day==dayStr(dayOff)&&m.state=="pre").filter(m=>(!lf.value||m.league==lf.value)&&(m.home+m.away+m.league).toLowerCase().includes(s)).sort((a,b)=>new Date(a.time)-new Date(b.time));
-app.innerHTML=list.length?list.slice(0,120).map(m=>card(m)).join(""):"No matches found."}
+app.innerHTML=list.length?list.slice(0,200).map(m=>card(m)).join(""):"No matches found."}
 load();
 </script></body></html>
