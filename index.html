@@ -115,4 +115,49 @@ function card(m,chosen,locked=false){
   <div><small>Score</small><div class="score">${score}</div></div>
   <div><small>Odds</small><div class="odds">${locked?"🔒":p.odd.toFixed(2)}</div></div>
  </div>
- ${locked?"
+ ${locked?"":`<details><summary>View Markets • Confidence ${p.prob}%</summary>
+${m.pred.sections.map(sec=>{let b=[...sec[1]].sort((a,b)=>b.prob-a.prob)[0].name;return `<div class="sec">${sec[0]}</div><div class="grid">${sec[1].map(x=>`<div class="m ${x.name==b?"best":""}">${x.name==b?"⭐ ":""}${x.name}<br><b>${x.prob}%</b> • <span class="odd">${x.odd}</span></div>`).join("")}</div>`}).join("")}
+<div class="sec">Correct Score</div><div class="pick">${m.pred.scores.map(s=>`${s.score} • ${s.prob}% • <span class="odd">${s.odd}</span>`).join("<br>")}</div></details>`}
+</div></div>`;
+}
+function safeMarket(m,min){let o=m.pred.markets.filter(x=>x.prob>=min&&x.odd>=1.25&&x.odd<=1.85).sort((a,b)=>b.prob-a.prob);return o[0]||null}
+function acc(t){let picks=[],total=1,used=new Set();for(let min of[68,65,62,60,58]){for(let m of matches){if(total>=t)break;if(used.has(m.id))continue;let chosen=safeMarket(m,min);if(!chosen)continue;picks.push({m,chosen});used.add(m.id);total*=chosen.odd}if(total>=t)break}return{picks,total:total.toFixed(2)}}
+function slipText(t,a,locked){
+if(locked)return `🔥 MR ABEKO YENUSU PREDICTIONS\nWALTERS THE MASTER OF PICKS\n\n${t==4?"⭐ PREMIUM Odd 4":"👑 VIP Odd 10"} is ready.\nTotal Odds: ${a.total}\nGames: ${a.picks.length}\n\nPay via WhatsApp: 0752077397`;
+return `🔥 MR ABEKO YENUSU PREDICTIONS\nWALTERS THE MASTER OF PICKS\n\n🎯 Odd ${t} • Total ${a.total}\n\n`+a.picks.map((p,i)=>`${i+1}. ${p.m.home} vs ${p.m.away}\nPick: ${p.chosen.name} (${p.chosen.odd})`).join("\n\n")+`\n\nPremium/VIP WhatsApp: 0752077397`;
+}
+function shareSlip(){location.href="https://wa.me/?text="+encodeURIComponent(currentSlip)}
+async function copySlip(){try{await navigator.clipboard.writeText(currentSlip);alert("Picks copied")}catch(e){alert(currentSlip)}}
+function installApp(){alert("Tap browser menu ⋮ then Add to Home screen / Install app")}
+function saveHistory(){let key="history_"+ds(new Date());if(localStorage.getItem(key)||!matches.length)return;let data={};[2,4,10].forEach(t=>{let a=acc(t);data["odd"+t]={total:a.total,picks:a.picks.map(p=>({id:p.m.id,home:p.m.home,away:p.m.away,tip:p.chosen.name,odd:p.chosen.odd}))}});localStorage.setItem(key,JSON.stringify(data))}
+function check(tip,hs,as){let total=hs+as;if(tip=="Home Win")return hs>as;if(tip=="Draw")return hs==as;if(tip=="Away Win")return as>hs;if(tip=="1X")return hs>=as;if(tip=="X2")return as>=hs;if(tip=="12")return hs!=as;if(tip=="BTTS Yes")return hs>0&&as>0;if(tip=="BTTS No")return hs==0||as==0;if(tip.startsWith("Over"))return total>+tip.split(" ")[1];if(tip.startsWith("Under"))return total<+tip.split(" ")[1];return false}
+function historyHTML(){
+let keys=Object.keys(localStorage).filter(k=>k.startsWith("history_")).sort().reverse();
+if(!keys.length)return `<div class="card">History starts today.</div>`;
+let won=0,finished=0;
+let html=keys.map(k=>{let d=JSON.parse(localStorage.getItem(k));return `<div class="card"><h3>${k.replace("history_","")}</h3>`+[2,4,10].map(t=>{let g=d["odd"+t];return `<p><b>Odd ${t}</b> • Total ${g.total}<br>${g.picks.map(p=>{let m=allMatches.find(x=>x.id==p.id);if(!m||m.state!="post")return t==2?`${p.home} vs ${p.away}<br>${p.tip} (${p.odd}) • <span class="pending">Pending</span>`:`${p.home} vs ${p.away}<br>🔒 Locked until finished • <span class="pending">Pending</span>`;finished++;let w=check(p.tip,m.hs,m.as);if(w)won++;return `${p.home} vs ${p.away}<br>${p.tip} (${p.odd}) • ${w?`<span class="won">Won ${m.hs}-${m.as}</span>`:`<span class="lost">Lost ${m.hs}-${m.as}</span>`}`}).join("<br>")}</p>`}).join("")+"</div>"}).join("");
+return `<div class="card"><div class="total">📊 Accuracy: ${finished?Math.round(won/finished*100)+"% ("+won+"/"+finished+" won)":"No finished picks yet"}</div></div>`+html;
+}
+function pay(plan){let price=plan=="premium"?CONFIG.premiumPrice:CONFIG.vipPrice;location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(`Hello WALTERS, I want ${plan.toUpperCase()} picks UGX ${price}. Send me payment number.`)}
+function render(){
+document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("active",b.dataset.v==view));
+let s=q.value.toLowerCase(),lf=leagueFilter.value,today=ds(new Date()),tom=new Date();tom.setDate(tom.getDate()+1);tom=ds(tom);
+if(view=="history"){app.innerHTML=historyHTML();return}
+if(view.startsWith("odd")){
+let t=+view.replace("odd",""),a=acc(t),locked=t>2;currentSlip=slipText(t,a,locked);
+let title=t==2?"🎯 Odd 2 Free":t==4?"⭐ Odd 4 Premium":"👑 Odd 10 VIP";
+let price=t==4?CONFIG.premiumPrice:CONFIG.vipPrice;
+app.innerHTML=`<div class="card"><div class="total">${title} • Total ${a.total}</div><small>${a.picks.length} different games • One safe market per game</small><br><button class="share" onclick="shareSlip()">Share Slip</button><button class="copy" onclick="copySlip()">Copy Picks</button>${locked?`<p>🔒 Picks locked. Pay UGX ${price.toLocaleString()} via WhatsApp, send screenshot, receive picks.</p><button class="pay" onclick="pay('${t==4?"premium":"vip"}')">Pay via WhatsApp</button>`:""}</div>`+a.picks.map(p=>card(p.m,p.chosen,locked)).join("");
+return;
+}
+let list=allMatches.filter(m=>{
+if(view=="today")return m.day==today&&m.state=="pre";
+if(view=="tomorrow")return m.day==tom&&m.state=="pre";
+if(view=="live")return m.state=="in";
+if(view=="finished")return m.day==today&&m.state=="post";
+return true;
+}).filter(m=>(!lf||m.league==lf)&&(m.home+m.away+m.league).toLowerCase().includes(s)).sort((a,b)=>b.pred.prob-a.pred.prob);
+app.innerHTML=list.length?list.slice(0,120).map(m=>card(m)).join(""):"No matches found here.";
+}
+load();
+</script></body></html>
