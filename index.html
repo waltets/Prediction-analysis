@@ -156,33 +156,26 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </div>
 </div>
 <script>
-function registerUser(){
- let n=document.getElementById('regName').value.trim(),e=document.getElementById('regEmail').value.trim();
- if(!n||!e.includes('@')){alert('Enter correct name and email bro');return}
- localStorage.setItem('abekoUser',JSON.stringify({n,e}));
- showVIP();
-}
-function showVIP(){
- let u=JSON.parse(localStorage.getItem('abekoUser')||'null');if(!u)return;
- document.getElementById('regBox').style.display='none';
- document.getElementById('vipBox').style.display='block';
- document.getElementById('welcome').innerHTML='Welcome <b>'+u.n+'</b><br>'+u.e;
- document.getElementById('waPay').href='https://wa.me/256748433434?text='+encodeURIComponent('Bro I have paid 1k for VIP. Name: '+u.n+' Email: '+u.e+' Send me unlock code');
-}
+<script>
+function registerUser(){let n=document.getElementById('regName').value.trim(),e=document.getElementById('regEmail').value.trim();if(!n||!e.includes('@')){alert('Enter correct name and email bro');return}localStorage.setItem('abekoUser',JSON.stringify({n,e}));showVIP()}
+function showVIP(){let u=JSON.parse(localStorage.getItem('abekoUser')||'null');if(!u)return;document.getElementById('regBox').style.display='none';document.getElementById('vipBox').style.display='block';document.getElementById('welcome').innerHTML='Welcome <b>'+u.n+'</b><br>'+u.e;document.getElementById('waPay').href='https://wa.me/256748433434?text='+encodeURIComponent('Bro I have paid 1k for VIP. Name: '+u.n+' Email: '+u.e)}
 showVIP();
 const POWER={'Arsenal':92,'Manchester City':91,'Liverpool':90,'Chelsea':86,'Manchester United':84,'Tottenham Hotspur':84,'Real Madrid':93,'Barcelona':92,'Atlético Madrid':87,'Bayern Munich':92,'Borussia Dortmund':86,'Inter Milan':88,'AC Milan':86,'Juventus':85,'Paris Saint-Germain':91,'Al-Ittihad':84,'Al-Hilal':88,'Al-Nassr':87};
 function pick(h,a){let d=(POWER[h]||75)-(POWER[a]||75);if(d>=10)return[h+' Win',1.45];if(d<=-10)return[a+' Win',1.50];if(Math.abs(d)<=3)return['BTTS Yes',1.75];return['Over 1.5',1.35]}
 function singlePick(h,a){let d=(POWER[h]||75)-(POWER[a]||75);if(d>=8)return[h+' & Over 1.5',2.05];if(d<=-8)return[a+' & Over 1.5',2.10];return['BTTS & Over 2.5',2.20]}
 async function unlockVIP(){
  if(document.getElementById('vipCode').value.trim()!='ABEKO2026'){alert('Wrong code bro. Pay 1k first.');return}
- let v=document.getElementById('vipTips');v.style.display='block';v.innerHTML='⏳ ABEKO PREDICTION loading daily games...';
- let leagues=['eng.1','esp.1','ita.1','ger.1','fra.1','ksa.1'],games=[];
- let d=new Date(),d2=new Date(Date.now()+86400000),f=x=>x.toISOString().slice(0,10).replaceAll('-','');
- for(let lg of leagues){try{let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard?dates='+f(d)+'-'+f(d2));let j=await r.json();(j.events||[]).forEach(e=>{let c=e.competitions[0].competitors;let h=c.find(x=>x.homeAway=='home').team.displayName;let a=c.find(x=>x.homeAway=='away').team.displayName;if(e.status.type.state=='pre')games.push({h,a,p:pick(h,a),s:singlePick(h,a)})})}catch(e){}}
- if(!games.length){v.innerHTML='No upcoming games found today bro. Try tomorrow.';return}
+ let v=document.getElementById('vipTips');v.style.display='block';v.innerHTML='⏳ Loading daily games...';
+ let leagues=['eng.1','eng.2','esp.1','esp.2','ita.1','ger.1','fra.1','ksa.1','ned.1','por.1','tur.1','sco.1','bel.1'];
+ let games=[],gameDate=null,f=x=>x.toISOString().slice(0,10).replaceAll('-','');
+ for(let offset=0;offset<7&&games.length<12;offset++){
+  let day=new Date(Date.now()+offset*86400000);games=[];gameDate=day;
+  for(let lg of leagues){try{let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard?dates='+f(day));let j=await r.json();(j.events||[]).forEach(e=>{let c=e.competitions[0].competitors;let h=c.find(x=>x.homeAway=='home').team.displayName;let a=c.find(x=>x.homeAway=='away').team.displayName;if(e.status.type.state!='post')games.push({h,a,p:pick(h,a),s:singlePick(h,a)})})}catch(e){}}
+ }
+ if(!games.length){v.innerHTML='No games found bro.';return}
  function slip(t,col,list){let total=list.reduce((x,g)=>x*g.p[1],1);return `<h3 style="color:${col}">${t}</h3>`+list.map(g=>`${g.h} vs ${g.a} - <b>${g.p[0]}</b> (${g.p[1]})<br>`).join('')+`<b style="color:gold">TOTAL: ${total.toFixed(2)} ODDS</b><br>`}
  let sg=games[0];
- v.innerHTML='<h3 style="color:gold">✅ VIP UNLOCKED - ABEKO PREDICTION<br>'+new Date().toDateString()+'</h3>'
+ v.innerHTML='<h3 style="color:gold">✅ ABEKO PREDICTION - DAILY<br>'+gameDate.toDateString()+'</h3>'
  +`<h3 style="color:#00e5ff">🎯 SINGLE - 2 ODDS</h3>${sg.h} vs ${sg.a} - <b>${sg.s[0]}</b><br><b style="color:gold">TOTAL: ${sg.s[1].toFixed(2)} ODDS</b><br>`
  +slip('✅ 2 ODDS - WHEN SURE','#00e676',games.slice(0,3))
  +slip('🔥 10 ODDS - WHEN SURE','orange',games.slice(0,7))
