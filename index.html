@@ -29,8 +29,10 @@ body{margin:0;font-family:Arial;background:#050505;color:#fff}header{padding:18p
 const WA="256752077397",PP=3000,VP=5000,NL=String.fromCharCode(10),OWNER_PIN="4826";
 const LG="eng.1 eng.2 esp.1 esp.2 ita.1 ita.2 ger.1 ger.2 fra.1 fra.2 ned.1 por.1 tur.1 bel.1 sco.1 aut.1 sui.1 den.1 nor.1 swe.1 pol.1 cze.1 cro.1 gre.1 uefa.champions uefa.europa uefa.europa.conf usa.1 mex.1 bra.1 arg.1 jpn.1 kor.1 aus.1 rsa.1 egy.1 mar.1 sau.1".split(" ");
 let all=[],mode="day",dayOff=0,oddT=0,slip="",curPlan="premium",isOwner=sessionStorage.getItem("owner")=="1";
+const pad=n=>String(n).padStart(2,"0");
+const localDay=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
 const ds=d=>d.toISOString().slice(0,10).replaceAll("-","");
-const dayStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return ds(d)};
+const dayStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return localDay(d)};
 function ownerLogin(){
 if(isOwner){isOwner=false;sessionStorage.removeItem("owner");alert("Owner locked");render();return}
 let pin=prompt("Enter Owner PIN");
@@ -52,10 +54,10 @@ async function getLG(c,d){
 let ct=new AbortController();setTimeout(()=>ct.abort(),5000);
 let j=await(await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+c+"/scoreboard?dates="+ds(d),{signal:ct.signal})).json();
 return(j.events||[]).map(e=>{let x=e.competitions[0],h=x.competitors.find(v=>v.homeAway=="home"),a=x.competitors.find(v=>v.homeAway=="away");
-return{id:e.id,league:j.leagues?.[0]?.name||c,time:e.date,day:ds(d),home:h.team.displayName,away:a.team.displayName,hl:h.team.logo||"",al:a.team.logo||"",hs:+h.score,as:+a.score,state:e.status.type.state,pred:ai(h,a)}});
+return{id:e.id,league:j.leagues?.[0]?.name||c,time:e.date,day:localDay(new Date(e.date)),home:h.team.displayName,away:a.team.displayName,hl:h.team.logo||"",al:a.team.logo||"",hs:+h.score,as:+a.score,state:e.status.type.state,pred:ai(h,a)}});
 }
 async function load(){
-let jobs=[];[-1,0,1].forEach(n=>{let d=new Date();d.setDate(d.getDate()+n);LG.forEach(c=>jobs.push(getLG(c,d)))});
+let jobs=[];[-1,0,1,2].forEach(n=>{let d=new Date();d.setDate(d.getDate()+n);LG.forEach(c=>jobs.push(getLG(c,d)))});
 let r=await Promise.allSettled(jobs),seen=new Set();
 all=r.flatMap(x=>x.status=="fulfilled"?x.value:[]).filter(m=>{let k=m.id+m.day;return seen.has(k)?false:(seen.add(k),true)});
 lf.innerHTML='<option value="">All Leagues</option>'+[...new Set(all.map(m=>m.league))].sort().map(l=>"<option>"+l+"</option>").join("");
@@ -65,7 +67,7 @@ function check(t,h,a){let s=h+a;let r={"Home Win":h>a,"Draw":h==a,"Away Win":a>h
 function card(m,p,locked){
 p=p||m.pred;let st=m.state=="in"?'<span class="pending">Live</span>':m.state!="post"?"Pending":check(p.name,m.hs,m.as)?'<span class="won">Won</span>':'<span class="lost">Lost</span>';
 let dt=new Date(m.time);
-let when=dt.toLocaleDateString([],{day:"numeric",month:"short"})+" • "+dt.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+let when=dt.toLocaleDateString([],{day:"numeric",month:"short",year:"numeric"})+" • "+dt.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 return '<div class="card"><div class="top"><div class="league">'+m.league+'</div><div class="time">📅 '+when+'</div></div>'
 +'<div class="teams"><div class="team">'+(m.hl?'<img src="'+m.hl+'">':"")+'<span>'+m.home+'</span></div><div class="vs">vs</div><div class="team away"><span>'+m.away+'</span>'+(m.al?'<img src="'+m.al+'">':"")+'</div></div>'
 +'<div class="'+(locked?"lock":"")+'"><div class="bottom"><div><small>Pick</small><div class="pickname">'+(locked?"🔒 Locked":p.name)+'</div></div><div><small>Status</small>'+st+'</div><div><small>Score</small><div class="score">'+(m.state=="pre"?"- : -":m.hs+" : "+m.as)+'</div></div><div><small>Odds</small><div class="odds">'+(locked?"🔒":p.odd.toFixed(2))+'</div></div></div></div></div>';
@@ -117,7 +119,7 @@ return;
 let s=q.value.toLowerCase();
 let list=all.filter(m=>mode=="live"?m.state=="in":mode=="fin"?m.day==dayStr(0)&&m.state=="post":m.day==dayStr(dayOff)&&m.state=="pre")
 .filter(m=>(!lf.value||m.league==lf.value)&&(m.home+m.away+m.league).toLowerCase().includes(s))
-.sort((a,b)=>b.pred.prob-a.pred.prob);
+.sort((a,b)=>new Date(a.time)-new Date(b.time));
 app.innerHTML=list.length?list.slice(0,120).map(m=>card(m)).join(""):"No matches found.";
 }
 load();
