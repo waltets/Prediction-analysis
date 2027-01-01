@@ -40,9 +40,9 @@ const PAY="0752077397",ADMIN_KEY="2027",SECRET="ABEKO_SECRET_CHANGE_ME";
 let P=[],adminUnlocked=false,ALLOC={},curCat=0,curDay=0,FUTURE=[];
 let CATS=[
 {id:"sure3",name:"Sure 3",price:"UGX 6,000",target:3,count:2},
-{id:"odd2",name:"Odd 2 🔒",price:"UGX 1,000",target:2,count:1},
-{id:"odd5",name:"Odd 5",price:"UGX 3,000",target:5,count:3},
-{id:"odd10",name:"Odd 10",price:"UGX 5,000",target:10,count:4},
+{id:"odd2",name:"Odd 2 🔒",price:"UGX 1,000",target:2,count:2},
+{id:"odd5",name:"Odd 5",price:"UGX 3,000",target:5,count:2},
+{id:"odd10",name:"Odd 10",price:"UGX 5,000",target:10,count:3},
 {id:"single",name:"Single Odd 2",price:"UGX 4,000",target:2,count:1}
 ];
 function dayStr(d){return d.toLocaleDateString("en-CA")}
@@ -57,29 +57,40 @@ function login(){let phone=clean(regPhone.value),users=JSON.parse(localStorage.g
 function admin(){if(!adminUnlocked){if(prompt("Mr Abeko key")!=ADMIN_KEY)return alert("Wrong key");adminUnlocked=true;renderGames();return}
 let n=prompt("ADMIN:\n1 Generate code\n2 Lock now");if(n=="1"){let phone=prompt("Registered number:"),c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name).join("\n")),d=prompt("Date",addDays(curDay));if(phone&&CATS[c-1])prompt("Send code:",makeCode(phone,CATS[c-1].id,d))}if(n=="2"){adminUnlocked=false;renderGames()}}
 function combos(arr,k,start=0,cur=[],out=[]){if(cur.length==k){out.push([...cur]);return out}for(let i=start;i<arr.length;i++){cur.push(arr[i]);combos(arr,k,i+1,cur,out);cur.pop()}return out}
-function poolFor(cat,date,count){
+function poolFor(cat,date){
  let entries=P.filter(p=>p.date==date);
  if(entries.length<10)entries=[...P];
- let ideal=Math.pow(cat.target,1/count),byMatch={};
- entries.forEach(p=>{let score=p.confidence-Math.abs(Math.log(p.odds/ideal))*45;
-  if(!byMatch[p.match]||score>byMatch[p.match].score)byMatch[p.match]={p,score}});
- return Object.values(byMatch).sort((a,b)=>b.score-a.score).slice(0,40).map(x=>x.p);
+ let ideal=Math.pow(cat.target,1/cat.count),byMatch={};
+ entries.forEach(p=>{
+  let score=p.confidence-Math.abs(Math.log(p.odds/ideal))*55;
+  if(!byMatch[p.match]||score>byMatch[p.match].score)byMatch[p.match]={p,score}
+ });
+ return Object.values(byMatch).sort((a,b)=>b.score-a.score).slice(0,55).map(x=>x.p);
 }
 function choose(cat,date,used){
- for(let extra=0;extra<=3;extra++){
-  let count=cat.count+extra,pool=poolFor(cat,date,count);
-  let all=combos(pool,Math.min(count,pool.length)).map(g=>({g,tot:g.reduce((a,p)=>a*p.odds,1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?8:0)}));
-  let options=all.filter(x=>x.tot>=cat.target&&x.tot<=cat.target+.5&&x.g.every(p=>!used.has(p.match)));
-  if(!options.length)options=all.filter(x=>x.tot>=cat.target&&x.tot<=cat.target+.5);
-  if(!options.length)options=all.filter(x=>x.tot>=cat.target).map(x=>({...x,score:x.score-(x.tot-cat.target)*3}));
-  if(options.length){options.sort((a,b)=>b.score-a.score);return options[0].g}
- }
- return poolFor(cat,date,cat.count).slice(0,cat.count);
+ let pool=poolFor(cat,date);
+ let all=combos(pool,Math.min(cat.count,pool.length)).map(g=>({
+  g,
+  tot:g.reduce((a,p)=>a*p.odds,1),
+  conf:g.reduce((a,p)=>a+p.confidence,0)/g.length,
+  reused:g.some(p=>used.has(p.match))
+ }));
+ let options=all.filter(x=>x.tot>=cat.target&&!x.reused);
+ if(!options.length)options=all.filter(x=>x.tot>=cat.target);
+ if(!options.length)options=all;
+ options.sort((a,b)=>{
+  let ea=a.tot>=cat.target?a.tot-cat.target:100+(cat.target-a.tot);
+  let eb=b.tot>=cat.target?b.tot-cat.target:100+(cat.target-b.tot);
+  let bucketA=Math.floor(ea/0.15),bucketB=Math.floor(eb/0.15);
+  if(bucketA!=bucketB)return bucketA-bucketB;
+  return b.conf-a.conf;
+ });
+ return options[0]?options[0].g:[];
 }
 function allocate(date){
  if(ALLOC[date])return ALLOC[date];
  let used=new Set(),result={};
- [CATS[0],CATS[2],CATS[3],CATS[1],CATS[4]].forEach(cat=>{
+ [CATS[4],CATS[0],CATS[2],CATS[3],CATS[1]].forEach(cat=>{
   let best=choose(cat,date,used);
   result[cat.id]=best;best.forEach(p=>used.add(p.match));
  });
@@ -134,7 +145,7 @@ function renderGames(){
   <button class="unlock" onclick="unlock()">UNLOCK</button>`
   :`<button class="unlock" onclick="authBox();scrollTo(0,0)">REGISTER FIRST</button>`)+`</div>`;
  }else{
-  html+=`<div class="total">Total Odds: <span>${tot.toFixed(2)}</span> (${g.length} games)</div>`;
+  html+=`<div class="total">Total Odds: <span>${tot.toFixed(2)}</span> (${g.length} game${g.length==1?"":"s"})</div>`;
  }
  games.innerHTML=html;
 }
@@ -192,7 +203,7 @@ function buildPicks(stats){
   }
   Object.entries(markets(lh,la)).forEach(([market,pr])=>{
    let odds=1/pr;
-   if(odds>=1.25&&odds<=2.6&&pr>=.38)out.push({
+   if(odds>=1.20&&odds<=3.20&&pr>=.31)out.push({
     match:hn+" vs "+an,league:e.strLeague||"Football",
     date:e.dateEvent,time:(e.strTime||"").slice(0,5),market,
     confidence:Math.round(pr*100),odds:Math.round(odds*100)/100,
