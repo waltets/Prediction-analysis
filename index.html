@@ -1,81 +1,28 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mr Abeko Sure Tips</title>
-<style>
-body{margin:0;font-family:Arial;background:#02150b;color:#fff;padding-bottom:75px}
-header{background:#032d18;padding:20px;text-align:center;border-bottom:2px solid gold}
-h1{margin:0;color:gold;font-size:26px}h2{color:gold}
-.wrap{max-width:850px;margin:auto;padding:14px}
-.card{background:#07351d;border:1px solid #166534;border-radius:14px;padding:14px;margin:10px 0}
-.league{color:gold;font-size:13px;font-weight:bold}
-.teams{display:flex;justify-content:space-between;text-align:center;font-weight:bold;margin:14px 0}
-.teams div{flex:1}.vs{background:gold;color:#000;border-radius:50%;width:38px;height:38px;line-height:38px;flex:none!important}
-.row{display:flex;justify-content:space-between;background:#02150b;border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
-.row b{color:gold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:#07351d;border:1px solid gold;border-radius:16px;padding:20px 8px;text-align:center;font-weight:bold}
-.tile span{font-size:32px;display:block}
-nav{position:fixed;bottom:0;left:0;right:0;background:#032d18;border-top:2px solid gold;display:flex}
-nav button{flex:1;background:none;border:0;color:#fff;padding:12px 2px;font-weight:bold}
-nav button.on{color:gold}.hidden{display:none}small{color:#bbf7d0}
-input,.unlock{width:100%;padding:14px;border-radius:12px;font-size:16px;box-sizing:border-box;margin:7px 0}
-.unlock{background:gold;border:0;font-weight:bold}
-.tg{position:fixed;right:14px;bottom:90px;background:gold;color:#000;padding:12px 15px;border-radius:30px;font-weight:bold;text-decoration:none}
-</style></head><body>
-<header><h1>⚽ MR ABEKO SURE TIPS</h1><small>Free Tips • VIP • Premium</small></header>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mr Abeko Sure Tips</title>
+<style>body{margin:0;font-family:Arial;background:#02150b;color:#fff;padding-bottom:75px}header{background:#032d18;padding:20px;text-align:center;border-bottom:2px solid gold;position:relative}h1{margin:0;color:gold;font-size:26px}h2{color:gold}.wrap{max-width:850px;margin:auto;padding:14px}.card{background:#07351d;border:1px solid #166534;border-radius:14px;padding:14px;margin:10px 0}.league{color:gold;font-size:13px;font-weight:bold}.teams{display:flex;justify-content:space-between;text-align:center;font-weight:bold;margin:14px 0}.teams div{flex:1}.vs{background:gold;color:#000;border-radius:50%;width:38px;height:38px;line-height:38px;flex:none!important}.row{display:flex;justify-content:space-between;background:#02150b;border-radius:10px;padding:10px;margin-top:8px;font-size:14px}.row b{color:gold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:#07351d;border:1px solid gold;border-radius:16px;padding:18px 8px;text-align:center;font-weight:bold;cursor:pointer}.tile span{font-size:30px;display:block}.price{color:gold}nav{position:fixed;bottom:0;left:0;right:0;background:#032d18;border-top:2px solid gold;display:flex}nav button{flex:1;background:none;border:0;color:#fff;padding:12px 2px;font-weight:bold}nav button.on{color:gold}.hidden{display:none}small{color:#bbf7d0}input,.unlock{width:100%;padding:14px;border-radius:12px;font-size:16px;box-sizing:border-box;margin:7px 0}.unlock{background:gold;border:0;font-weight:bold}.win{color:#4ade80!important}.loss{color:#f87171!important}.gear{position:absolute;right:14px;top:14px;font-size:24px;background:none;border:0}</style></head><body>
+<header><button class="gear" onclick="admin()">⚙️</button><h1>⚽ MR ABEKO SURE TIPS</h1><small>Free Tips • VIP • Premium</small></header>
 <div class="wrap">
 <section id="free"><h2>🔥 FREE TIPS</h2><div id="freeList">Loading...</div></section>
-<section id="vip" class="hidden"><h2>👑 VIP TIPS</h2><div id="vipLock"></div>
-<div id="vipBox" class="hidden"><div class="grid" id="grid"></div><div id="vipList"></div></div></section>
-<section id="prem" class="hidden"><h2>💎 PREMIUM</h2><div id="premLock"></div>
-<div id="premBox" class="hidden"><div id="premList"></div></div></section>
-<section id="hist" class="hidden"><h2>📜 HISTORY</h2><div id="histList"></div></section>
+<section id="vip" class="hidden"><h2>👑 VIP CATEGORIES</h2><div class="grid" id="grid"></div><div id="catList"></div></section>
+<section id="prem" class="hidden"><h2>💎 PREMIUM</h2><div id="premList"></div></section>
+<section id="hist" class="hidden"><h2>📜 HISTORY - NO SUGARCOATING</h2><div id="histList">Checking...</div></section>
 </div>
-<a class="tg" href="https://t.me/">✈️ Telegram</a>
-<nav>
-<button class="on" onclick="tab('free',this)">🔥<br>FREE</button>
-<button onclick="tab('vip',this)">👑<br>VIP</button>
-<button onclick="tab('prem',this)">💎<br>PREMIUM</button>
-<button onclick="tab('hist',this)">📜<br>HISTORY</button>
-</nav>
+<nav><button class="on" onclick="tab('free',this)">🔥<br>FREE</button><button onclick="tab('vip',this)">👑<br>VIP</button><button onclick="tab('prem',this)">💎<br>PREMIUM</button><button onclick="tab('hist',this)">📜<br>HISTORY</button></nav>
 <script>
-const VIP="VIP2027",PREM="PREM2027";let P=[];
-function tab(id,b){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
-function odds(c){return(100/c*1.08).toFixed(2)}
-function card(p,pick,c){let t=p.match.split(" vs ");
-return `<div class="card"><div class="league">${p.league} • ${new Date(p.time).toLocaleString()}</div>
-<div class="teams"><div>${t[0]}</div><div class="vs">VS</div><div>${t[1]||""}</div></div>
-<div class="row"><span>Pick<br><b>${pick}</b></span><span>Status<br><b>Pending</b></span>
-<span>Confidence<br><b>${c}%</b></span><span>Odds<br><b>${odds(c)}</b></span></div>
-<div class="row"><span>Total Odds</span><b>${odds(c)}</b></div></div>`}
-function lock(t){return `<div class="card" style="text-align:center"><h2>🔒 LOCKED</h2>
-<p>Pay first, enter code from Mr Abeko.</p><input id="${t}Code" placeholder="Unlock code">
-<button class="unlock" onclick="unlock('${t}')">UNLOCK</button></div>`}
-function unlock(t){let v=document.getElementById(t+"Code").value.trim().toUpperCase();
-if(v==(t=="vip"?VIP:PREM)){localStorage.setItem(t,1);check();alert("Unlocked ✅")}
-else alert("Wrong code ❌")}
-function check(){let v=localStorage.getItem("vip"),p=localStorage.getItem("prem");
-vipLock.innerHTML=v?"":lock("vip");vipBox.classList.toggle("hidden",!v);
-premLock.innerHTML=p?"":lock("prem");premBox.classList.toggle("hidden",!p)}
-let cats=[["🎯","Sure Draws",p=>["X Draw",Math.max(55,p.confidence-28)]],
-["🔢","Correct Score",p=>[p.pick.includes("1")?"2-0 / 2-1":"0-2 / 1-2",Math.max(48,p.confidence-38)]],
-["⏱️","HT / FT",p=>[p.pick.includes("1")?"1/1":"2/2",Math.max(58,p.confidence-25)]],
-["⚽","Over / BTTS",p=>[p.confidence>=90?"Over 2.5 + BTTS":"Over 1.5",p.confidence-8]],
-["💰","2+ Odds",p=>[p.pick+" + Over 1.5",Math.max(60,p.confidence-20)]],
-["⭐","Special",p=>[p.pick,p.confidence]]];
-function showCat(i){vipList.innerHTML="<h2>"+cats[i][0]+" "+cats[i][1]+"</h2>"+
-P.map(p=>{let x=cats[i][2](p);return card(p,x[0],x[1])}).join("")}
-fetch("picks.json?t="+Date.now()).then(r=>r.json()).then(d=>{P=d.picks;
-freeList.innerHTML=P.slice(0,3).map(p=>card(p,p.pick,p.confidence)).join("");
-grid.innerHTML=cats.map((c,i)=>`<div class="tile" onclick="showCat(${i})"><span>${c[0]}</span>${c[1]}</div>`).join("");
-showCat(5);
-let top=P.slice(0,5),tot=top.reduce((a,p)=>a*odds(p.confidence),1);
-premList.innerHTML=`<div class="card"><h2>💎 Premium Acca</h2>`+
-top.map(p=>`✅ ${p.match} — <b>${p.pick}</b><br>`).join("")+
-`<div class="row"><span>Total Odds</span><b>${tot.toFixed(2)}</b></div></div>`+
-P.map(p=>card(p,p.pick+" + Over 1.5",Math.max(60,p.confidence-15))).join("");
-histList.innerHTML=P.map(p=>card(p,p.pick,p.confidence)).join("");
-}).catch(e=>freeList.innerHTML="Tips loading soon");
-check();
+const PAY="0752077397",ADMIN_PIN="2027",SECRET="ABEKO_SECRET_CHANGE_ME";let P=[];
+let CATS=[{id:"odd2",icon:"🎯",name:"Odd 2",price:"UGX 1,000",target:2},{id:"odd5",icon:"🔥",name:"Odd 5",price:"UGX 3,000",target:5},{id:"odd10",icon:"💰",name:"Odd 10",price:"UGX 5,000",target:10},{id:"single",icon:"⭐",name:"Single Game Odd 2",price:"UGX 4,000",target:2,single:1},{id:"aka",icon:"🐢",name:"Akatambula Super Odd 50+",price:"UGX 10,000",target:50},{id:"night",icon:"🌙",name:"Night Games Odd 4",price:"UGX 2,500",target:4,night:1}];
+function clean(n){return n.replace(/\D/g,"").replace(/^256/,"0")}
+function makeCode(phone,cat){let s=clean(phone)+cat+new Date().toISOString().slice(0,10)+SECRET,h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return String(100000+h%900000)}
+function admin(){if(prompt("Admin PIN")!=ADMIN_PIN)return alert("Wrong PIN");let phone=prompt("Customer number paid with:"),n=prompt("Category number:\n1 Odd2\n2 Odd5\n3 Odd10\n4 Single\n5 Akatambula\n6 Night");if(!phone||!CATS[n-1])return;let code=makeCode(phone,CATS[n-1].id);prompt("Send this code to customer:",code)}
+function tab(id,b){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+function market(p){return p.confidence>=89?[p.pick+" + Over 1.5",p.confidence-10]:[p.pick,p.confidence]}
+function odds(c){return 100/c*1.10}
+function card(p,pick,c,st){let t=p.match.split(" vs ");st=st||"Pending";return `<div class="card"><div class="league">${p.league} • ${new Date(p.time).toLocaleString()}</div><div class="teams"><div>${t[0]}</div><div class="vs">VS</div><div>${t[1]||""}</div></div><div class="row"><span>Pick<br><b>${pick}</b></span><span>Status<br><b class="${st=="WIN"?"win":st=="LOSS"?"loss":""}">${st}</b></span><span>Confidence<br><b>${c}%</b></span><span>Odds<br><b>${odds(c).toFixed(2)}</b></span></div><div class="row"><span>Total Odds</span><b>${odds(c).toFixed(2)}</b></div><small>${p.reason||""}</small></div>`}
+function build(cat){let pool=P.filter(p=>!cat.night||new Date(p.time).getHours()>=18||new Date(p.time).getHours()<5);if(cat.single)return pool[0]?[{p:pool[0],pick:pool[0].pick+" + Over 2.5 + BTTS",c:52}]:[];let out=[],tot=1;for(let p of pool){let m=market(p);out.push({p,pick:m[0],c:m[1]});tot*=odds(m[1]);if(tot>=cat.target)break}return out}
+function unlocked(cat){let v=localStorage.getItem(cat.id);if(!v)return false;let[phone,code]=v.split(":");return code==makeCode(phone,cat.id)}
+function showCat(i){let cat=CATS[i];if(!unlocked(cat)){catList.innerHTML=`<div class="card" style="text-align:center"><h2>🔒 ${cat.name}</h2><p class="price"><b>${cat.price}</b></p><p>Pay to <b>${PAY}</b><br>Then request your personal code.</p><input id="phoneIn" placeholder="Number you paid with e.g. 0752..."><input id="txnIn" placeholder="Transaction ID"><button class="unlock" onclick="requestCode(${i})">📲 REQUEST CODE ON WHATSAPP</button><hr><input id="codeIn" placeholder="Enter code from Mr Abeko"><button class="unlock" onclick="unlock(${i})">UNLOCK</button></div>`;return}let g=build(cat),tot=g.reduce((a,x)=>a*odds(x.c),1);catList.innerHTML=`<h2>${cat.icon} ${cat.name}</h2>`+g.map(x=>card(x.p,x.pick,x.c)).join("")+`<div class="card"><div class="row"><span><b>TOTAL ODDS</b></span><b>${tot.toFixed(2)}</b></div></div>`}
+function requestCode(i){let cat=CATS[i],phone=clean(phoneIn.value);if(phone.length<10)return alert("Enter correct number");let msg=encodeURIComponent(`Mr Abeko, I paid ${cat.price} for ${cat.name}. My number: ${phone}. Transaction ID: ${txnIn.value}. Send my code.`);location.href=`https://wa.me/256${PAY.slice(1)}?text=${msg}`}
+function unlock(i){let cat=CATS[i],phone=clean(phoneIn.value);if(codeIn.value.trim()==makeCode(phone,cat.id)){localStorage.setItem(cat.id,phone+":"+codeIn.value.trim());showCat(i);alert("Unlocked ✅")}else alert("Wrong code for this number ❌")}
+async function history(){let L=["eng.1","esp.1","ger.1","ita.1","fra.1","ned.1","por.1","uefa.champions","uefa.europa","usa.1","bra.1","sau.1","uga.1","rsa.1","egy.1","mar.1"],D=[...new Set(P.map(p=>p.time.slice(0,10).replaceAll("-","")))],E=[];await Promise.all(L.flatMap(l=>D.map(d=>fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l}/scoreboard?dates=${d}`).then(r=>r.json()).then(j=>E.push(...(j.events||[]))).catch(()=>{}))));histList.innerHTML=P.map(p=>{let t=p.match.split(" vs "),e=E.find(x=>x.name.toLowerCase().includes(t[0].split(" ")[0].toLowerCase())&&x.name.toLowerCase().includes((t[1]||"").split(" ")[0].toLowerCase()));if(!e||!e.competitions[0].status.type.completed)return card(p,p.pick,p.confidence,"Pending");let c=e.competitions[0],h=+c.competitors.find(x=>x.homeAway=="home").score,a=+c.competitors.find(x=>x.homeAway=="away").score,w=p.pick.includes("1X")?h>=a:p.pick.includes("X2")?a>=h:p.pick.trim()=="1"?h>a:p.pick.trim()=="2"?a>h:h==a;return card(p,p.pick+" ("+h+"-"+a+")",p.confidence,w?"WIN":"LOSS")}).join("")}
+fetch("picks.json?t="+Date.now()).then(r=>r.json()).then(d=>{P=d.picks.sort((a,b)=>b.confidence-a.confidence);freeList.innerHTML=P.slice(0,3).map(p=>card(p,p.pick,p.confidence)).join("");grid.innerHTML=CATS.map((c,i)=>`<div class="tile" onclick="showCat(${i})"><span>${c.icon}</span>${c.name}<br><small class="price">${c.price}</small><br><small>${unlocked(c)?"✅ Unlocked":"🔒 Locked"}</small></div>`).join("");premList.innerHTML=CATS.map((c,i)=>`<div class="card" onclick="tab('vip',document.querySelectorAll('nav button')[1]);showCat(${i})"><b>${c.icon} ${c.name}</b><div class="row"><span>Price</span><b>${c.price}</b></div></div>`).join("");history()});
 </script></body></html>
