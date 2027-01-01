@@ -10,7 +10,7 @@
 <nav><button class="on" onclick="tab('home',this)">🔥<br>SURE 3</button><button onclick="tab('vip',this)">👑<br>VIP</button><button onclick="tab('prem',this)">💎<br>PREMIUM</button><button onclick="tab('hist',this)">📜<br>HISTORY</button></nav>
 <script>
 const PAY="0752077397",ADMIN_KEY="2027",SECRET="ABEKO_SECRET_CHANGE_ME";let P=[],adminUnlocked=false,ALLOC={};
-let CATS=[{id:"sure3",icon:"🔥",name:"Sure 3 Odds",price:"UGX 6,000",target:3,count:2},{id:"odd2",icon:"🎯",name:"Odd 2",price:"UGX 1,000",target:2,count:1},{id:"odd5",icon:"🔥",name:"Odd 5",price:"UGX 3,000",target:5,count:3},{id:"odd10",icon:"💰",name:"Odd 10",price:"UGX 5,000",target:10,count:4},{id:"single",icon:"⭐",name:"Single Odd 2",price:"UGX 4,000",target:2,count:1},{id:"aka",icon:"🐢",name:"Akatambula 50+",price:"UGX 10,000",target:50,max:75,multi:1},{id:"night",icon:"🌙",name:"Night Odd 4",price:"UGX 2,500",target:4,count:2,night:1}];
+let CATS=[{id:"sure3",icon:"🔥",name:"Sure 3 Odds",price:"UGX 6,000",target:3,count:2},{id:"odd2",icon:"🎯",name:"Odd 2",price:"UGX 1,000",target:2,count:1},{id:"odd5",icon:"🔥",name:"Odd 5",price:"UGX 3,000",target:5,count:3},{id:"odd10",icon:"💰",name:"Odd 10",price:"UGX 5,000",target:10,count:4},{id:"single",icon:"⭐",name:"Single Odd 2",price:"UGX 4,000",target:2,count:1}];
 function dayStr(d){return d.toLocaleDateString("en-CA")}function addDays(n){let d=new Date();d.setDate(d.getDate()+n);return dayStr(d)}
 function clean(n){return (n||"").replace(/\D/g,"").replace(/^256/,"0")}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
@@ -21,27 +21,35 @@ function register(){let phone=clean(regPhone.value),email=regEmail.value.trim(),
 function login(){let phone=clean(regPhone.value),users=JSON.parse(localStorage.getItem("abeko_users")||"{}"),u=users[phone];if(!u||u.pass!=hash(regPass.value+phone))return alert("Wrong number/password");localStorage.setItem("abeko_user",JSON.stringify({phone:u.phone,email:u.email}));location.reload()}
 function admin(){if(!adminUnlocked){if(prompt("Mr Abeko key")!=ADMIN_KEY)return alert("Wrong key");adminUnlocked=true;mode.innerHTML="👑 ADMIN UNLOCKED - refresh locks again";render();return}let n=prompt("ADMIN:\n1 Generate code\n2 Lock now");if(n=="1"){let phone=prompt("Registered number:"),c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name).join("\n")),d=prompt("Date",addDays(0));if(phone&&CATS[c-1])prompt("Send code:",makeCode(phone,CATS[c-1].id,d))}if(n=="2"){adminUnlocked=false;render()}}
 function tab(id,b){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
-function pickOf(p){return p.market||p.pick}function oddsOf(p){return p.odds||100/Math.max(45,p.confidence)*1.1}
+function pickOf(p){return p.market||p.pick}function oddsOf(p){return p.odds||100/Math.max(45,p.confidence)}
 function combos(arr,k,start=0,cur=[],out=[]){if(cur.length==k){out.push([...cur]);return out}for(let i=start;i<arr.length;i++){cur.push(arr[i]);combos(arr,k,i+1,cur,out);cur.pop()}return out}
-function choose(cat,pool,used){let max=cat.max||cat.target+.5;
- if(cat.multi){let g=[],tot=1;for(let p of pool){if(tot>=cat.target)break;if(used.has(p.match)&&tot<cat.target&&pool.some(x=>!used.has(x.match)))continue;g.push(p);tot*=oddsOf(p)}return g}
- for(let extra=0;extra<=4;extra++){
-  let k=Math.min(cat.count+extra,pool.length);
-  let all=combos(pool,k).map(g=>({g,tot:g.reduce((a,p)=>a*oddsOf(p),1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?5:0)}));
-  let options=all.filter(x=>x.tot>=cat.target&&x.tot<=max&&x.g.every(p=>!used.has(p.match)));
-  if(!options.length)options=all.filter(x=>x.tot>=cat.target&&x.tot<=max);
-  if(!options.length)options=all.filter(x=>x.tot>=cat.target);
+function poolFor(cat,date,count){
+ let entries=P.filter(p=>dayStr(new Date(p.time))==date);
+ if(!entries.length)entries=[...P];
+ let ideal=Math.pow(cat.target,1/count),byMatch={};
+ entries.forEach(p=>{
+  let score=p.confidence-Math.abs(Math.log(oddsOf(p)/ideal))*45;
+  if(!byMatch[p.match]||score>byMatch[p.match].score)byMatch[p.match]={p,score};
+ });
+ return Object.values(byMatch).sort((a,b)=>b.score-a.score).slice(0,40).map(x=>x.p);
+}
+function choose(cat,date,used){
+ for(let extra=0;extra<=3;extra++){
+  let count=cat.count+extra,pool=poolFor(cat,date,count);
+  let all=combos(pool,Math.min(count,pool.length)).map(g=>({g,tot:g.reduce((a,p)=>a*oddsOf(p),1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?8:0)}));
+  let options=all.filter(x=>x.tot>=cat.target&&x.tot<=cat.target+.5&&x.g.every(p=>!used.has(p.match)));
+  if(!options.length)options=all.filter(x=>x.tot>=cat.target&&x.tot<=cat.target+.5);
+  if(!options.length)options=all.filter(x=>x.tot>=cat.target).map(x=>({...x,score:x.score-(x.tot-cat.target)*3}));
   if(options.length){options.sort((a,b)=>b.score-a.score);return options[0].g}
  }
- return pool.slice(0,cat.count)}
-function allocate(date){if(ALLOC[date])return ALLOC[date];let used=new Set(),result={};let order=[CATS[5],CATS[0],CATS[2],CATS[3],CATS[6],CATS[1],CATS[4]];
- order.forEach(cat=>{let pool=P.filter(p=>(cat.multi?dayStr(new Date(p.time))>=addDays(0)&&dayStr(new Date(p.time))<addDays(3):dayStr(new Date(p.time))==date)&&(!cat.night||new Date(p.time).getHours()>=18||new Date(p.time).getHours()<5));
-  if(!pool.length)pool=P.filter(p=>dayStr(new Date(p.time))==date);if(!pool.length)pool=[...P];
-  let byConf=[...pool].sort((a,b)=>b.confidence-a.confidence).slice(0,28);
-  let byOdds=[...pool].sort((a,b)=>oddsOf(b)-oddsOf(a)).slice(0,28);
-  pool=[...new Map([...byConf,...byOdds].map(p=>[p.match+p.time,p])).values()].slice(0,42);
-  let best=choose(cat,pool,used);
-  result[cat.id]=best.map(p=>({p,pick:pickOf(p),odd:oddsOf(p)}));best.forEach(p=>used.add(p.match))});
+ return poolFor(cat,date,cat.count).slice(0,cat.count);
+}
+function allocate(date){if(ALLOC[date])return ALLOC[date];let used=new Set(),result={};
+ [CATS[0],CATS[2],CATS[3],CATS[1],CATS[4]].forEach(cat=>{
+  let best=choose(cat,date,used);
+  result[cat.id]=best.map(p=>({p,pick:pickOf(p),odd:oddsOf(p)}));
+  best.forEach(p=>used.add(p.match));
+ });
  ALLOC[date]=result;return result}
 function build(cat,date){return allocate(date)[cat.id]||[]}
 function unlocked(cat,date){if(adminUnlocked)return true;let u=user();return u&&localStorage.getItem(cat.id+"_"+date)==makeCode(u.phone,cat.id,date)}
@@ -51,8 +59,19 @@ function showCat(i,date){catList.innerHTML=gamesHTML(i,date);catList.scrollIntoV
 function requestCode(i,date){let cat=CATS[i],u=user();location.href=`https://wa.me/256${PAY.slice(1)}?text=${encodeURIComponent(`Mr Abeko, I paid ${cat.price} for ${cat.name} ${date}. Registered number: ${u.phone}. Transaction ID: ${txnIn.value}. Send my code.`)}`}
 function unlock(i,date){let cat=CATS[i],u=user();if(codeIn.value.trim()==makeCode(u.phone,cat.id,date)){localStorage.setItem(cat.id+"_"+date,codeIn.value.trim());render();showCat(i,date)}else alert("Wrong code ❌")}
 function dayRows(el,cats){el.innerHTML=[0,1].map(n=>{let d=addDays(n);return `<div class="date">${d}${n==0?" (Today)":" (Tomorrow)"}</div><div class="chips">${cats.map(i=>`<button class="chip" onclick="tab('home',document.querySelectorAll('nav button')[0]);showCat(${i},'${d}')">${CATS[i].icon} ${CATS[i].name}<br><small class="price">${CATS[i].price}</small></button>`).join("")}</div>`}).join("")}
-function render(){dayRows(days,[0,1,2,3,4,5,6]);dayRows(vipDays,[1,2,3,4,5,6]);dayRows(premDays,[0,1,2,3,4,5,6]);catList.innerHTML=gamesHTML(0,addDays(0))}
-function checkPart(x,h,a){let t=h+a;x=x.trim();if(x=="BTTS")return h>0&&a>0;if(x=="Over 2.5")return t>2;if(x=="Over 1.5")return t>1;if(x=="Under 4.5")return t<5;if(x=="Under 3.5")return t<4;if(x=="1 Win")return h>a;if(x=="2 Win")return a>h;if(x=="1X")return h>=a;if(x=="X2")return a>=h;if(x=="Home Over 1.5")return h>1;if(x=="Away Over 1.5")return a>1;if(x=="Home Over 0.5")return h>0;if(x=="Away Over 0.5")return a>0;return true}
+function render(){dayRows(days,[0,1,2,3,4]);dayRows(vipDays,[1,2,3,4]);dayRows(premDays,[0,1,2,3,4]);catList.innerHTML=gamesHTML(0,addDays(0))}
+function checkPart(x,h,a){let t=h+a;x=x.trim();
+ if(x=="BTTS")return h>0&&a>0;if(x=="BTTS No")return h==0||a==0;
+ if(x=="Over 0.5")return t>0;if(x=="Over 1.5")return t>1;if(x=="Over 2.5")return t>2;if(x=="Over 3.5")return t>3;
+ if(x=="Under 2.5")return t<3;if(x=="Under 3.5")return t<4;if(x=="Under 4.5")return t<5;
+ if(x=="1 Win"||x=="Home DNB")return h>=a;if(x=="2 Win"||x=="Away DNB")return a>=h;
+ if(x=="1X")return h>=a;if(x=="X2")return a>=h;if(x=="12")return h!=a;
+ if(x=="Home Over 0.5")return h>0;if(x=="Away Over 0.5")return a>0;
+ if(x=="Home Over 1.5")return h>1;if(x=="Away Over 1.5")return a>1;
+ if(x=="Home Under 1.5")return h<2;if(x=="Away Under 1.5")return a<2;
+ if(x=="Home -1.5")return h-a>=2;if(x=="Away -1.5")return a-h>=2;
+ if(x=="Home +1.5")return a-h<2;if(x=="Away +1.5")return h-a<2;
+ return true}
 async function history(){let codes=[...new Set(P.map(p=>p.league_code).filter(Boolean))],daysList=[...new Set(P.map(p=>dayStr(new Date(p.time))))].filter(d=>d<=addDays(0)),E=[];await Promise.all(codes.flatMap(l=>daysList.map(d=>fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l}/scoreboard?dates=${d.replaceAll("-","")}`).then(r=>r.json()).then(j=>E.push(...(j.events||[]))).catch(()=>{}))));let html="";daysList.sort().reverse().forEach(date=>{CATS.forEach(cat=>{let games=build(cat,date),done=[];games.forEach(g=>{let t=g.p.match.split(" vs "),e=E.find(x=>x.name.toLowerCase().includes(t[0].split(" ")[0].toLowerCase())&&x.name.toLowerCase().includes((t[1]||"").split(" ")[0].toLowerCase()));if(e&&e.competitions[0].status.type.completed){let c=e.competitions[0],h=+c.competitors.find(x=>x.homeAway=="home").score,a=+c.competitors.find(x=>x.homeAway=="away").score;done.push({g,h,a,win:g.pick.split("+").every(x=>checkPart(x,h,a))})}});if(games.length&&done.length==games.length){let out=done.every(x=>x.win)?"WIN":"LOSS",tot=games.reduce((s,x)=>s*x.odd,1);html+=`<div class="date">${date}</div><h2>${cat.icon} ${cat.name} - <span class="${out=="WIN"?"win":"loss"}">${out}</span></h2>`+done.map(x=>card(x.g,false,x.win?"WIN":"LOSS",x.h+" - "+x.a)).join("")+`<div class="total">Total Odds: ${tot.toFixed(2)}</div>`}})});histList.innerHTML=html||`<div class="card">History updating...</div>`}
 fetch("picks.json?t="+Date.now()).then(r=>r.json()).then(d=>{P=d.picks;render();history()});
 </script></body></html>
