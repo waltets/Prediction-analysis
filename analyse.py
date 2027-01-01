@@ -1,19 +1,35 @@
-import json, math, urllib.request
+import json, math, urllib.request, re
 from datetime import datetime, timedelta, timezone
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
-LEAGUES=[("eng.1","Premier League"),("esp.1","La Liga"),("ger.1","Bundesliga"),("ita.1","Serie A"),("fra.1","Ligue 1"),("ned.1","Eredivisie"),("por.1","Primeira Liga"),("uefa.champions","Champions League"),("uefa.europa","Europa League"),("usa.1","MLS"),("bra.1","Brasileirao"),("sau.1","Saudi Pro League"),("uga.1","Uganda Premier"),("rsa.1","South Africa PSL"),("egy.1","Egypt Premier"),("mar.1","Morocco Botola"),("aus.1","A-League"),("tur.1","Super Lig"),("bel.1","Belgium Pro"),("sco.1","Scotland Premiership")]
+FORCE=[("uga.1","Uganda Premier League"),("uga.2","Uganda Big League"),("ken.1","Kenya Premier League"),("tan.1","Tanzania Premier League"),("rwa.1","Rwanda Premier League"),("sui.1","Swiss Super League"),("isr.1","Israel Premier League")]
 
 def get(url):
-    req=urllib.request.Request(url,headers={"User-Agent":"python-requests/2.31.0"})
-    with urllib.request.urlopen(req,timeout=25) as r:
+    req=urllib.request.Request(url,headers={"User-Agent":"curl/8.0"})
+    with urllib.request.urlopen(req,timeout=20) as r:
         return json.load(r)
+
+def discover():
+    leagues=dict(FORCE)
+    try:
+        data=get("https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000")
+        for item in data.get("items",[]):
+            ref=item.get("$ref","")
+            m=re.search(r"/leagues/([^/?]+)",ref)
+            if m:leagues.setdefault(m.group(1),m.group(1))
+    except Exception as e:print("discover failed",e)
+    print("leagues discovered",len(leagues))
+    return list(leagues.items())
 
 def board(code,start,end):
     url=f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={start:%Y%m%d}-{end:%Y%m%d}&limit=500"
-    try:return get(url).get("events",[])
-    except Exception as e:
-        print(code,e);return []
+    try:
+        d=get(url)
+        name=d.get("leagues",[{}])[0].get("name",code)
+        return name,d.get("events",[])
+    except Exception:
+        return code,[]
 
 def teams(e):
     c=e["competitions"][0]
@@ -29,13 +45,10 @@ def american(x):
 def real_odds(c):
     out={}
     try:
-        o=c.get("odds",[{}])[0]
-        m=o.get("moneyline",{})
+        o=c.get("odds",[{}])[0];m=o.get("moneyline",{})
         for k in ["home","draw","away"]:
             v=m.get(k,{}).get("close",{}).get("odds")
             if v:out[k]=american(v)
-        t=o.get("total",{})
-        if t:out["total_line"]=t.get("over",{}).get("close",{}).get("line")
     except:pass
     return out
 
@@ -59,7 +72,6 @@ def probs(lh,la):
             if a>1:p["Away Over 1.5"]+=pr
             if h>0:p["Home Over 0.5"]+=pr
             if a>0:p["Away Over 0.5"]+=pr
-            # combos calculated together, not multiplied blindly
             if h>a and t>2 and a>0:p["1 Win + Over 2.5 + BTTS"]+=pr
             if a>h and t>2 and h>0:p["2 Win + Over 2.5 + BTTS"]+=pr
             if h>a and a>0:p["1 Win + BTTS"]+=pr
@@ -76,12 +88,15 @@ def probs(lh,la):
     return p
 
 now=datetime.now(timezone.utc)
-picks=[]
 
-for code,league in LEAGUES:
-    past=board(code,now-timedelta(days=45),now)
-    future=board(code,now,now+timedelta(days=6))
-    stats=defaultdict(lambda:{"gf":0,"ga":0,"n":0,"pts":0,"btts":0,"over25":0})
+def scan(item):
+    code,fallback=item;out=[]
+    league,future=board(code,now,now+timedelta(days=6))
+    if league==code:league=fallback
+    future=[e for e in future if not e["competitions"][0]["status"]["type"]["completed"]]
+    if not future:return out
+    _,past=board(code,now-timedelta(days=60),now)
+    stats=defaultdict(lambda:{"gf":0,"ga":0,"n":0,"pts":0})
     for e in past:
         try:
             c,h,a=teams(e)
@@ -91,47 +106,36 @@ for code,league in LEAGUES:
                 s=stats[team["team"]["displayName"]]
                 s["gf"]+=gf;s["ga"]+=ga;s["n"]+=1
                 s["pts"]+=3 if gf>ga else 1 if gf==ga else 0
-                s["btts"]+=1 if hs>0 and as_>0 else 0
-                s["over25"]+=1 if hs+as_>2 else 0
         except:continue
-
     for e in future:
         try:
             c,h,a=teams(e)
-            if c["status"]["type"]["completed"]:continue
             hn,an=h["team"]["displayName"],a["team"]["displayName"]
             hs,ans=stats[hn],stats[an]
             if hs["n"]<3 or ans["n"]<3:continue
-            # expected goals from real recent scoring/conceding
             lh=max(.25,min(3.2,((hs["gf"]/hs["n"])+(ans["ga"]/ans["n"]))/2*1.12))
             la=max(.2,min(3.0,((ans["gf"]/ans["n"])+(hs["ga"]/hs["n"]))/2*.92))
-            p=probs(lh,la)
-            # choose safe researched market, prefer combos when probability is good
-            candidates=[]
+            p=probs(lh,la);candidates=[]
             for market,pr in p.items():
-                if .55<=pr<=.92:
-                    bonus=.04 if "+" in market else 0
-                    candidates.append((pr+bonus,market,pr))
+                if "+" in market and pr>=.64:candidates.append((pr+.03,market,pr))
+                if "+" not in market and pr>=.72:candidates.append((pr,market,pr))
             if not candidates:continue
-            candidates.sort(reverse=True)
-            _,market,pr=candidates[0]
-            ro=real_odds(c)
-            model_odds=round(1/pr,2)
-            picks.append({
-                "match":f"{hn} vs {an}",
-                "league":league,
-                "time":e["date"],
-                "pick":market,
-                "market":market,
-                "confidence":round(pr*100),
-                "odds":model_odds,
-                "real_odds":ro,
-                "reason":f"Form goals: {hn} {hs['gf']}/{hs['n']} scored, {an} {ans['gf']}/{ans['n']} scored. Expected goals {lh:.2f}-{la:.2f}."
-            })
-        except Exception as ex:
-            print("skip",ex)
+            candidates.sort(reverse=True);_,market,pr=candidates[0]
+            out.append({"match":f"{hn} vs {an}","league":league,"league_code":code,"time":e["date"],"pick":market,"market":market,"confidence":round(pr*100),"odds":round(1/pr,2),"real_odds":real_odds(c),"reason":f"Expected goals {lh:.2f}-{la:.2f}"})
+        except:continue
+    return out
 
-picks=sorted(picks,key=lambda x:(x["time"],-x["confidence"]))[:120]
-with open("picks.json","w") as f:
-    json.dump({"updated":now.isoformat(),"picks":picks},f,indent=2)
+picks=[]
+with ThreadPoolExecutor(max_workers=12) as ex:
+    for f in as_completed([ex.submit(scan,x) for x in discover()]):
+        try:picks+=f.result()
+        except Exception as e:print(e)
+
+# remove duplicates
+seen=set();unique=[]
+for p in picks:
+    k=(p["match"],p["time"])
+    if k not in seen:seen.add(k);unique.append(p)
+picks=sorted(unique,key=lambda x:(x["time"],-x["confidence"]))[:500]
+with open("picks.json","w") as f:json.dump({"updated":now.isoformat(),"picks":picks},f,indent=2)
 print("picks",len(picks))
