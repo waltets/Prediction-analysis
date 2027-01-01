@@ -7,29 +7,23 @@ FORCE=[("uga.1","Uganda Premier League"),("uga.2","Uganda Big League"),("ken.1",
 
 def get(url):
     req=urllib.request.Request(url,headers={"User-Agent":"curl/8.0"})
-    with urllib.request.urlopen(req,timeout=20) as r:
-        return json.load(r)
+    with urllib.request.urlopen(req,timeout=20) as r:return json.load(r)
 
 def discover():
     leagues=dict(FORCE)
     try:
         data=get("https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000")
         for item in data.get("items",[]):
-            ref=item.get("$ref","")
-            m=re.search(r"/leagues/([^/?]+)",ref)
+            m=re.search(r"/leagues/([^/?]+)",item.get("$ref",""))
             if m:leagues.setdefault(m.group(1),m.group(1))
     except Exception as e:print("discover failed",e)
-    print("leagues discovered",len(leagues))
-    return list(leagues.items())
+    print("leagues discovered",len(leagues));return list(leagues.items())
 
 def board(code,start,end):
     url=f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={start:%Y%m%d}-{end:%Y%m%d}&limit=500"
     try:
-        d=get(url)
-        name=d.get("leagues",[{}])[0].get("name",code)
-        return name,d.get("events",[])
-    except Exception:
-        return code,[]
+        d=get(url);return d.get("leagues",[{}])[0].get("name",code),d.get("events",[])
+    except:return code,[]
 
 def teams(e):
     c=e["competitions"][0]
@@ -45,7 +39,7 @@ def american(x):
 def real_odds(c):
     out={}
     try:
-        o=c.get("odds",[{}])[0];m=o.get("moneyline",{})
+        m=c.get("odds",[{}])[0].get("moneyline",{})
         for k in ["home","draw","away"]:
             v=m.get(k,{}).get("close",{}).get("odds")
             if v:out[k]=american(v)
@@ -96,29 +90,32 @@ def scan(item):
     future=[e for e in future if not e["competitions"][0]["status"]["type"]["completed"]]
     if not future:return out
     _,past=board(code,now-timedelta(days=60),now)
-    stats=defaultdict(lambda:{"gf":0,"ga":0,"n":0,"pts":0})
+    stats=defaultdict(lambda:{"gf":0,"ga":0,"n":0})
     for e in past:
         try:
             c,h,a=teams(e)
             if not c["status"]["type"]["completed"]:continue
             hs,as_=int(h["score"]),int(a["score"])
             for team,gf,ga in [(h,hs,as_),(a,as_,hs)]:
-                s=stats[team["team"]["displayName"]]
-                s["gf"]+=gf;s["ga"]+=ga;s["n"]+=1
-                s["pts"]+=3 if gf>ga else 1 if gf==ga else 0
+                s=stats[team["team"]["displayName"]];s["gf"]+=gf;s["ga"]+=ga;s["n"]+=1
         except:continue
     for e in future:
         try:
-            c,h,a=teams(e)
-            hn,an=h["team"]["displayName"],a["team"]["displayName"]
+            c,h,a=teams(e);hn,an=h["team"]["displayName"],a["team"]["displayName"]
             hs,ans=stats[hn],stats[an]
             if hs["n"]<3 or ans["n"]<3:continue
             lh=max(.25,min(3.2,((hs["gf"]/hs["n"])+(ans["ga"]/ans["n"]))/2*1.12))
             la=max(.2,min(3.0,((ans["gf"]/ans["n"])+(hs["ga"]/hs["n"]))/2*.92))
             p=probs(lh,la);candidates=[]
             for market,pr in p.items():
-                if "+" in market and pr>=.64:candidates.append((pr+.03,market,pr))
-                if "+" not in market and pr>=.72:candidates.append((pr,market,pr))
+                odds=1/pr
+                # target useful odds per game: 1.55 to 2.30
+                if 1.55<=odds<=2.30 and pr>=.44:
+                    score=pr-abs(odds-1.85)*.08
+                    if "+" in market:
+                        if pr>=.50:score+=.04
+                        else:continue
+                    candidates.append((score,market,pr))
             if not candidates:continue
             candidates.sort(reverse=True);_,market,pr=candidates[0]
             out.append({"match":f"{hn} vs {an}","league":league,"league_code":code,"time":e["date"],"pick":market,"market":market,"confidence":round(pr*100),"odds":round(1/pr,2),"real_odds":real_odds(c),"reason":f"Expected goals {lh:.2f}-{la:.2f}"})
@@ -130,12 +127,10 @@ with ThreadPoolExecutor(max_workers=12) as ex:
     for f in as_completed([ex.submit(scan,x) for x in discover()]):
         try:picks+=f.result()
         except Exception as e:print(e)
-
-# remove duplicates
 seen=set();unique=[]
 for p in picks:
     k=(p["match"],p["time"])
     if k not in seen:seen.add(k);unique.append(p)
-picks=sorted(unique,key=lambda x:(x["time"],-x["confidence"]))[:500]
+picks=sorted(unique,key=lambda x:(x["time"],-x["confidence"]))[:800]
 with open("picks.json","w") as f:json.dump({"updated":now.isoformat(),"picks":picks},f,indent=2)
 print("picks",len(picks))
