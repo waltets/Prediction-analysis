@@ -1,4 +1,125 @@
 {
-  "updated": "2027-01-01T19:28:54.813540+00:00",
-  "picks": []
+  "updated": "2027-01-01T19:47:49.232645+00:00",
+  "picks": [
+    {
+      "league": "A-League",
+      "match": "Wellington Phoenix vs Newcastle Jets",
+      "time": "2027-01-02T04:00Z",
+      "pick": "Wellington Phoenix or Draw (1X)",
+      "confidence": 93,
+      "reason": "Rank 2 vs 12"
+    },
+    {
+      "league": "Premier League",
+      "match": "Arsenal vs Ipswich Town",
+      "time": "2027-01-02T15:00Z",
+      "pick": "Arsenal or Draw (1X)",
+      "confidence": 93,
+      "reason": "Rank 1 vs 20"
+    },
+    {
+      "league": "Serie A",
+      "match": "Fiorentina vs Lazio",
+      "time": "2027-01-02T14:00Z",
+      "pick": "Lazio or Draw (X2)",
+      "confidence": 93,
+      "reason": "Rank 1 vs 17"
+    },
+    {
+      "league": "La Liga",
+      "match": "Real Madrid vs Getafe",
+      "time": "2027-01-03T15:15Z",
+      "pick": "Real Madrid or Draw (1X)",
+      "confidence": 93,
+      "reason": "Rank 2 vs 16"
+    },
+    {
+      "league": "Serie A",
+      "match": "Internazionale vs Sassuolo",
+      "time": "2027-01-03T11:30Z",
+      "pick": "Internazionale or Draw (1X)",
+      "confidence": 93,
+      "reason": "Rank 2 vs 15"
+    },
+    {
+      "league": "Serie A",
+      "match": "AS Roma vs Frosinone",
+      "time": "2027-01-02T17:00Z",
+      "pick": "Over 1.5 Goals",
+      "confidence": 92,
+      "reason": "Expected goals 4.1"
+    },
+    {
+      "league": "Serie A",
+      "match": "Como vs Lecce",
+      "time": "2027-01-03T14:00Z",
+      "pick": "Como or Draw (1X)",
+      "confidence": 92,
+      "reason": "Rank 5 vs 16"
+    },
+    {
+      "league": "La Liga",
+      "match": "Espanyol vs Barcelona",
+      "time": "2027-01-02T20:00Z",
+      "pick": "Barcelona or Draw (X2)",
+      "confidence": 90,
+      "reason": "Rank 1 vs 10"
+    },
+    {
+      "league": "Ligue 1",
+      "match": "Paris FC vs Le Havre AC",
+      "time": "2027-01-03T16:15Z",
+      "pick": "Paris FC or Draw (1X)",
+      "confidence": 90,
+      "reason": "Rank 3 vs 18"
+    },
+    {
+      "league": "Scottish Prem",
+      "match": "Heart of Midlothian vs Kilmarnock",
+      "time": "2027-01-02T15:00Z",
+      "pick": "Over 1.5 Goals",
+      "confidence": 89,
+      "reason": "Expected goals 3.8"
+    },
+    {
+      "league": "Premier League",
+      "match": "Brighton & Hove Albion vs Manchester United",
+      "time": "2027-01-02T12:30Z",
+      "pick": "Brighton & Hove Albion or Draw (1X)",
+      "confidence": 88,
+      "reason": "Rank 3 vs 15"
+    },
+    {
+      "league": "Premier League",
+      "match": "Liverpool vs Coventry City",
+      "time": "2027-01-02T15:00Z",
+      "pick": "Liverpool or Draw (1X)",
+      "confidence": 88,
+      "reason": "Rank 4 vs 17"
+    },
+    {
+      "league": "Indian Super",
+      "match": "East Bengal FC vs Odisha FC",
+      "time": "2027-01-03T11:30Z",
+      "pick": "East Bengal FC or Draw (1X)",
+      "confidence": 88,
+      "reason": "Rank 9 vs 12"
+    },
+    {
+      "league": "Premier League",
+      "match": "Brentford vs Crystal Palace",
+      "time": "2027-01-02T15:00Z",
+      "pick": "Brentford or Draw (1X)",
+      "confidence": 87,
+      "reason": "Rank 6 vs 19"
+    },
+    {
+      "league": "Ligue 1",
+      "match": "Troyes vs Stade Rennais",
+      "time": "2027-01-02T20:00Z",
+      "pick": "Over 1.5 Goals",
+      "confidence": 87,
+      "reason": "Expected goals 3.6"
+    }
+  ]
 }
