@@ -37,7 +37,7 @@ nav button.on{color:#f5b301}
 <nav id="bottom"></nav>
 <script>
 const PAY="0752077397",ADMIN_KEY="2027",SECRET="ABEKO_SECRET_CHANGE_ME";
-let P=[],adminUnlocked=false,ALLOC={},curCat=0,curDay=0;
+let P=[],adminUnlocked=false,ALLOC={},curCat=0,curDay=0,FUTURE=[];
 let CATS=[
 {id:"sure3",name:"Sure 3",price:"UGX 6,000",target:3,count:2},
 {id:"odd2",name:"Odd 2 🔒",price:"UGX 1,000",target:2,count:1},
@@ -56,20 +56,19 @@ function register(){let phone=clean(regPhone.value),email=regEmail.value.trim(),
 function login(){let phone=clean(regPhone.value),users=JSON.parse(localStorage.getItem("abeko_users")||"{}"),u=users[phone];if(!u||u.pass!=hash(regPass.value+phone))return alert("Wrong number/password");localStorage.setItem("abeko_user",JSON.stringify({phone:u.phone,email:u.email}));location.reload()}
 function admin(){if(!adminUnlocked){if(prompt("Mr Abeko key")!=ADMIN_KEY)return alert("Wrong key");adminUnlocked=true;renderGames();return}
 let n=prompt("ADMIN:\n1 Generate code\n2 Lock now");if(n=="1"){let phone=prompt("Registered number:"),c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name).join("\n")),d=prompt("Date",addDays(curDay));if(phone&&CATS[c-1])prompt("Send code:",makeCode(phone,CATS[c-1].id,d))}if(n=="2"){adminUnlocked=false;renderGames()}}
-function oddsOf(p){return p.odds}
 function combos(arr,k,start=0,cur=[],out=[]){if(cur.length==k){out.push([...cur]);return out}for(let i=start;i<arr.length;i++){cur.push(arr[i]);combos(arr,k,i+1,cur,out);cur.pop()}return out}
 function poolFor(cat,date,count){
- let entries=P.filter(p=>dayStr(new Date(p.time))==date);
+ let entries=P.filter(p=>p.date==date);
  if(entries.length<10)entries=[...P];
  let ideal=Math.pow(cat.target,1/count),byMatch={};
- entries.forEach(p=>{let score=p.confidence-Math.abs(Math.log(oddsOf(p)/ideal))*45;
+ entries.forEach(p=>{let score=p.confidence-Math.abs(Math.log(p.odds/ideal))*45;
   if(!byMatch[p.match]||score>byMatch[p.match].score)byMatch[p.match]={p,score}});
  return Object.values(byMatch).sort((a,b)=>b.score-a.score).slice(0,40).map(x=>x.p);
 }
 function choose(cat,date,used){
  for(let extra=0;extra<=3;extra++){
   let count=cat.count+extra,pool=poolFor(cat,date,count);
-  let all=combos(pool,Math.min(count,pool.length)).map(g=>({g,tot:g.reduce((a,p)=>a*oddsOf(p),1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?8:0)}));
+  let all=combos(pool,Math.min(count,pool.length)).map(g=>({g,tot:g.reduce((a,p)=>a*p.odds,1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?8:0)}));
   let options=all.filter(x=>x.tot>=cat.target&&x.tot<=cat.target+.5&&x.g.every(p=>!used.has(p.match)));
   if(!options.length)options=all.filter(x=>x.tot>=cat.target&&x.tot<=cat.target+.5);
   if(!options.length)options=all.filter(x=>x.tot>=cat.target).map(x=>({...x,score:x.score-(x.tot-cat.target)*3}));
@@ -101,6 +100,7 @@ function renderTabs(){
  `<button onclick="authBox();scrollTo(0,0)">👤<br>ACCOUNT</button>`;
 }
 function renderGames(){
+ if(!P.length){games.innerHTML="Loading games...";return}
  let date=addDays(curDay),cat=CATS[curCat];
  let g=allocate(date)[cat.id]||[];
  let q=search.value.toLowerCase(),lf=leagueFilter.value;
@@ -108,10 +108,10 @@ function renderGames(){
  let locked=!unlocked(cat,date),tot=g.reduce((a,p)=>a*p.odds,1);
  let html=`<div class="datebar"><span>${date}</span><span>${cat.name}</span></div>`;
  html+=g.map(p=>{
-  let t=p.match.split(" vs "),d=new Date(p.time);
+  let t=p.match.split(" vs ");
   return `<div class="card">
    <span class="league">${p.league}</span>
-   <span class="time">⚽ ${d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false})}</span>
+   <span class="time">⚽ ${p.time}</span>
    <div class="teams">
     <div class="team">${p.homeLogo?`<img src="${p.homeLogo}">`:""}<span>${t[0]}</span></div>
     <div class="vs">VS</div>
@@ -173,55 +173,55 @@ function markets(lh,la){
  p["Home DNB"]=p["1 Win"]/tot;p["Away DNB"]=p["2 Win"]/tot;
  return p;
 }
-async function espnDay(offset){
- let d=new Date();d.setDate(d.getDate()+offset);
- let ymd=d.toISOString().slice(0,10).replaceAll("-","");
+async function sportsDay(offset){
+ let date=addDays(offset);
  try{
-  let j=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=${ymd}&limit=1000`).then(r=>r.json());
-  let names={};
-  (j.leagues||[]).forEach(l=>names[l.id]=l.name);
-  return {events:j.events||[],names};
- }catch{return {events:[],names:{}}}
+  let j=await fetch(`https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${date}&s=Soccer`).then(r=>r.json());
+  return j.events||[];
+ }catch{return[]}
 }
-async function load(){
- today.textContent=addDays(0);renderTabs();
- let future=[],past=[],leagueNames={};
- for(let i=-1;i<=2;i++){let r=await espnDay(i);future.push(...r.events);Object.assign(leagueNames,r.names)}
- for(let i=-45;i<0;i+=3){let r=await espnDay(i);past.push(...r.events)}
- let stats={};
- past.forEach(e=>{try{
-  let c=e.competitions[0];if(!c.status.type.completed)return;
-  let h=c.competitors.find(x=>x.homeAway=="home"),a=c.competitors.find(x=>x.homeAway=="away");
-  [[h,+h.score,+a.score],[a,+a.score,+h.score]].forEach(([t,gf,ga])=>{
-   let s=stats[t.team.displayName]=stats[t.team.displayName]||{gf:0,ga:0,n:0};
-   s.gf+=gf;s.ga+=ga;s.n++;
-  });
- }catch{}});
- let out=[],seen=new Set();
- future.forEach(e=>{try{
-  if(seen.has(e.id))return;seen.add(e.id);
-  let c=e.competitions[0];if(c.status.type.completed)return;
-  let h=c.competitors.find(x=>x.homeAway=="home"),a=c.competitors.find(x=>x.homeAway=="away");
-  let hn=h.team.displayName,an=a.team.displayName,hs=stats[hn],as=stats[an];
+function buildPicks(stats){
+ let out=[];
+ FUTURE.forEach(e=>{
+  if(e.intHomeScore!==null&&e.intHomeScore!==undefined&&e.intHomeScore!=="")return;
+  let hn=e.strHomeTeam,an=e.strAwayTeam,hs=stats[hn],as=stats[an];
   let lh=1.45,la=1.15;
   if(hs&&as&&hs.n>=2&&as.n>=2){
    lh=Math.max(.25,Math.min(3.2,((hs.gf/hs.n)+(as.ga/as.n))/2*1.12));
    la=Math.max(.2,Math.min(3,((as.gf/as.n)+(hs.ga/hs.n))/2*.92));
   }
-  let league=leagueNames[e.leagueId]||e.league?.name||"Football";
   Object.entries(markets(lh,la)).forEach(([market,pr])=>{
    let odds=1/pr;
    if(odds>=1.25&&odds<=2.6&&pr>=.38)out.push({
-    match:hn+" vs "+an,league,time:e.date,market,
+    match:hn+" vs "+an,league:e.strLeague||"Football",
+    date:e.dateEvent,time:(e.strTime||"").slice(0,5),market,
     confidence:Math.round(pr*100),odds:Math.round(odds*100)/100,
-    homeLogo:h.team.logo||"",awayLogo:a.team.logo||""
+    homeLogo:e.strHomeTeamBadge||"",awayLogo:e.strAwayTeamBadge||""
    });
   });
- }catch{}});
- P=out;
+ });
+ return out;
+}
+async function load(){
+ today.textContent=addDays(0);renderTabs();
+ let futureResults=await Promise.all([0,1].map(sportsDay));
+ FUTURE=futureResults.flat();
+ P=buildPicks({});ALLOC={};
  let leagues=[...new Set(P.map(p=>p.league))].sort();
  leagueFilter.innerHTML="<option>All Leagues</option>"+leagues.map(l=>`<option>${l}</option>`).join("");
  renderGames();
+ let offsets=[];for(let i=-30;i<0;i+=3)offsets.push(i);
+ let pastResults=await Promise.all(offsets.map(sportsDay));
+ let stats={};
+ pastResults.flat().forEach(e=>{
+  if(e.intHomeScore===null||e.intHomeScore===undefined||e.intHomeScore==="")return;
+  [[e.strHomeTeam,+e.intHomeScore,+e.intAwayScore],
+   [e.strAwayTeam,+e.intAwayScore,+e.intHomeScore]].forEach(([name,gf,ga])=>{
+   let s=stats[name]=stats[name]||{gf:0,ga:0,n:0};
+   s.gf+=gf;s.ga+=ga;s.n++;
+  });
+ });
+ P=buildPicks(stats);ALLOC={};renderGames();
 }
 load();
 </script></body></html>
