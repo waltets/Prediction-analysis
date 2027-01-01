@@ -24,15 +24,23 @@ function tab(id,b){document.querySelectorAll("section").forEach(s=>s.classList.a
 function pickOf(p){return p.market||p.pick}function oddsOf(p){return p.odds||100/Math.max(45,p.confidence)*1.1}
 function combos(arr,k,start=0,cur=[],out=[]){if(cur.length==k){out.push([...cur]);return out}for(let i=start;i<arr.length;i++){cur.push(arr[i]);combos(arr,k,i+1,cur,out);cur.pop()}return out}
 function choose(cat,pool,used){let max=cat.max||cat.target+.5;
- if(cat.multi){let g=[],tot=1;for(let p of pool){if(used.has(p.match))continue;if(tot*oddsOf(p)<=max){g.push(p);tot*=oddsOf(p);if(tot>=cat.target)break}}if(tot>=cat.target)return g;g=[];tot=1;for(let p of pool){if(tot>=cat.target)break;g.push(p);tot*=oddsOf(p)}return g}
- let stages=[{filter:g=>g.every(p=>!used.has(p.match)),min:cat.target,max:max},{filter:g=>true,min:cat.target,max:max},{filter:g=>true,min:cat.target,max:cat.target*1.6},{filter:g=>true,min:0,max:999}];
- for(let s of stages){let options=combos(pool,Math.min(cat.count,pool.length)).map(g=>({g,tot:g.reduce((a,p)=>a*oddsOf(p),1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?5:0)})).filter(x=>s.filter(x.g)&&x.tot>=s.min&&x.tot<=s.max);
-  if(options.length){if(s.min==0)options.sort((a,b)=>Math.abs(a.tot-cat.target)-Math.abs(b.tot-cat.target));else options.sort((a,b)=>b.score-a.score);return options[0].g}}
+ if(cat.multi){let g=[],tot=1;for(let p of pool){if(tot>=cat.target)break;if(used.has(p.match)&&tot<cat.target&&pool.some(x=>!used.has(x.match)))continue;g.push(p);tot*=oddsOf(p)}return g}
+ for(let extra=0;extra<=4;extra++){
+  let k=Math.min(cat.count+extra,pool.length);
+  let all=combos(pool,k).map(g=>({g,tot:g.reduce((a,p)=>a*oddsOf(p),1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?5:0)}));
+  let options=all.filter(x=>x.tot>=cat.target&&x.tot<=max&&x.g.every(p=>!used.has(p.match)));
+  if(!options.length)options=all.filter(x=>x.tot>=cat.target&&x.tot<=max);
+  if(!options.length)options=all.filter(x=>x.tot>=cat.target);
+  if(options.length){options.sort((a,b)=>b.score-a.score);return options[0].g}
+ }
  return pool.slice(0,cat.count)}
 function allocate(date){if(ALLOC[date])return ALLOC[date];let used=new Set(),result={};let order=[CATS[5],CATS[0],CATS[2],CATS[3],CATS[6],CATS[1],CATS[4]];
  order.forEach(cat=>{let pool=P.filter(p=>(cat.multi?dayStr(new Date(p.time))>=addDays(0)&&dayStr(new Date(p.time))<addDays(3):dayStr(new Date(p.time))==date)&&(!cat.night||new Date(p.time).getHours()>=18||new Date(p.time).getHours()<5));
   if(!pool.length)pool=P.filter(p=>dayStr(new Date(p.time))==date);if(!pool.length)pool=[...P];
-  pool.sort((a,b)=>b.confidence-a.confidence);pool=pool.slice(0,42);let best=choose(cat,pool,used);
+  let byConf=[...pool].sort((a,b)=>b.confidence-a.confidence).slice(0,28);
+  let byOdds=[...pool].sort((a,b)=>oddsOf(b)-oddsOf(a)).slice(0,28);
+  pool=[...new Map([...byConf,...byOdds].map(p=>[p.match+p.time,p])).values()].slice(0,42);
+  let best=choose(cat,pool,used);
   result[cat.id]=best.map(p=>({p,pick:pickOf(p),odd:oddsOf(p)}));best.forEach(p=>used.add(p.match))});
  ALLOC[date]=result;return result}
 function build(cat,date){return allocate(date)[cat.id]||[]}
