@@ -2,7 +2,7 @@
 <style>body{margin:0;font-family:Arial;background:#000;color:#fff;padding-bottom:78px}body::before{content:"";position:fixed;inset:0;background:url('abeko.jpg') center/cover;opacity:.25;z-index:-1}header{background:#10251ae8;padding:18px;text-align:center;position:relative}h1{margin:0;color:#f5b301;font-size:23px}h2{color:#f5b301}.wrap{max-width:850px;margin:auto;padding:12px}.date{background:#1c3326;border-left:5px solid #f5b301;border-radius:14px;padding:15px;font-weight:bold;font-size:18px;margin:18px 0 10px}.card{background:#243d2ee8;border-radius:22px;padding:16px;margin:10px 0}.league{display:inline-block;background:#2e4a39;color:#7ee2a8;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold}.time{float:right;color:#cbd5d1}.teams{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:18px;margin:20px 0}.teams div{flex:1}.teams .away{text-align:right}.vs{flex:none!important;color:#9ca3af;font-size:14px;padding:0 10px}.cols{display:flex;border-top:1px solid #ffffff22;padding-top:12px;text-align:center}.cols div{flex:1}.cols small{color:#cbd5d1}.pick{color:#4ade80;font-weight:bold}.odd{color:#f5b301;font-weight:bold;font-size:19px}.total{color:#f5b301;font-weight:bold;font-size:19px;margin:12px 4px}.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.chip{flex:none;background:#243d2e;border:1px solid #f5b301;color:#fff;border-radius:20px;padding:11px 14px;font-weight:bold}.price{color:#f5b301}nav{position:fixed;bottom:0;left:0;right:0;background:#0b1f14;border-top:1px solid #f5b301;display:flex;z-index:5}nav button{flex:1;background:none;border:0;color:#fff;padding:12px 2px;font-weight:bold}nav button.on{color:#f5b301}.hidden{display:none}small{color:#bbf7d0}input,.unlock{width:100%;padding:14px;border-radius:12px;font-size:16px;box-sizing:border-box;margin:7px 0}.unlock{background:#f5b301;border:0;font-weight:bold}.win{color:#4ade80!important}.loss{color:#f87171!important}.gear{position:absolute;right:14px;top:14px;font-size:24px;background:none;border:0}.blur{filter:blur(8px);user-select:none}.lockBox{background:#10251a;border:1px solid #f5b301;border-radius:18px;padding:18px;text-align:center;margin:12px 0}</style></head><body>
 <header><button class="gear" onclick="admin()">⚙️</button><h1>MR ABEKO SURE TIPS</h1><small id="mode">Register • Login • Unlock</small><br><button class="chip" onclick="authBox()">👤 Register / Login</button><div id="auth"></div></header>
 <div class="wrap">
-<section id="home"><div id="days">Loading 3 days...</div><div id="catList"></div></section>
+<section id="home"><div id="days">Loading...</div><div id="catList"></div></section>
 <section id="vip" class="hidden"><h2>👑 VIP</h2><div id="vipDays"></div></section>
 <section id="prem" class="hidden"><h2>💎 PREMIUM</h2><div id="premDays"></div></section>
 <section id="hist" class="hidden"><h2>📜 HISTORY</h2><div id="histList">Checking...</div></section>
@@ -23,38 +23,17 @@ function admin(){if(!adminUnlocked){if(prompt("Mr Abeko key")!=ADMIN_KEY)return 
 function tab(id,b){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
 function pickOf(p){return p.market||p.pick}function oddsOf(p){return p.odds||100/Math.max(45,p.confidence)*1.1}
 function combos(arr,k,start=0,cur=[],out=[]){if(cur.length==k){out.push([...cur]);return out}for(let i=start;i<arr.length;i++){cur.push(arr[i]);combos(arr,k,i+1,cur,out);cur.pop()}return out}
-function choose(cat,pool,used){
- let max=cat.max||cat.target+.5;
- if(cat.multi){let g=[],tot=1;for(let p of pool){if(used.has(p.match))continue;if(tot*oddsOf(p)<=max){g.push(p);tot*=oddsOf(p);if(tot>=cat.target)break}}if(tot>=cat.target)return g;
-  g=[];tot=1;for(let p of pool){if(tot>=cat.target)break;g.push(p);tot*=oddsOf(p)}return g}
- let stages=[
-  {filter:g=>g.every(p=>!used.has(p.match)),min:cat.target,max:max},
-  {filter:g=>true,min:cat.target,max:max},
-  {filter:g=>true,min:cat.target,max:cat.target*1.6},
-  {filter:g=>true,min:0,max:999}
- ];
- for(let s of stages){
-  let options=combos(pool,Math.min(cat.count,pool.length)).map(g=>({g,tot:g.reduce((a,p)=>a*oddsOf(p),1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?5:0)}))
-   .filter(x=>s.filter(x.g)&&x.tot>=s.min&&x.tot<=s.max);
-  if(options.length){
-   if(s.min==0)options.sort((a,b)=>Math.abs(a.tot-cat.target)-Math.abs(b.tot-cat.target));
-   else options.sort((a,b)=>b.score-a.score);
-   return options[0].g;
-  }
- }
- return pool.slice(0,cat.count);
-}
-function allocate(date){if(ALLOC[date])return ALLOC[date];let used=new Set(),result={};
- let order=[CATS[5],CATS[0],CATS[2],CATS[3],CATS[6],CATS[1],CATS[4]];
- order.forEach(cat=>{
-  let pool=P.filter(p=>(cat.multi?dayStr(new Date(p.time))>=addDays(0)&&dayStr(new Date(p.time))<addDays(3):dayStr(new Date(p.time))==date)&&(!cat.night||new Date(p.time).getHours()>=18||new Date(p.time).getHours()<5));
-  if(!pool.length)pool=P.filter(p=>dayStr(new Date(p.time))==date);
-  if(!pool.length)pool=[...P];
-  pool.sort((a,b)=>b.confidence-a.confidence);pool=pool.slice(0,42);
-  let best=choose(cat,pool,used);
-  result[cat.id]=best.map(p=>({p,pick:pickOf(p),odd:oddsOf(p)}));
-  best.forEach(p=>used.add(p.match));
- });
+function choose(cat,pool,used){let max=cat.max||cat.target+.5;
+ if(cat.multi){let g=[],tot=1;for(let p of pool){if(used.has(p.match))continue;if(tot*oddsOf(p)<=max){g.push(p);tot*=oddsOf(p);if(tot>=cat.target)break}}if(tot>=cat.target)return g;g=[];tot=1;for(let p of pool){if(tot>=cat.target)break;g.push(p);tot*=oddsOf(p)}return g}
+ let stages=[{filter:g=>g.every(p=>!used.has(p.match)),min:cat.target,max:max},{filter:g=>true,min:cat.target,max:max},{filter:g=>true,min:cat.target,max:cat.target*1.6},{filter:g=>true,min:0,max:999}];
+ for(let s of stages){let options=combos(pool,Math.min(cat.count,pool.length)).map(g=>({g,tot:g.reduce((a,p)=>a*oddsOf(p),1),score:g.reduce((a,p)=>a+p.confidence,0)/g.length-(g.some(p=>used.has(p.match))?5:0)})).filter(x=>s.filter(x.g)&&x.tot>=s.min&&x.tot<=s.max);
+  if(options.length){if(s.min==0)options.sort((a,b)=>Math.abs(a.tot-cat.target)-Math.abs(b.tot-cat.target));else options.sort((a,b)=>b.score-a.score);return options[0].g}}
+ return pool.slice(0,cat.count)}
+function allocate(date){if(ALLOC[date])return ALLOC[date];let used=new Set(),result={};let order=[CATS[5],CATS[0],CATS[2],CATS[3],CATS[6],CATS[1],CATS[4]];
+ order.forEach(cat=>{let pool=P.filter(p=>(cat.multi?dayStr(new Date(p.time))>=addDays(0)&&dayStr(new Date(p.time))<addDays(3):dayStr(new Date(p.time))==date)&&(!cat.night||new Date(p.time).getHours()>=18||new Date(p.time).getHours()<5));
+  if(!pool.length)pool=P.filter(p=>dayStr(new Date(p.time))==date);if(!pool.length)pool=[...P];
+  pool.sort((a,b)=>b.confidence-a.confidence);pool=pool.slice(0,42);let best=choose(cat,pool,used);
+  result[cat.id]=best.map(p=>({p,pick:pickOf(p),odd:oddsOf(p)}));best.forEach(p=>used.add(p.match))});
  ALLOC[date]=result;return result}
 function build(cat,date){return allocate(date)[cat.id]||[]}
 function unlocked(cat,date){if(adminUnlocked)return true;let u=user();return u&&localStorage.getItem(cat.id+"_"+date)==makeCode(u.phone,cat.id,date)}
@@ -63,7 +42,7 @@ function gamesHTML(i,date){let cat=CATS[i],g=build(cat,date),tot=g.reduce((a,x)=
 function showCat(i,date){catList.innerHTML=gamesHTML(i,date);catList.scrollIntoView()}
 function requestCode(i,date){let cat=CATS[i],u=user();location.href=`https://wa.me/256${PAY.slice(1)}?text=${encodeURIComponent(`Mr Abeko, I paid ${cat.price} for ${cat.name} ${date}. Registered number: ${u.phone}. Transaction ID: ${txnIn.value}. Send my code.`)}`}
 function unlock(i,date){let cat=CATS[i],u=user();if(codeIn.value.trim()==makeCode(u.phone,cat.id,date)){localStorage.setItem(cat.id+"_"+date,codeIn.value.trim());render();showCat(i,date)}else alert("Wrong code ❌")}
-function dayRows(el,cats){el.innerHTML=[0,1,2].map(n=>{let d=addDays(n);return `<div class="date">${d}${n==0?" (Today)":n==1?" (Tomorrow)":""}</div><div class="chips">${cats.map(i=>`<button class="chip" onclick="tab('home',document.querySelectorAll('nav button')[0]);showCat(${i},'${d}')">${CATS[i].icon} ${CATS[i].name}<br><small class="price">${CATS[i].price}</small></button>`).join("")}</div>`}).join("")}
+function dayRows(el,cats){el.innerHTML=[0,1].map(n=>{let d=addDays(n);return `<div class="date">${d}${n==0?" (Today)":" (Tomorrow)"}</div><div class="chips">${cats.map(i=>`<button class="chip" onclick="tab('home',document.querySelectorAll('nav button')[0]);showCat(${i},'${d}')">${CATS[i].icon} ${CATS[i].name}<br><small class="price">${CATS[i].price}</small></button>`).join("")}</div>`}).join("")}
 function render(){dayRows(days,[0,1,2,3,4,5,6]);dayRows(vipDays,[1,2,3,4,5,6]);dayRows(premDays,[0,1,2,3,4,5,6]);catList.innerHTML=gamesHTML(0,addDays(0))}
 function checkPart(x,h,a){let t=h+a;x=x.trim();if(x=="BTTS")return h>0&&a>0;if(x=="Over 2.5")return t>2;if(x=="Over 1.5")return t>1;if(x=="Under 4.5")return t<5;if(x=="Under 3.5")return t<4;if(x=="1 Win")return h>a;if(x=="2 Win")return a>h;if(x=="1X")return h>=a;if(x=="X2")return a>=h;if(x=="Home Over 1.5")return h>1;if(x=="Away Over 1.5")return a>1;if(x=="Home Over 0.5")return h>0;if(x=="Away Over 0.5")return a>0;return true}
 async function history(){let codes=[...new Set(P.map(p=>p.league_code).filter(Boolean))],daysList=[...new Set(P.map(p=>dayStr(new Date(p.time))))].filter(d=>d<=addDays(0)),E=[];await Promise.all(codes.flatMap(l=>daysList.map(d=>fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l}/scoreboard?dates=${d.replaceAll("-","")}`).then(r=>r.json()).then(j=>E.push(...(j.events||[]))).catch(()=>{}))));let html="";daysList.sort().reverse().forEach(date=>{CATS.forEach(cat=>{let games=build(cat,date),done=[];games.forEach(g=>{let t=g.p.match.split(" vs "),e=E.find(x=>x.name.toLowerCase().includes(t[0].split(" ")[0].toLowerCase())&&x.name.toLowerCase().includes((t[1]||"").split(" ")[0].toLowerCase()));if(e&&e.competitions[0].status.type.completed){let c=e.competitions[0],h=+c.competitors.find(x=>x.homeAway=="home").score,a=+c.competitors.find(x=>x.homeAway=="away").score;done.push({g,h,a,win:g.pick.split("+").every(x=>checkPart(x,h,a))})}});if(games.length&&done.length==games.length){let out=done.every(x=>x.win)?"WIN":"LOSS",tot=games.reduce((s,x)=>s*x.odd,1);html+=`<div class="date">${date}</div><h2>${cat.icon} ${cat.name} - <span class="${out=="WIN"?"win":"loss"}">${out}</span></h2>`+done.map(x=>card(x.g,false,x.win?"WIN":"LOSS",x.h+" - "+x.a)).join("")+`<div class="total">Total Odds: ${tot.toFixed(2)}</div>`}})});histList.innerHTML=html||`<div class="card">History updating...</div>`}
