@@ -1,25 +1,38 @@
-name: Daily Picks
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: "0 3 * * *"
-permissions:
-  contents: write
-jobs:
-  picks:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install requests
-      - run: python analyse.py
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-      - run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add picks.json
-          git commit -m "Update daily picks" || exit 0
-          git push
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABEKO PICKS</title>
+<style>
+body{background:#0b0f19;color:#fff;font-family:Arial;padding:16px}
+h1{color:#00e676}
+.card{background:#151c2c;padding:14px;margin:12px 0;border-radius:12px}
+.conf{color:#00e676;font-weight:bold}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<h1>⚽ ABEKO PICKS</h1>
+<p id="date">Loading picks...</p>
+<div id="picks"></div>
+<script>
+fetch("picks.json?t=" + Date.now())
+.then(r => r.json())
+.then(data => {
+  document.getElementById("date").textContent = "Date: " + data.date;
+  document.getElementById("picks").innerHTML = data.picks.map(p => `
+    <div class="card">
+      <small>${p.country} • ${p.league}</small>
+      <h3>${p.home} vs ${p.away}</h3>
+      <p>${p.advice}</p>
+      <p>Under/Over: ${p.under_over || "-"}</p>
+      <p class="conf">Confidence: ${p.confidence}%</p>
+      <small>${new Date(p.time).toLocaleString()}</small>
+    </div>`).join("") || "No picks yet. Robot runs 6:00 AM.";
+})
+.catch(() => {
+  document.getElementById("date").textContent = "No picks yet. Robot runs 6:00 AM.";
+});
+</script>
+</body>
+</html>
