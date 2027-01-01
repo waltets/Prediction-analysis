@@ -1,29 +1,81 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prediction Analysis</title>
-<style>body{margin:0;font-family:Arial;background:#06130c;color:#fff}header{background:linear-gradient(135deg,#052e16,#16a34a);padding:28px;text-align:center}.wrap{max-width:950px;margin:auto;padding:16px}h2{color:#4ade80}.card{background:#0f2418;border:1px solid #22c55e;border-radius:16px;padding:16px;margin:12px 0}.pick{color:#4ade80;font-size:19px;font-weight:bold}.conf{float:right;background:#16a34a;padding:6px 10px;border-radius:20px;font-weight:bold}small{color:#bbf7d0}input{width:100%;padding:14px;border-radius:12px;border:1px solid #22c55e;background:#0f2418;color:#fff;font-size:16px;box-sizing:border-box}.tag{display:inline-block;background:#14532d;padding:5px 9px;border-radius:20px;margin:4px 4px 0 0;font-size:13px}</style></head><body>
-<header><h1>⚽ Prediction Analysis</h1><p>Safe Picks • Over 2.5 • BTTS • Accumulator</p></header>
-<div class="wrap"><h2>🤖 AI Safe Picks</h2><div id="picks">Loading...</div>
-<h2>🎟️ Accumulator Ticket</h2><div id="acca">Loading...</div>
-<h2>📅 All Leagues Matches + Prediction</h2><input id="search" placeholder="Search team..."><div id="matches">Loading all leagues...</div></div>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr Abeko Sure Tips</title>
+<style>
+body{margin:0;font-family:Arial;background:#02150b;color:#fff;padding-bottom:75px}
+header{background:#032d18;padding:20px;text-align:center;border-bottom:2px solid gold}
+h1{margin:0;color:gold;font-size:26px}h2{color:gold}
+.wrap{max-width:850px;margin:auto;padding:14px}
+.card{background:#07351d;border:1px solid #166534;border-radius:14px;padding:14px;margin:10px 0}
+.league{color:gold;font-size:13px;font-weight:bold}
+.teams{display:flex;justify-content:space-between;text-align:center;font-weight:bold;margin:14px 0}
+.teams div{flex:1}.vs{background:gold;color:#000;border-radius:50%;width:38px;height:38px;line-height:38px;flex:none!important}
+.row{display:flex;justify-content:space-between;background:#02150b;border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
+.row b{color:gold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#07351d;border:1px solid gold;border-radius:16px;padding:20px 8px;text-align:center;font-weight:bold}
+.tile span{font-size:32px;display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#032d18;border-top:2px solid gold;display:flex}
+nav button{flex:1;background:none;border:0;color:#fff;padding:12px 2px;font-weight:bold}
+nav button.on{color:gold}.hidden{display:none}small{color:#bbf7d0}
+input,.unlock{width:100%;padding:14px;border-radius:12px;font-size:16px;box-sizing:border-box;margin:7px 0}
+.unlock{background:gold;border:0;font-weight:bold}
+.tg{position:fixed;right:14px;bottom:90px;background:gold;color:#000;padding:12px 15px;border-radius:30px;font-weight:bold;text-decoration:none}
+</style></head><body>
+<header><h1>⚽ MR ABEKO SURE TIPS</h1><small>Free Tips • VIP • Premium</small></header>
+<div class="wrap">
+<section id="free"><h2>🔥 FREE TIPS</h2><div id="freeList">Loading...</div></section>
+<section id="vip" class="hidden"><h2>👑 VIP TIPS</h2><div id="vipLock"></div>
+<div id="vipBox" class="hidden"><div class="grid" id="grid"></div><div id="vipList"></div></div></section>
+<section id="prem" class="hidden"><h2>💎 PREMIUM</h2><div id="premLock"></div>
+<div id="premBox" class="hidden"><div id="premList"></div></div></section>
+<section id="hist" class="hidden"><h2>📜 HISTORY</h2><div id="histList"></div></section>
+</div>
+<a class="tg" href="https://t.me/">✈️ Telegram</a>
+<nav>
+<button class="on" onclick="tab('free',this)">🔥<br>FREE</button>
+<button onclick="tab('vip',this)">👑<br>VIP</button>
+<button onclick="tab('prem',this)">💎<br>PREMIUM</button>
+<button onclick="tab('hist',this)">📜<br>HISTORY</button>
+</nav>
 <script>
-let L=[["eng.1","Premier League"],["esp.1","La Liga"],["ger.1","Bundesliga"],["ita.1","Serie A"],["fra.1","Ligue 1"],["ned.1","Eredivisie"],["por.1","Primeira Liga"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["usa.1","MLS"],["bra.1","Brasileirao"],["sau.1","Saudi Pro"],["uga.1","Uganda Premier"],["rsa.1","South Africa PSL"],["egy.1","Egypt Premier"],["mar.1","Morocco Botola"]];
-fetch('picks.json?t='+Date.now()).then(r=>r.json()).then(d=>{
-picks.innerHTML=d.picks.map(p=>`<div class="card"><span class="conf">${p.confidence}%</span><b>${p.match}</b><br><small>${p.league} • ${new Date(p.time).toLocaleString()}</small><br><span class="pick">${p.pick}</span><br><span class="tag">Over 1.5 Goals</span><span class="tag">${p.confidence>=88?'Over 2.5 Goals':'Under 3.5 Goals'}</span><span class="tag">${p.confidence>=90?'BTTS Yes':'BTTS No / Home Clean Sheet'}</span><br><small>${p.reason}</small></div>`).join('');
-let top=d.picks.slice(0,5),total=top.reduce((a,p)=>a*p.confidence/100,1);
-acca.innerHTML=`<div class="card"><b>Top ${top.length} Safe Accumulator</b><br><br>${top.map(p=>`✅ ${p.match} — <b>${p.pick}</b> (${p.confidence}%)`).join('<br>')}<br><br><span class="pick">Combined chance: ${Math.round(total*100)}%</span></div>`;
-}).catch(e=>{picks.innerHTML='Picks loading soon';acca.innerHTML='';});
-let all=[];
-function strength(t){let r=t.records?.[0]?.summary||"0-0-0",a=r.split('-').map(Number);return (a[0]*3+(a[1]||0))/(Math.max(1,a[0]+(a[1]||0)+(a[2]||0)))}
-async function load(){
-let dates=[0,1].map(i=>{let x=new Date();x.setDate(x.getDate()+i);return x.toISOString().slice(0,10).replaceAll('-','')});
-let jobs=[];L.forEach(l=>dates.forEach(dt=>jobs.push(fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l[0]}/scoreboard?dates=${dt}`).then(r=>r.json()).then(j=>(j.events||[]).map(e=>({...e,league:l[1]}))).catch(()=>[]))));
-all=(await Promise.all(jobs)).flat().sort((a,b)=>new Date(a.date)-new Date(b.date));show();
-}
-function show(){
-let q=search.value.toLowerCase(),list=all.filter(e=>e.name.toLowerCase().includes(q));
-matches.innerHTML=list.length?list.map(e=>{let c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away'),hs=strength(h)+0.35,as=strength(a),diff=hs-as;
-let pred=diff>0.7?'1 (Home Win)':diff>0.25?'1X':diff<-0.7?'2 (Away Win)':diff<-0.25?'X2':'X / 1X',conf=Math.min(92,Math.round(62+Math.abs(diff)*18));
-let goals=hs+as>2.2?'Over 2.5':'Under 2.5',btts=hs>1&&as>1?'BTTS Yes':'BTTS No';
-return `<div class="card"><span class="conf">${conf}%</span><b>${h.team.displayName} vs ${a.team.displayName}</b><br><small>${e.league} • ${new Date(e.date).toLocaleString()} • ${c.status.type.shortDetail} • Score ${h.score}-${a.score}</small><br><span class="pick">Prediction: ${pred}</span><br><span class="tag">${goals}</span><span class="tag">${btts}</span><span class="tag">Over 1.5</span></div>`}).join(''):'No matches found today/tomorrow.';
-}
-search.oninput=show;load();
+const VIP="VIP2027",PREM="PREM2027";let P=[];
+function tab(id,b){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+function odds(c){return(100/c*1.08).toFixed(2)}
+function card(p,pick,c){let t=p.match.split(" vs ");
+return `<div class="card"><div class="league">${p.league} • ${new Date(p.time).toLocaleString()}</div>
+<div class="teams"><div>${t[0]}</div><div class="vs">VS</div><div>${t[1]||""}</div></div>
+<div class="row"><span>Pick<br><b>${pick}</b></span><span>Status<br><b>Pending</b></span>
+<span>Confidence<br><b>${c}%</b></span><span>Odds<br><b>${odds(c)}</b></span></div>
+<div class="row"><span>Total Odds</span><b>${odds(c)}</b></div></div>`}
+function lock(t){return `<div class="card" style="text-align:center"><h2>🔒 LOCKED</h2>
+<p>Pay first, enter code from Mr Abeko.</p><input id="${t}Code" placeholder="Unlock code">
+<button class="unlock" onclick="unlock('${t}')">UNLOCK</button></div>`}
+function unlock(t){let v=document.getElementById(t+"Code").value.trim().toUpperCase();
+if(v==(t=="vip"?VIP:PREM)){localStorage.setItem(t,1);check();alert("Unlocked ✅")}
+else alert("Wrong code ❌")}
+function check(){let v=localStorage.getItem("vip"),p=localStorage.getItem("prem");
+vipLock.innerHTML=v?"":lock("vip");vipBox.classList.toggle("hidden",!v);
+premLock.innerHTML=p?"":lock("prem");premBox.classList.toggle("hidden",!p)}
+let cats=[["🎯","Sure Draws",p=>["X Draw",Math.max(55,p.confidence-28)]],
+["🔢","Correct Score",p=>[p.pick.includes("1")?"2-0 / 2-1":"0-2 / 1-2",Math.max(48,p.confidence-38)]],
+["⏱️","HT / FT",p=>[p.pick.includes("1")?"1/1":"2/2",Math.max(58,p.confidence-25)]],
+["⚽","Over / BTTS",p=>[p.confidence>=90?"Over 2.5 + BTTS":"Over 1.5",p.confidence-8]],
+["💰","2+ Odds",p=>[p.pick+" + Over 1.5",Math.max(60,p.confidence-20)]],
+["⭐","Special",p=>[p.pick,p.confidence]]];
+function showCat(i){vipList.innerHTML="<h2>"+cats[i][0]+" "+cats[i][1]+"</h2>"+
+P.map(p=>{let x=cats[i][2](p);return card(p,x[0],x[1])}).join("")}
+fetch("picks.json?t="+Date.now()).then(r=>r.json()).then(d=>{P=d.picks;
+freeList.innerHTML=P.slice(0,3).map(p=>card(p,p.pick,p.confidence)).join("");
+grid.innerHTML=cats.map((c,i)=>`<div class="tile" onclick="showCat(${i})"><span>${c[0]}</span>${c[1]}</div>`).join("");
+showCat(5);
+let top=P.slice(0,5),tot=top.reduce((a,p)=>a*odds(p.confidence),1);
+premList.innerHTML=`<div class="card"><h2>💎 Premium Acca</h2>`+
+top.map(p=>`✅ ${p.match} — <b>${p.pick}</b><br>`).join("")+
+`<div class="row"><span>Total Odds</span><b>${tot.toFixed(2)}</b></div></div>`+
+P.map(p=>card(p,p.pick+" + Over 1.5",Math.max(60,p.confidence-15))).join("");
+histList.innerHTML=P.map(p=>card(p,p.pick,p.confidence)).join("");
+}).catch(e=>freeList.innerHTML="Tips loading soon");
+check();
 </script></body></html>
