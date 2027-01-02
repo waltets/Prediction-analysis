@@ -21,6 +21,14 @@ LEAGUES = {
  "esp.copa_del_rey":"Copa del Rey","ita.coppa_italia":"Coppa Italia",
  "ger.dfb_pokal":"DFB Pokal","fra.coupe_de_france":"Coupe de France"
 }
+# Early only leagues
+EARLY_LEAGUES = {
+ "aus.1":"A-League Australia","jpn.1":"J1 League Japan",
+ "kor.1":"K League 1 Korea","chn.1":"Chinese Super League",
+ "ind.1":"Indian Super League","tha.1":"Thai League 1",
+ "idn.1":"Liga 1 Indonesia","mys.1":"Malaysia Super League",
+ "sgp.1":"Singapore Premier League","vnm.1":"V.League 1 Vietnam"
+}
 CATS = [("odd2",2,2.5,2),("sure3",3,3.75,3),("odd4",4,5,3),("odd5",5,6.25,3),
         ("odd10",10,12.5,5),("odd20",20,25,6),("odd50",50,62.5,8)]
 
@@ -55,11 +63,14 @@ def make_market(hn, an, hw, aw):
 
 now, picks, live = datetime.now(TZ), [], []
 
-# 5 days for Akatambula
 for offset in range(5):
     day = now + timedelta(days=offset)
     date, espn_date = day.strftime("%Y-%m-%d"), day.strftime("%Y%m%d")
-    for code, league in LEAGUES.items():
+    # Normal leagues all 5 days, early leagues only Today + Tomorrow
+    leagues = dict(LEAGUES)
+    if offset < 2:
+        leagues.update(EARLY_LEAGUES)
+    for code, league in leagues.items():
         try:
             data = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={espn_date}&limit=100")
         except Exception as e:
@@ -77,7 +88,8 @@ for offset in range(5):
                     "time": kickoff.strftime("%H:%M"),
                     "homeLogo": home["team"].get("logo",""),
                     "awayLogo": away["team"].get("logo",""),
-                    "_fav": hn if hw>=aw else an, "_gap": abs(hw-aw)}
+                    "_fav": hn if hw>=aw else an, "_gap": abs(hw-aw),
+                    "_early_only": code in EARLY_LEAGUES}
                 if state == "in":
                     detail = comp["status"]["type"].get("shortDetail","LIVE")
                     live.append({**base,
@@ -149,7 +161,6 @@ def make_early5(day_picks):
     return [public(p) for p in best[1]] if best else []
 
 def make_akatambula(all_picks):
-    # 5 days, max 2 games per day, total 100-125
     dates = sorted(set(p["date"] for p in all_picks))[:5]
     by_day = {d: sorted([p for p in all_picks if p["date"]==d],
                         key=lambda x: -x["score"])[:12] for d in dates}
@@ -171,15 +182,16 @@ def make_akatambula(all_picks):
             best = (total, chosen)
     return [public(p) for p in sorted(best[1], key=lambda x: (x["date"], x["time"]))] if best else []
 
-akatambula = make_akatambula(clean)
+normal = [p for p in clean if not p["_early_only"]]
+akatambula = make_akatambula(normal)
 tickets = {}
-# Normal tickets only Today + Tomorrow
-normal_dates = sorted(set(p["date"] for p in clean))[:2]
+normal_dates = sorted(set(p["date"] for p in normal))[:2]
 for date in normal_dates:
-    day_picks = [p for p in clean if p["date"] == date]
+    day_picks = [p for p in normal if p["date"] == date]
+    early_picks = [p for p in clean if p["date"] == date]
     tickets[date] = {
         "single": make_single(day_picks),
-        "early5": make_early5(day_picks),
+        "early5": make_early5(early_picks),
         "akatambula": akatambula,
         "live": [public(p) for p in live if p["date"] == date]
     }
