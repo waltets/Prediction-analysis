@@ -1,25 +1,1869 @@
 {
-  "picks": [],
+  "picks": [
+    {
+      "match": "Nottingham Forest vs Fulham",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "market": "Nottingham Forest or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Gillingham vs Exeter City",
+      "league": "League Two",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/389.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png",
+      "market": "Gillingham or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Torino vs Venezia",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "market": "Torino or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "AS Roma vs Frosinone",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+      "market": "AS Roma or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Toulouse vs Angers",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+      "market": "Toulouse or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Dijon FCO vs Nantes",
+      "league": "Ligue 2",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3170.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+      "market": "Dijon FCO or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Grenoble vs Sochaux",
+      "league": "Ligue 2",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6994.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+      "market": "Grenoble or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Montpellier vs Guingamp",
+      "league": "Ligue 2",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/171.png",
+      "market": "Montpellier or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Sporting CP vs Santa Clara",
+      "league": "Primeira Liga",
+      "date": "2027-01-02",
+      "time": "23:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "market": "Sporting CP or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Falkirk vs Hibernian",
+      "league": "Scottish Premiership",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+      "market": "Falkirk or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Chelsea vs Newcastle United",
+      "league": "Premier League",
+      "date": "2027-01-03",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+      "market": "Chelsea or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "C\u00f3rdoba vs FC Andorra",
+      "league": "La Liga 2",
+      "date": "2027-01-03",
+      "time": "16:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
+      "market": "C\u00f3rdoba or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Lille vs Strasbourg",
+      "league": "Ligue 1",
+      "date": "2027-01-03",
+      "time": "19:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
+      "market": "Lille or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Rangers vs Celtic",
+      "league": "Scottish Premiership",
+      "date": "2027-01-03",
+      "time": "15:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+      "market": "Rangers or Draw",
+      "score": 84,
+      "odds": 1.35
+    },
+    {
+      "match": "Brighton & Hove Albion vs Manchester United",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "15:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "market": "Brighton & Hove Albion Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Arsenal vs Ipswich Town",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "market": "Arsenal Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Brentford vs Crystal Palace",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "market": "Brentford Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Liverpool vs Coventry City",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "market": "Liverpool Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Sunderland vs Hull City",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+      "market": "Hull City or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Cambridge United vs Mansfield Town",
+      "league": "League One",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png",
+      "market": "Cambridge United Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Stockport County vs Burton Albion",
+      "league": "League One",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2567.png",
+      "market": "Stockport County Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Northampton Town vs Bristol Rovers",
+      "league": "League Two",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/353.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/308.png",
+      "market": "Bristol Rovers or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Levante vs Valencia",
+      "league": "La Liga",
+      "date": "2027-01-02",
+      "time": "18:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+      "market": "Valencia or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Real Sociedad vs Osasuna",
+      "league": "La Liga",
+      "date": "2027-01-02",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+      "market": "Real Sociedad Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Eibar vs Real Sociedad II",
+      "league": "La Liga 2",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3752.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
+      "market": "Eibar Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Girona vs CD Sabadell",
+      "league": "La Liga 2",
+      "date": "2027-01-02",
+      "time": "18:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/9812.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11487.png",
+      "market": "Girona Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Real Valladolid vs Burgos",
+      "league": "La Liga 2",
+      "date": "2027-01-02",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/95.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png",
+      "market": "Burgos or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Lorient vs AJ Auxerre",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      "market": "Lorient Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Dunkerque vs Boulogne",
+      "league": "Ligue 2",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7869.png",
+      "market": "Dunkerque Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Rodez Aveyron vs Red Star FC 93",
+      "league": "Ligue 2",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png",
+      "market": "Red Star FC 93 or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Dundee vs Dundee United",
+      "league": "Scottish Premiership",
+      "date": "2027-01-02",
+      "time": "15:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+      "market": "Dundee United or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Heart of Midlothian vs Kilmarnock",
+      "league": "Scottish Premiership",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
+      "market": "Heart of Midlothian Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Manchester City vs Tottenham Hotspur",
+      "league": "Premier League",
+      "date": "2027-01-03",
+      "time": "19:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "market": "Manchester City Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Real Madrid vs Getafe",
+      "league": "La Liga",
+      "date": "2027-01-03",
+      "time": "18:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+      "market": "Real Madrid Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "M\u00e1laga vs Elche",
+      "league": "La Liga",
+      "date": "2027-01-03",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+      "market": "Elche or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Racing Santander vs Athletic Club",
+      "league": "La Liga",
+      "date": "2027-01-03",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+      "market": "Athletic Club or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Celta Vigo vs Deportivo",
+      "league": "La Liga",
+      "date": "2027-01-03",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+      "market": "Deportivo or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "C\u00e1diz vs Albacete",
+      "league": "La Liga 2",
+      "date": "2027-01-03",
+      "time": "18:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png",
+      "market": "Albacete or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Las Palmas vs Tenerife",
+      "league": "La Liga 2",
+      "date": "2027-01-03",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
+      "market": "Las Palmas Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Internazionale vs Sassuolo",
+      "league": "Serie A",
+      "date": "2027-01-03",
+      "time": "14:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+      "market": "Internazionale Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Como vs Lecce",
+      "league": "Serie A",
+      "date": "2027-01-03",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+      "market": "Como Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Parma vs Napoli",
+      "league": "Serie A",
+      "date": "2027-01-03",
+      "time": "20:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "market": "Napoli or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Bologna vs Juventus",
+      "league": "Serie A",
+      "date": "2027-01-03",
+      "time": "22:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      "market": "Juventus or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Paris FC vs Le Havre AC",
+      "league": "Ligue 1",
+      "date": "2027-01-03",
+      "time": "19:15",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+      "market": "Paris FC Draw No Bet",
+      "score": 82,
+      "odds": 1.45
+    },
+    {
+      "match": "Moreirense vs Acad\u00e9mico de Viseu",
+      "league": "Primeira Liga",
+      "date": "2027-01-03",
+      "time": "18:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+      "market": "Acad\u00e9mico de Viseu or Draw",
+      "score": 82,
+      "odds": 1.4
+    },
+    {
+      "match": "Plymouth Argyle vs Luton Town",
+      "league": "League One",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/307.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
+      "market": "Luton Town Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Rayo Vallecano vs Atl\u00e9tico Madrid",
+      "league": "La Liga",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+      "market": "Atl\u00e9tico Madrid Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Espanyol vs Barcelona",
+      "league": "La Liga",
+      "date": "2027-01-02",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "market": "Barcelona Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Granada vs Almer\u00eda",
+      "league": "La Liga 2",
+      "date": "2027-01-02",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6832.png",
+      "market": "Almer\u00eda Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Fiorentina vs Lazio",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+      "market": "Lazio Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Monza vs AC Milan",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "22:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "market": "AC Milan Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Brest vs Marseille",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+      "market": "Marseille Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Troyes vs Stade Rennais",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+      "market": "Stade Rennais Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Clermont Foot vs Pau",
+      "league": "Ligue 2",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3171.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10678.png",
+      "market": "Pau Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Greenock Morton vs Livingston",
+      "league": "Scottish Championship",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/411.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/259.png",
+      "market": "Livingston Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Inverness Caledonian Thistle vs Dunfermline Athletic",
+      "league": "Scottish Championship",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/253.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/265.png",
+      "market": "Dunfermline Athletic Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Queen's Park vs Ayr United",
+      "league": "Scottish Championship",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/422.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/248.png",
+      "market": "Ayr United Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Stenhousemuir vs Partick Thistle",
+      "league": "Scottish Championship",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/405.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/247.png",
+      "market": "Partick Thistle Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Real Oviedo vs Castell\u00f3n",
+      "league": "La Liga 2",
+      "date": "2027-01-03",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/92.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+      "market": "Castell\u00f3n Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Udinese vs Atalanta",
+      "league": "Serie A",
+      "date": "2027-01-03",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      "market": "Atalanta Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Le Mans vs Lyon",
+      "league": "Ligue 1",
+      "date": "2027-01-03",
+      "time": "17:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "market": "Lyon Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "Lens vs Paris Saint-Germain",
+      "league": "Ligue 1",
+      "date": "2027-01-03",
+      "time": "22:45",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "market": "Paris Saint-Germain Draw No Bet",
+      "score": 80,
+      "odds": 1.5
+    },
+    {
+      "match": "AFC Bournemouth vs Aston Villa",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "20:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    },
+    {
+      "match": "Cagliari vs Genoa",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "14:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    },
+    {
+      "match": "AS Monaco vs Nice",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    },
+    {
+      "match": "Motherwell vs St Johnstone",
+      "league": "Scottish Premiership",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/266.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/267.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    },
+    {
+      "match": "Raith Rovers vs Arbroath",
+      "league": "Scottish Championship",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/249.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/252.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    },
+    {
+      "match": "Villarreal vs Sevilla",
+      "league": "La Liga",
+      "date": "2027-01-03",
+      "time": "16:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    },
+    {
+      "match": "Mallorca vs Sporting Gij\u00f3n",
+      "league": "La Liga 2",
+      "date": "2027-01-03",
+      "time": "23:00",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    },
+    {
+      "match": "Vit\u00f3ria de Guimaraes vs Rio Ave",
+      "league": "Primeira Liga",
+      "date": "2027-01-03",
+      "time": "23:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    },
+    {
+      "match": "St Mirren vs Aberdeen",
+      "league": "Scottish Premiership",
+      "date": "2027-01-03",
+      "time": "17:30",
+      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png",
+      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png",
+      "market": "Over 1.5 Goals",
+      "score": 78,
+      "odds": 1.35
+    }
+  ],
   "tickets": {
     "2027-01-02": {
-      "akatambula": [],
-      "odd20": [],
-      "odd10": [],
-      "odd5": [],
-      "odd4": [],
-      "sure3": [],
-      "odd2": [],
-      "single": []
+      "single": [
+        {
+          "match": "Nottingham Forest vs Fulham",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+          "market": "Nottingham Forest or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Gillingham vs Exeter City",
+          "league": "League Two",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/389.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png",
+          "market": "Gillingham or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Torino vs Venezia",
+          "league": "Serie A",
+          "date": "2027-01-02",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+          "market": "Torino or Draw",
+          "score": 84,
+          "odds": 1.35
+        }
+      ],
+      "odd2": [
+        {
+          "match": "Torino vs Venezia",
+          "league": "Serie A",
+          "date": "2027-01-02",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+          "market": "Torino or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "AS Roma vs Frosinone",
+          "league": "Serie A",
+          "date": "2027-01-02",
+          "time": "20:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+          "market": "AS Roma or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Toulouse vs Angers",
+          "league": "Ligue 1",
+          "date": "2027-01-02",
+          "time": "23:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+          "market": "Toulouse or Draw",
+          "score": 84,
+          "odds": 1.35
+        }
+      ],
+      "sure3": [
+        {
+          "match": "Toulouse vs Angers",
+          "league": "Ligue 1",
+          "date": "2027-01-02",
+          "time": "23:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+          "market": "Toulouse or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Dijon FCO vs Nantes",
+          "league": "Ligue 2",
+          "date": "2027-01-02",
+          "time": "21:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3170.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+          "market": "Dijon FCO or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Grenoble vs Sochaux",
+          "league": "Ligue 2",
+          "date": "2027-01-02",
+          "time": "21:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6994.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "market": "Grenoble or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Montpellier vs Guingamp",
+          "league": "Ligue 2",
+          "date": "2027-01-02",
+          "time": "21:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/171.png",
+          "market": "Montpellier or Draw",
+          "score": 84,
+          "odds": 1.35
+        }
+      ],
+      "odd4": [
+        {
+          "match": "Grenoble vs Sochaux",
+          "league": "Ligue 2",
+          "date": "2027-01-02",
+          "time": "21:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6994.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "market": "Grenoble or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Montpellier vs Guingamp",
+          "league": "Ligue 2",
+          "date": "2027-01-02",
+          "time": "21:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/171.png",
+          "market": "Montpellier or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Sporting CP vs Santa Clara",
+          "league": "Primeira Liga",
+          "date": "2027-01-02",
+          "time": "23:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+          "market": "Sporting CP or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Falkirk vs Hibernian",
+          "league": "Scottish Premiership",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+          "market": "Falkirk or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Brighton & Hove Albion vs Manchester United",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "15:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+          "market": "Brighton & Hove Albion Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        }
+      ],
+      "odd5": [
+        {
+          "match": "Sporting CP vs Santa Clara",
+          "league": "Primeira Liga",
+          "date": "2027-01-02",
+          "time": "23:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+          "market": "Sporting CP or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Falkirk vs Hibernian",
+          "league": "Scottish Premiership",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+          "market": "Falkirk or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Brighton & Hove Albion vs Manchester United",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "15:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+          "market": "Brighton & Hove Albion Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Arsenal vs Ipswich Town",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+          "market": "Arsenal Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Brentford vs Crystal Palace",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "market": "Brentford Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        }
+      ],
+      "odd10": [
+        {
+          "match": "Brighton & Hove Albion vs Manchester United",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "15:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+          "market": "Brighton & Hove Albion Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Arsenal vs Ipswich Town",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+          "market": "Arsenal Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Brentford vs Crystal Palace",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "market": "Brentford Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Liverpool vs Coventry City",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+          "market": "Liverpool Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Sunderland vs Hull City",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "market": "Hull City or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Cambridge United vs Mansfield Town",
+          "league": "League One",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png",
+          "market": "Cambridge United Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Stockport County vs Burton Albion",
+          "league": "League One",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2567.png",
+          "market": "Stockport County Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        }
+      ],
+      "odd20": [
+        {
+          "match": "Brentford vs Crystal Palace",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "market": "Brentford Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Liverpool vs Coventry City",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+          "market": "Liverpool Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Sunderland vs Hull City",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "market": "Hull City or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Cambridge United vs Mansfield Town",
+          "league": "League One",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png",
+          "market": "Cambridge United Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Stockport County vs Burton Albion",
+          "league": "League One",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2567.png",
+          "market": "Stockport County Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Northampton Town vs Bristol Rovers",
+          "league": "League Two",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/353.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/308.png",
+          "market": "Bristol Rovers or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Levante vs Valencia",
+          "league": "La Liga",
+          "date": "2027-01-02",
+          "time": "18:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+          "market": "Valencia or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Real Sociedad vs Osasuna",
+          "league": "La Liga",
+          "date": "2027-01-02",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+          "market": "Real Sociedad Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Eibar vs Real Sociedad II",
+          "league": "La Liga 2",
+          "date": "2027-01-02",
+          "time": "16:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3752.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
+          "market": "Eibar Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        }
+      ],
+      "akatambula": [
+        {
+          "match": "Sunderland vs Hull City",
+          "league": "Premier League",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "market": "Hull City or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Cambridge United vs Mansfield Town",
+          "league": "League One",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png",
+          "market": "Cambridge United Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Stockport County vs Burton Albion",
+          "league": "League One",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2567.png",
+          "market": "Stockport County Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Northampton Town vs Bristol Rovers",
+          "league": "League Two",
+          "date": "2027-01-02",
+          "time": "18:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/353.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/308.png",
+          "market": "Bristol Rovers or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Levante vs Valencia",
+          "league": "La Liga",
+          "date": "2027-01-02",
+          "time": "18:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+          "market": "Valencia or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Real Sociedad vs Osasuna",
+          "league": "La Liga",
+          "date": "2027-01-02",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+          "market": "Real Sociedad Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Eibar vs Real Sociedad II",
+          "league": "La Liga 2",
+          "date": "2027-01-02",
+          "time": "16:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3752.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
+          "market": "Eibar Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Girona vs CD Sabadell",
+          "league": "La Liga 2",
+          "date": "2027-01-02",
+          "time": "18:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/9812.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11487.png",
+          "market": "Girona Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Real Valladolid vs Burgos",
+          "league": "La Liga 2",
+          "date": "2027-01-02",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/95.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png",
+          "market": "Burgos or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Lorient vs AJ Auxerre",
+          "league": "Ligue 1",
+          "date": "2027-01-02",
+          "time": "23:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+          "market": "Lorient Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Dunkerque vs Boulogne",
+          "league": "Ligue 2",
+          "date": "2027-01-02",
+          "time": "21:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7869.png",
+          "market": "Dunkerque Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        }
+      ]
     },
     "2027-01-03": {
-      "akatambula": [],
-      "odd20": [],
-      "odd10": [],
-      "odd5": [],
-      "odd4": [],
-      "sure3": [],
-      "odd2": [],
-      "single": []
+      "single": [
+        {
+          "match": "Chelsea vs Newcastle United",
+          "league": "Premier League",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+          "market": "Chelsea or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "C\u00f3rdoba vs FC Andorra",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "16:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
+          "market": "C\u00f3rdoba or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Lille vs Strasbourg",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "19:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
+          "market": "Lille or Draw",
+          "score": 84,
+          "odds": 1.35
+        }
+      ],
+      "odd2": [
+        {
+          "match": "Lille vs Strasbourg",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "19:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
+          "market": "Lille or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Rangers vs Celtic",
+          "league": "Scottish Premiership",
+          "date": "2027-01-03",
+          "time": "15:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+          "market": "Rangers or Draw",
+          "score": 84,
+          "odds": 1.35
+        },
+        {
+          "match": "Manchester City vs Tottenham Hotspur",
+          "league": "Premier League",
+          "date": "2027-01-03",
+          "time": "19:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+          "market": "Manchester City Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        }
+      ],
+      "sure3": [
+        {
+          "match": "Manchester City vs Tottenham Hotspur",
+          "league": "Premier League",
+          "date": "2027-01-03",
+          "time": "19:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+          "market": "Manchester City Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Real Madrid vs Getafe",
+          "league": "La Liga",
+          "date": "2027-01-03",
+          "time": "18:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+          "market": "Real Madrid Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "M\u00e1laga vs Elche",
+          "league": "La Liga",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+          "market": "Elche or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Racing Santander vs Athletic Club",
+          "league": "La Liga",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+          "market": "Athletic Club or Draw",
+          "score": 82,
+          "odds": 1.4
+        }
+      ],
+      "odd4": [
+        {
+          "match": "M\u00e1laga vs Elche",
+          "league": "La Liga",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+          "market": "Elche or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Racing Santander vs Athletic Club",
+          "league": "La Liga",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+          "market": "Athletic Club or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Celta Vigo vs Deportivo",
+          "league": "La Liga",
+          "date": "2027-01-03",
+          "time": "23:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+          "market": "Deportivo or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "C\u00e1diz vs Albacete",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "18:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png",
+          "market": "Albacete or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Las Palmas vs Tenerife",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
+          "market": "Las Palmas Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        }
+      ],
+      "odd5": [
+        {
+          "match": "Celta Vigo vs Deportivo",
+          "league": "La Liga",
+          "date": "2027-01-03",
+          "time": "23:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+          "market": "Deportivo or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "C\u00e1diz vs Albacete",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "18:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png",
+          "market": "Albacete or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Las Palmas vs Tenerife",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
+          "market": "Las Palmas Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Internazionale vs Sassuolo",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "14:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+          "market": "Internazionale Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Como vs Lecce",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+          "market": "Como Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        }
+      ],
+      "odd10": [
+        {
+          "match": "Las Palmas vs Tenerife",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
+          "market": "Las Palmas Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Internazionale vs Sassuolo",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "14:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+          "market": "Internazionale Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Como vs Lecce",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+          "market": "Como Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Parma vs Napoli",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "20:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+          "market": "Napoli or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Bologna vs Juventus",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "22:45",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "market": "Juventus or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Paris FC vs Le Havre AC",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "19:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+          "market": "Paris FC Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Moreirense vs Acad\u00e9mico de Viseu",
+          "league": "Primeira Liga",
+          "date": "2027-01-03",
+          "time": "18:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+          "market": "Acad\u00e9mico de Viseu or Draw",
+          "score": 82,
+          "odds": 1.4
+        }
+      ],
+      "odd20": [
+        {
+          "match": "Como vs Lecce",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+          "market": "Como Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Parma vs Napoli",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "20:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+          "market": "Napoli or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Bologna vs Juventus",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "22:45",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "market": "Juventus or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Paris FC vs Le Havre AC",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "19:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+          "market": "Paris FC Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Moreirense vs Acad\u00e9mico de Viseu",
+          "league": "Primeira Liga",
+          "date": "2027-01-03",
+          "time": "18:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+          "market": "Acad\u00e9mico de Viseu or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Real Oviedo vs Castell\u00f3n",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/92.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+          "market": "Castell\u00f3n Draw No Bet",
+          "score": 80,
+          "odds": 1.5
+        },
+        {
+          "match": "Udinese vs Atalanta",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+          "market": "Atalanta Draw No Bet",
+          "score": 80,
+          "odds": 1.5
+        },
+        {
+          "match": "Le Mans vs Lyon",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+          "market": "Lyon Draw No Bet",
+          "score": 80,
+          "odds": 1.5
+        },
+        {
+          "match": "Lens vs Paris Saint-Germain",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "22:45",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+          "market": "Paris Saint-Germain Draw No Bet",
+          "score": 80,
+          "odds": 1.5
+        }
+      ],
+      "akatambula": [
+        {
+          "match": "Bologna vs Juventus",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "22:45",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "market": "Juventus or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Paris FC vs Le Havre AC",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "19:15",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+          "market": "Paris FC Draw No Bet",
+          "score": 82,
+          "odds": 1.45
+        },
+        {
+          "match": "Moreirense vs Acad\u00e9mico de Viseu",
+          "league": "Primeira Liga",
+          "date": "2027-01-03",
+          "time": "18:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+          "market": "Acad\u00e9mico de Viseu or Draw",
+          "score": 82,
+          "odds": 1.4
+        },
+        {
+          "match": "Real Oviedo vs Castell\u00f3n",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "20:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/92.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+          "market": "Castell\u00f3n Draw No Bet",
+          "score": 80,
+          "odds": 1.5
+        },
+        {
+          "match": "Udinese vs Atalanta",
+          "league": "Serie A",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+          "market": "Atalanta Draw No Bet",
+          "score": 80,
+          "odds": 1.5
+        },
+        {
+          "match": "Le Mans vs Lyon",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+          "market": "Lyon Draw No Bet",
+          "score": 80,
+          "odds": 1.5
+        },
+        {
+          "match": "Lens vs Paris Saint-Germain",
+          "league": "Ligue 1",
+          "date": "2027-01-03",
+          "time": "22:45",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+          "market": "Paris Saint-Germain Draw No Bet",
+          "score": 80,
+          "odds": 1.5
+        },
+        {
+          "match": "Villarreal vs Sevilla",
+          "league": "La Liga",
+          "date": "2027-01-03",
+          "time": "16:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+          "market": "Over 1.5 Goals",
+          "score": 78,
+          "odds": 1.35
+        },
+        {
+          "match": "Mallorca vs Sporting Gij\u00f3n",
+          "league": "La Liga 2",
+          "date": "2027-01-03",
+          "time": "23:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png",
+          "market": "Over 1.5 Goals",
+          "score": 78,
+          "odds": 1.35
+        },
+        {
+          "match": "Vit\u00f3ria de Guimaraes vs Rio Ave",
+          "league": "Primeira Liga",
+          "date": "2027-01-03",
+          "time": "23:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+          "market": "Over 1.5 Goals",
+          "score": 78,
+          "odds": 1.35
+        },
+        {
+          "match": "St Mirren vs Aberdeen",
+          "league": "Scottish Premiership",
+          "date": "2027-01-03",
+          "time": "17:30",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png",
+          "market": "Over 1.5 Goals",
+          "score": 78,
+          "odds": 1.35
+        },
+        {
+          "match": "Chelsea vs Newcastle United",
+          "league": "Premier League",
+          "date": "2027-01-03",
+          "time": "17:00",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+          "market": "Chelsea or Draw",
+          "score": 84,
+          "odds": 1.35
+        }
+      ]
     }
-  }
+  },
+  "updated": "2027-01-02T10:35:19.220684+03:00"
 }
