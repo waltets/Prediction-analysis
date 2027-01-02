@@ -24,8 +24,12 @@ h1{margin:0;font-size:26px}.sub{color:#9fb3c8;font-size:13px;margin-top:5px}
 .odds{font-size:19px;font-weight:bold;color:#facc15}
 .empty{text-align:center;color:#9fb3c8;padding:35px 10px}
 footer{text-align:center;color:#7c8da6;font-size:12px;padding:18px}
-input{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #263650;background:#0b1220;color:#fff}
-.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;font-weight:bold}
+input,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #263650;background:#0b1220;color:#fff}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;font-weight:bold;margin-top:8px}
+.blur{filter:blur(7px);pointer-events:none;user-select:none}
+.lock{background:#16233a;border:1px solid #facc15;border-radius:16px;padding:16px;margin:12px 0;text-align:center}
+.lock h3{margin:4px 0}.pay{font-size:22px;font-weight:bold;color:#facc15}
+.code{font-size:30px;font-weight:bold;color:#22c55e;letter-spacing:4px;text-align:center;padding:14px}
 </style>
 </head>
 <body>
@@ -33,94 +37,113 @@ input{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #
 <h1>⚽ Abeko sure tips</h1>
 <div class="sub">Daily football predictions and tickets</div>
 </header>
-
 <div id="tabs"></div>
 <div id="content"><div class="empty">Loading picks...</div></div>
 <footer>Predictions are analysis only, not guaranteed. Bet responsibly.</footer>
-
 <script>
+// CHANGE THIS MASTER PIN
+const MASTER_PIN="2468";
+const SECRET="AbekoSureTips2027";
+const PAY_NUMBER="0752077397";
 const CATS=[
-{id:"single",name:"Single",target:2,max:2.5},
-{id:"early5",name:"Early Odd 5",target:5,max:6.25},
-{id:"odd2",name:"Odd 2",target:2,max:2.5},
-{id:"sure3",name:"Sure 3",target:3,max:3.75},
-{id:"odd4",name:"Odd 4",target:4,max:5},
-{id:"odd5",name:"Odd 5",target:5,max:6.25},
-{id:"odd10",name:"Odd 10",target:10,max:12.5},
-{id:"odd20",name:"Odd 20",target:20,max:25},
-{id:"akatambula",name:"Akatambula",target:50,max:62.5},
-{id:"live",name:"🔴 Live",target:1,max:999}
+{id:"single",name:"Single",locked:false},
+{id:"early5",name:"Early Odd 5",locked:true},
+{id:"odd2",name:"Odd 2",locked:true},
+{id:"sure3",name:"Sure 3",locked:true},
+{id:"odd4",name:"Odd 4",locked:true},
+{id:"odd5",name:"Odd 5",locked:true},
+{id:"odd10",name:"Odd 10",locked:true},
+{id:"odd20",name:"Odd 20",locked:true},
+{id:"odd50",name:"Odd 50+",locked:true},
+{id:"akatambula",name:"Akatambula 100+",locked:true},
+{id:"live",name:"🔴 Live",locked:false}
 ];
 let DATA={picks:[],tickets:{}};
 let curDay=0,curCat=0,curView="cat";
 const tabs=document.getElementById("tabs");
 const content=document.getElementById("content");
-
 function dates(){return Object.keys(DATA.tickets||{}).sort()}
 function setDay(d){curDay=d;curView="cat";render()}
 function setCat(i){curCat=i;curView="cat";render()}
 function setView(v){curView=v;render()}
-
-function renderTabs(){
- tabs.innerHTML=`<button class="${curView=="cat"&&curDay==0?"on":""}" onclick="setDay(0)">Today</button><button class="${curView=="cat"&&curDay==1?"on":""}" onclick="setDay(1)">Tomorrow</button>`+CATS.map((c,i)=>`<button class="${curView=="cat"&&curCat==i?"on":""}" onclick="setCat(${i})">${c.name}</button>`).join("")+`<button class="${curView=="results"?"on":""}" onclick="setView('results')">Results</button><button onclick="authBox();scrollTo(0,0)">Account</button>`;
+function cleanPhone(p){return (p||"").replace(/\D/g,"").replace(/^256/,"0")}
+function makeCode(phone,cat){
+ const s=SECRET+cleanPhone(phone)+cat;let h=0;
+ for(let i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}
+ return String(Math.abs(h)%900000+100000);
 }
-
+function isUnlocked(cat){return localStorage.getItem("unlock_"+cat)==="1"}
+function unlock(cat){
+ const phone=document.getElementById("phone").value;
+ const code=document.getElementById("code").value.trim();
+ if(code===makeCode(phone,cat)){
+  localStorage.setItem("unlock_"+cat,"1");
+  localStorage.setItem("phone",cleanPhone(phone));render();
+ }else alert("Wrong code for this number");
+}
+function renderTabs(){
+ tabs.innerHTML=`<button class="${curView=="cat"&&curDay==0?"on":""}" onclick="setDay(0)">Today</button><button class="${curView=="cat"&&curDay==1?"on":""}" onclick="setDay(1)">Tomorrow</button>`+CATS.map((c,i)=>`<button class="${curView=="cat"&&curCat==i?"on":""}" onclick="setCat(${i})">${c.locked&&!isUnlocked(c.id)?"🔒 ":""}${c.name}</button>`).join("")+`<button class="${curView=="results"?"on":""}" onclick="setView('results')">Results</button><button onclick="adminBox()">Admin</button>`;
+}
 function card(p,isLive){
  return `<div class="card">
   <div class="league"><span>${p.league||""}</span><span>${p.date||""} ${p.time||""}</span></div>
-  <div class="logos">
-   ${p.homeLogo?`<img src="${p.homeLogo}">`:""}
-   <div class="match">${p.match||""}</div>
-   ${p.awayLogo?`<img src="${p.awayLogo}">`:""}
-  </div>
+  <div class="logos">${p.homeLogo?`<img src="${p.homeLogo}">`:""}<div class="match">${p.match||""}</div>${p.awayLogo?`<img src="${p.awayLogo}">`:""}</div>
   <div class="market ${isLive?"live":""}">${p.market||""}</div>
   ${isLive?"":`<div class="meta"><span>Score: ${p.score||""}%</span><span class="odds">${Number(p.odds||0).toFixed(2)}</span></div>`}
  </div>`;
 }
-
 function renderGames(){
  const ds=dates(),date=ds[curDay];
  if(!date){content.innerHTML=`<div class="empty">No picks yet. Run the robot.</div>`;return}
  const cat=CATS[curCat];
  const games=(DATA.tickets[date]&&DATA.tickets[date][cat.id])||[];
  if(!games.length){
-  content.innerHTML=`<div class="empty">${cat.id=="live"?"No live games now.":`No ${cat.name} ticket for ${date} yet.`}</div>`;
-  return;
+  content.innerHTML=`<div class="empty">${cat.id=="live"?"No live games now.":`No ${cat.name} ticket yet.`}</div>`;return;
  }
+ let html="";
  if(cat.id=="live"){
-  content.innerHTML=`<div class="total">🔴 Live Games • ${games.length}</div>`+games.map(p=>card(p,true)).join("");
-  return;
+  html=`<div class="total">🔴 Live Games • ${games.length}</div>`+games.map(p=>card(p,true)).join("");
+ }else{
+  const total=games.reduce((a,p)=>a*Number(p.odds||1),1);
+  html=`<div class="total">${cat.name}<br>Total Odds: ${total.toFixed(2)} • ${games.length} games</div>`+games.map(p=>card(p,false)).join("");
  }
- const total=games.reduce((a,p)=>a*Number(p.odds||1),1);
- content.innerHTML=`<div class="total">${cat.name} • ${date}<br>Total Odds: ${total.toFixed(2)}</div>`+games.map(p=>card(p,false)).join("");
+ if(cat.locked && !isUnlocked(cat.id)){
+  content.innerHTML=`<div class="lock">
+   <h3>🔒 ${cat.name} Locked</h3><p>Pay on Mobile Money:</p>
+   <div class="pay">${PAY_NUMBER}</div>
+   <p>After paying, send proof on WhatsApp with your number. You will receive a code for this category.</p>
+   <input id="phone" placeholder="Your phone number e.g. 0752..." value="${localStorage.getItem("phone")||""}">
+   <input id="code" placeholder="Enter unlock code">
+   <button class="btn" onclick="unlock('${cat.id}')">Unlock ${cat.name}</button>
+  </div><div class="blur">${html}</div>`;
+ }else content.innerHTML=html;
 }
-
-function renderResults(){
- content.innerHTML=`<div class="empty">Results will show here after matches finish.</div>`;
+function renderResults(){content.innerHTML=`<div class="empty">Results will show here after matches finish.</div>`}
+function adminBox(){
+ curView="admin";renderTabs();
+ content.innerHTML=`<div class="card"><h3>Admin - Generate Code</h3>
+ <input id="pin" type="password" placeholder="Master PIN">
+ <input id="cphone" placeholder="Customer phone number">
+ <select id="ccat">${CATS.filter(c=>c.locked).map(c=>`<option value="${c.id}">${c.name}</option>`).join("")}</select>
+ <button class="btn" onclick="genCode()">Generate Code</button><div id="out"></div></div>`;
 }
-
-function authBox(){
- curView="account";renderTabs();
- content.innerHTML=`<div class="card"><h3>Account</h3>
- <input placeholder="Email">
- <input type="password" placeholder="Password">
- <button class="btn">Login</button></div>`;
+function genCode(){
+ if(document.getElementById("pin").value!==MASTER_PIN){alert("Wrong master PIN");return}
+ const phone=document.getElementById("cphone").value;
+ const cat=document.getElementById("ccat").value;
+ document.getElementById("out").innerHTML=`<div class="code">${makeCode(phone,cat)}</div><p style="text-align:center">Send this code to ${cleanPhone(phone)}</p>`;
 }
-
 function render(){
  renderTabs();
  if(curView=="results")renderResults();
- else if(curView=="account")authBox();
+ else if(curView=="admin")adminBox();
  else renderGames();
 }
-
 async function loadData(){
  try{
   const r=await fetch("picks.json?"+Date.now());
   DATA=await r.json();
- }catch(e){
-  content.innerHTML=`<div class="empty">Could not load picks.json</div>`;return;
- }
+ }catch(e){content.innerHTML=`<div class="empty">Could not load picks.json</div>`;return}
  render();
 }
 loadData();
