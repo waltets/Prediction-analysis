@@ -42,8 +42,8 @@ input,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px 
 <footer>Predictions are analysis only, not guaranteed. Bet responsibly.</footer>
 <script>
 // CHANGE THESE TO YOUR OWN SECRET CODES
-const MASTER_PIN="2854";
-const PERSONAL_CODE="2856";
+const MASTER_PIN="2468";
+const PERSONAL_CODE="123456";
 const SECRET="AbekoSureTips2027";
 const PAY_NUMBER="0752077397";
 const CATS=[
@@ -59,8 +59,9 @@ const CATS=[
 {id:"akatambula",name:"Akatambula 100+",locked:true},
 {id:"live",name:"🔴 Live",locked:false}
 ];
+const LIVE_LEAGUES=["eng.1","eng.2","eng.3","eng.4","esp.1","esp.2","ita.1","ita.2","ger.1","ger.2","fra.1","fra.2","ned.1","ned.2","por.1","bel.1","sco.1","sco.2","tur.1","aut.1","sui.1","den.1","nor.1","swe.1","usa.1","mex.1","bra.1","arg.1","uefa.champions","uefa.europa","uefa.europa.conf"];
 let DATA={picks:[],tickets:{}};
-let curDay=0,curCat=0,curView="cat";
+let curDay=0,curCat=0,curView="cat",liveTimer=null;
 const tabs=document.getElementById("tabs");
 const content=document.getElementById("content");
 function dates(){return Object.keys(DATA.tickets||{}).sort()}
@@ -78,8 +79,7 @@ function unlock(cat){
  const phone=document.getElementById("phone").value;
  const code=document.getElementById("code").value.trim();
  if(code===PERSONAL_CODE){
-  CATS.forEach(c=>localStorage.setItem("unlock_"+c.id,"1"));
-  render();
+  CATS.forEach(c=>localStorage.setItem("unlock_"+c.id,"1"));render();
  }else if(code===makeCode(phone,cat)){
   localStorage.setItem("unlock_"+cat,"1");
   localStorage.setItem("phone",cleanPhone(phone));render();
@@ -96,21 +96,44 @@ function card(p,isLive){
   ${isLive?"":`<div class="meta"><span>Score: ${p.score||""}%</span><span class="odds">${Number(p.odds||0).toFixed(2)}</span></div>`}
  </div>`;
 }
+async function loadLive(){
+ content.innerHTML=`<div class="empty">Loading live games...</div>`;
+ let games=[];
+ await Promise.all(LIVE_LEAGUES.map(async code=>{
+  try{
+   const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard`);
+   const data=await r.json();
+   (data.events||[]).forEach(ev=>{
+    const comp=ev.competitions[0];
+    if(comp.status.type.state!=="in")return;
+    const home=comp.competitors.find(t=>t.homeAway==="home");
+    const away=comp.competitors.find(t=>t.homeAway==="away");
+    games.push({
+     league:(data.leagues&&data.leagues[0]&&data.leagues[0].name)||code,
+     date:"",time:comp.status.type.shortDetail||"LIVE",
+     match:`${home.team.displayName} vs ${away.team.displayName}`,
+     homeLogo:home.team.logo||"",awayLogo:away.team.logo||"",
+     market:`🔴 LIVE ${home.score||0}-${away.score||0} • ${comp.status.type.shortDetail||""}`
+    });
+   });
+  }catch(e){}
+ }));
+ if(CATS[curCat].id!=="live")return;
+ content.innerHTML=games.length
+  ?`<div class="total">🔴 Live Games • ${games.length}<br><small>Auto-update every 60 seconds</small></div>`+games.map(p=>card(p,true)).join("")
+  :`<div class="empty">No live games now.<br>Auto-checking every 60 seconds...</div>`;
+}
 function renderGames(){
+ const cat=CATS[curCat];
+ if(cat.id==="live"){loadLive();return}
  const ds=dates(),date=ds[curDay];
  if(!date){content.innerHTML=`<div class="empty">No picks yet. Run the robot.</div>`;return}
- const cat=CATS[curCat];
  const games=(DATA.tickets[date]&&DATA.tickets[date][cat.id])||[];
  if(!games.length){
-  content.innerHTML=`<div class="empty">${cat.id=="live"?"No live games now.":`No ${cat.name} ticket yet.`}</div>`;return;
+  content.innerHTML=`<div class="empty">No ${cat.name} ticket yet.</div>`;return;
  }
- let html="";
- if(cat.id=="live"){
-  html=`<div class="total">🔴 Live Games • ${games.length}</div>`+games.map(p=>card(p,true)).join("");
- }else{
-  const total=games.reduce((a,p)=>a*Number(p.odds||1),1);
-  html=games.map(p=>card(p,false)).join("")+`<div class="total">${cat.name}<br>Total Odds: ${total.toFixed(2)} • ${games.length} games</div>`;
- }
+ const total=games.reduce((a,p)=>a*Number(p.odds||1),1);
+ let html=games.map(p=>card(p,false)).join("")+`<div class="total">${cat.name}<br>Total Odds: ${total.toFixed(2)} • ${games.length} games</div>`;
  if(cat.locked && !isUnlocked(cat.id)){
   content.innerHTML=`<div class="lock">
    <h3>🔒 ${cat.name} Locked</h3><p>Pay on Mobile Money:</p>
@@ -139,9 +162,13 @@ function genCode(){
 }
 function render(){
  renderTabs();
+ clearInterval(liveTimer);
  if(curView=="results")renderResults();
  else if(curView=="admin")adminBox();
- else renderGames();
+ else{
+  renderGames();
+  if(CATS[curCat].id==="live")liveTimer=setInterval(loadLive,60000);
+ }
 }
 async function loadData(){
  try{
