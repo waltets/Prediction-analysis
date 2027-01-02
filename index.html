@@ -41,12 +41,13 @@ input,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px 
 <div id="content"><div class="empty">Loading picks...</div></div>
 <footer>Predictions are analysis only, not guaranteed. Bet responsibly.</footer>
 <script>
-// CHANGE THIS MASTER PIN
+// CHANGE THESE TO YOUR OWN SECRET CODES
 const MASTER_PIN="2468";
+const PERSONAL_CODE="123456";
 const SECRET="AbekoSureTips2027";
 const PAY_NUMBER="0752077397";
 const CATS=[
-{id:"single",name:"Single",locked:false},
+{id:"single",name:"Single",locked:true},
 {id:"early5",name:"Early Odd 5",locked:true},
 {id:"odd2",name:"Odd 2",locked:true},
 {id:"sure3",name:"Sure 3",locked:true},
@@ -76,7 +77,10 @@ function isUnlocked(cat){return localStorage.getItem("unlock_"+cat)==="1"}
 function unlock(cat){
  const phone=document.getElementById("phone").value;
  const code=document.getElementById("code").value.trim();
- if(code===makeCode(phone,cat)){
+ if(code===PERSONAL_CODE){
+  CATS.forEach(c=>localStorage.setItem("unlock_"+c.id,"1"));
+  render();
+ }else if(code===makeCode(phone,cat)){
   localStorage.setItem("unlock_"+cat,"1");
   localStorage.setItem("phone",cleanPhone(phone));render();
  }else alert("Wrong code for this number");
@@ -105,7 +109,7 @@ function renderGames(){
   html=`<div class="total">🔴 Live Games • ${games.length}</div>`+games.map(p=>card(p,true)).join("");
  }else{
   const total=games.reduce((a,p)=>a*Number(p.odds||1),1);
-  html=`<div class="total">${cat.name}<br>Total Odds: ${total.toFixed(2)} • ${games.length} games</div>`+games.map(p=>card(p,false)).join("");
+  html=games.map(p=>card(p,false)).join("")+`<div class="total">${cat.name}<br>Total Odds: ${total.toFixed(2)} • ${games.length} games</div>`;
  }
  if(cat.locked && !isUnlocked(cat.id)){
   content.innerHTML=`<div class="lock">
