@@ -28,9 +28,12 @@ def get(url):
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
 
-def wins(t):
-    try: return int(t["records"][0]["summary"].split("-")[0])
-    except Exception: return 0
+def strength(t):
+    try: w = int(t["records"][0]["summary"].split("-")[0])
+    except Exception: w = 0
+    form = t.get("form", "")[-5:]
+    pts = sum(3 if c == "W" else 1 if c == "D" else 0 for c in form)
+    return w + pts
 
 now, picks = datetime.now(TZ), []
 
@@ -49,9 +52,9 @@ for offset in (0,1):
                 home = next(t for t in comp["competitors"] if t["homeAway"]=="home")
                 away = next(t for t in comp["competitors"] if t["homeAway"]=="away")
                 hn, an = home["team"]["displayName"], away["team"]["displayName"]
-                hw, aw = wins(home), wins(away)
-                if hw >= aw+3: market, odds, score = f"{hn} Draw No Bet", 1.45, 82
-                elif aw >= hw+3: market, odds, score = f"{an} Draw No Bet", 1.50, 80
+                hw, aw = strength(home), strength(away)
+                if hw >= aw+6: market, odds, score = f"{hn} Draw No Bet", 1.45, 82
+                elif aw >= hw+6: market, odds, score = f"{an} Draw No Bet", 1.50, 80
                 elif hw > aw: market, odds, score = f"{hn} or Draw", 1.35, 84
                 elif aw > hw: market, odds, score = f"{an} or Draw", 1.40, 82
                 else: market, odds, score = "Over 1.5 Goals", 1.35, 78
