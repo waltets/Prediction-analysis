@@ -1,5 +1,6 @@
 import json, urllib.request, hashlib
 from datetime import datetime, timedelta
+from itertools import combinations
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Africa/Kampala")
@@ -20,9 +21,8 @@ LEAGUES = {
  "esp.copa_del_rey":"Copa del Rey","ita.coppa_italia":"Coppa Italia",
  "ger.dfb_pokal":"DFB Pokal","fra.coupe_de_france":"Coupe de France"
 }
-# id, min total, max total, max games
 CATS = [("odd2",2,2.5,2),("sure3",3,3.75,3),("odd4",4,5,3),("odd5",5,6.25,3),
-        ("odd10",10,12.5,5),("odd20",20,25,6),("akatambula",50,62.5,8)]
+        ("odd10",10,12.5,5),("odd20",20,25,6),("odd50",50,62.5,8)]
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
@@ -53,9 +53,10 @@ def make_market(hn, an, hw, aw):
                    (f"{hn} Draw No Bet",1.85,70)]
     return options[n % len(options)]
 
-now, picks = datetime.now(TZ), []
+now, picks, live = datetime.now(TZ), [], []
 
-for offset in (0,1):
+# 5 days for Akatambula
+for offset in range(5):
     day = now + timedelta(days=offset)
     date, espn_date = day.strftime("%Y-%m-%d"), day.strftime("%Y%m%d")
     for code, league in LEAGUES.items():
@@ -66,22 +67,26 @@ for offset in (0,1):
         for event in data.get("events", []):
             try:
                 comp = event["competitions"][0]
-                if comp["status"]["type"]["state"] != "pre": continue
+                state = comp["status"]["type"]["state"]
                 home = next(t for t in comp["competitors"] if t["homeAway"]=="home")
                 away = next(t for t in comp["competitors"] if t["homeAway"]=="away")
                 hn, an = home["team"]["displayName"], away["team"]["displayName"]
                 hw, aw = strength(home), strength(away)
-                market, odds, score = make_market(hn, an, hw, aw)
                 kickoff = datetime.fromisoformat(event["date"].replace("Z","+00:00")).astimezone(TZ)
-                if kickoff < now: continue
-                picks.append({
-                    "match": f"{hn} vs {an}", "league": league, "date": date,
+                base = {"match": f"{hn} vs {an}", "league": league, "date": date,
                     "time": kickoff.strftime("%H:%M"),
                     "homeLogo": home["team"].get("logo",""),
                     "awayLogo": away["team"].get("logo",""),
-                    "market": market, "score": score, "odds": odds,
-                    "_fav": hn if hw>=aw else an, "_gap": abs(hw-aw)
-                })
+                    "_fav": hn if hw>=aw else an, "_gap": abs(hw-aw)}
+                if state == "in":
+                    detail = comp["status"]["type"].get("shortDetail","LIVE")
+                    live.append({**base,
+                        "market": f'LIVE {home.get("score","0")}-{away.get("score","0")} • {detail}',
+                        "score": 100, "odds": 1.00})
+                    continue
+                if state != "pre" or kickoff < now: continue
+                market, odds, score = make_market(hn, an, hw, aw)
+                picks.append({**base, "market": market, "score": score, "odds": odds})
             except Exception as e:
                 print("Bad event", e)
 
@@ -105,8 +110,7 @@ def make_single(day_picks):
     if not day_picks: return []
     p = dict(max(day_picks, key=lambda x: (x["_gap"], x["score"])))
     p["market"] = f'{p["_fav"]} Over 1.5 Team Goals'
-    p["odds"] = 2.00
-    p["score"] = 72
+    p["odds"], p["score"] = 2.00, 72
     return [public(p)]
 
 def make_ticket(day_picks, target, maximum, max_games, start):
@@ -127,10 +131,58 @@ def make_ticket(day_picks, target, maximum, max_games, start):
             best = (total, chosen)
     return [public(p) for p in best[1]] if best else []
 
+def make_early5(day_picks):
+    pool = []
+    for limit in ("13:00","14:00","15:00"):
+        pool = sorted([p for p in day_picks if p["time"] <= limit],
+                      key=lambda x: (x["time"], -x["score"]))[:25]
+        if len(pool) >= 3: break
+    if len(pool) < 3:
+        pool = sorted(day_picks, key=lambda x: x["time"])[:25]
+    best = None
+    for combo in combinations(pool, 3):
+        total = combo[0]["odds"] * combo[1]["odds"] * combo[2]["odds"]
+        if 5 <= total <= 6.25 and len(set(market_type(p) for p in combo)) >= 2:
+            return [public(p) for p in sorted(combo, key=lambda x: x["time"])]
+        if best is None or abs(total-5.5) < abs(best[0]-5.5):
+            best = (total, combo)
+    return [public(p) for p in best[1]] if best else []
+
+def make_akatambula(all_picks):
+    # 5 days, max 2 games per day, total 100-125
+    dates = sorted(set(p["date"] for p in all_picks))[:5]
+    by_day = {d: sorted([p for p in all_picks if p["date"]==d],
+                        key=lambda x: -x["score"])[:12] for d in dates}
+    best = None
+    for shift in range(10):
+        chosen, total, types = [], 1.0, {}
+        for d in dates:
+            pool = by_day[d][shift:] + by_day[d][:shift]
+            taken = 0
+            for p in pool:
+                if taken >= 2 or total >= 100: break
+                if total * p["odds"] > 125: continue
+                if types.get(market_type(p),0) >= 3: continue
+                chosen.append(p); total *= p["odds"]; taken += 1
+                types[market_type(p)] = types.get(market_type(p),0)+1
+        if 100 <= total <= 125:
+            return [public(p) for p in sorted(chosen, key=lambda x: (x["date"], x["time"]))]
+        if best is None or total > best[0]:
+            best = (total, chosen)
+    return [public(p) for p in sorted(best[1], key=lambda x: (x["date"], x["time"]))] if best else []
+
+akatambula = make_akatambula(clean)
 tickets = {}
-for date in sorted(set(p["date"] for p in clean)):
+# Normal tickets only Today + Tomorrow
+normal_dates = sorted(set(p["date"] for p in clean))[:2]
+for date in normal_dates:
     day_picks = [p for p in clean if p["date"] == date]
-    tickets[date] = {"single": make_single(day_picks)}
+    tickets[date] = {
+        "single": make_single(day_picks),
+        "early5": make_early5(day_picks),
+        "akatambula": akatambula,
+        "live": [public(p) for p in live if p["date"] == date]
+    }
     for i, (cat_id, target, maximum, max_games) in enumerate(CATS):
         tickets[date][cat_id] = make_ticket(day_picks, target, maximum, max_games, i*3)
     for cat_id, t in tickets[date].items():
@@ -140,6 +192,6 @@ for date in sorted(set(p["date"] for p in clean)):
 
 with open("picks.json","w") as f:
     json.dump({"picks":[public(p) for p in clean], "tickets":tickets,
+               "live":[public(p) for p in live],
                "updated":now.isoformat()}, f, indent=2)
-
-print(f"Saved {len(clean)} picks")
+print(f"Saved {len(clean)} picks, {len(live)} live")
