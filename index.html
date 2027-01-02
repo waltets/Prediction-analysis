@@ -19,6 +19,7 @@ h1{margin:0;font-size:26px}.sub{color:#9fb3c8;font-size:13px;margin-top:5px}
 .logos{display:flex;align-items:center;gap:10px}
 .logos img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
 .market{color:#22c55e;font-weight:bold;margin-top:10px}
+.live{color:#ef4444}
 .meta{display:flex;justify-content:space-between;margin-top:8px;color:#dbeafe}
 .odds{font-size:19px;font-weight:bold;color:#facc15}
 .empty{text-align:center;color:#9fb3c8;padding:35px 10px}
@@ -40,13 +41,15 @@ input{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #
 <script>
 const CATS=[
 {id:"single",name:"Single",target:2,max:2.5},
+{id:"early5",name:"Early Odd 5",target:5,max:6.25},
 {id:"odd2",name:"Odd 2",target:2,max:2.5},
 {id:"sure3",name:"Sure 3",target:3,max:3.75},
 {id:"odd4",name:"Odd 4",target:4,max:5},
 {id:"odd5",name:"Odd 5",target:5,max:6.25},
 {id:"odd10",name:"Odd 10",target:10,max:12.5},
 {id:"odd20",name:"Odd 20",target:20,max:25},
-{id:"akatambula",name:"Akatambula",target:50,max:62.5}
+{id:"akatambula",name:"Akatambula",target:50,max:62.5},
+{id:"live",name:"🔴 Live",target:1,max:999}
 ];
 let DATA={picks:[],tickets:{}};
 let curDay=0,curCat=0,curView="cat";
@@ -62,7 +65,7 @@ function renderTabs(){
  tabs.innerHTML=`<button class="${curView=="cat"&&curDay==0?"on":""}" onclick="setDay(0)">Today</button><button class="${curView=="cat"&&curDay==1?"on":""}" onclick="setDay(1)">Tomorrow</button>`+CATS.map((c,i)=>`<button class="${curView=="cat"&&curCat==i?"on":""}" onclick="setCat(${i})">${c.name}</button>`).join("")+`<button class="${curView=="results"?"on":""}" onclick="setView('results')">Results</button><button onclick="authBox();scrollTo(0,0)">Account</button>`;
 }
 
-function card(p){
+function card(p,isLive){
  return `<div class="card">
   <div class="league"><span>${p.league||""}</span><span>${p.date||""} ${p.time||""}</span></div>
   <div class="logos">
@@ -70,8 +73,8 @@ function card(p){
    <div class="match">${p.match||""}</div>
    ${p.awayLogo?`<img src="${p.awayLogo}">`:""}
   </div>
-  <div class="market">${p.market||""}</div>
-  <div class="meta"><span>Score: ${p.score||""}%</span><span class="odds">${Number(p.odds||0).toFixed(2)}</span></div>
+  <div class="market ${isLive?"live":""}">${p.market||""}</div>
+  ${isLive?"":`<div class="meta"><span>Score: ${p.score||""}%</span><span class="odds">${Number(p.odds||0).toFixed(2)}</span></div>`}
  </div>`;
 }
 
@@ -80,9 +83,16 @@ function renderGames(){
  if(!date){content.innerHTML=`<div class="empty">No picks yet. Run the robot.</div>`;return}
  const cat=CATS[curCat];
  const games=(DATA.tickets[date]&&DATA.tickets[date][cat.id])||[];
- if(!games.length){content.innerHTML=`<div class="empty">No ${cat.name} ticket for ${date} yet.</div>`;return}
+ if(!games.length){
+  content.innerHTML=`<div class="empty">${cat.id=="live"?"No live games now.":`No ${cat.name} ticket for ${date} yet.`}</div>`;
+  return;
+ }
+ if(cat.id=="live"){
+  content.innerHTML=`<div class="total">🔴 Live Games • ${games.length}</div>`+games.map(p=>card(p,true)).join("");
+  return;
+ }
  const total=games.reduce((a,p)=>a*Number(p.odds||1),1);
- content.innerHTML=`<div class="total">${cat.name} • ${date}<br>Total Odds: ${total.toFixed(2)}</div>`+games.map(card).join("");
+ content.innerHTML=`<div class="total">${cat.name} • ${date}<br>Total Odds: ${total.toFixed(2)}</div>`+games.map(p=>card(p,false)).join("");
 }
 
 function renderResults(){
