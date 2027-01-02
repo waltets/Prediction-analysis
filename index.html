@@ -40,7 +40,7 @@ nav button.on{color:#f5b301}
 <nav id="bottom"></nav>
 <script>
 const PAY="0752077397",ADMIN_KEY="2027",SECRET="ABEKO_SECRET_CHANGE_ME";
-let P=[],adminUnlocked=false,ALLOC={},USED=new Set(),curCat=0,curDay=0,STATUS="",curView="cat";
+let P=[],DATES=[],adminUnlocked=false,ALLOC={},USED=new Set(),curCat=0,curDay=0,STATUS="",curView="cat";
 let CATS=[
 {id:"sure3",name:"Sure 3",price:"UGX 6,000",target:3,count:2},
 {id:"odd2",name:"Odd 2 🔒",price:"UGX 1,000",target:2,count:2},
@@ -52,6 +52,7 @@ try{let saved=JSON.parse(localStorage.getItem("abeko_prices")||"{}");
 CATS.forEach(c=>{if(saved[c.id])c.price=saved[c.id]})}catch{}
 function dayStr(d){return d.toLocaleDateString("en-CA")}
 function addDays(n){let d=new Date();d.setDate(d.getDate()+n);return dayStr(d)}
+function ticketDate(){return DATES[curDay]||addDays(curDay)}
 function clean(n){return (n||"").replace(/\D/g,"").replace(/^256/,"0")}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
 function makeCode(phone,cat,date){return String(100000+hash(clean(phone)+cat+date+SECRET)%900000)}
@@ -62,7 +63,7 @@ function login(){let phone=clean(regPhone.value),users=JSON.parse(localStorage.g
 function admin(){
  if(!adminUnlocked){if(prompt("Mr Abeko key")!=ADMIN_KEY)return alert("Wrong key");adminUnlocked=true;renderGames();return}
  let n=prompt("ADMIN:\n1 Generate code\n2 Change price\n3 Lock now");
- if(n=="1"){let phone=prompt("Registered number:"),c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name).join("\n")),d=prompt("Date",addDays(curDay));
+ if(n=="1"){let phone=prompt("Registered number:"),c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name).join("\n")),d=prompt("Date",ticketDate());
   if(phone&&CATS[c-1])prompt("Send code:",makeCode(phone,CATS[c-1].id,d))}
  if(n=="2"){let c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name+" "+x.price).join("\n"));
   if(CATS[c-1]){let price=prompt("New price",CATS[c-1].price);
@@ -84,10 +85,11 @@ function poolFor(cat,date,perMatch){
   list.sort((a,b)=>b.score-a.score);
   pool.push(...list.slice(0,perMatch));
  });
- return pool.sort((a,b)=>b.score-a.score).slice(0,perMatch==1?90:140).map(x=>x.p);
+ let limit=cat.count==1?1000:(perMatch==1?90:140);
+ return pool.sort((a,b)=>b.score-a.score).slice(0,limit).map(x=>x.p);
 }
 function choose(cat,date){
- for(let perMatch of [1,2,3]){
+ for(let perMatch of [1,2,3,10]){
   let pool=poolFor(cat,date,perMatch);
   let options=combos(pool,cat.count)
    .filter(g=>new Set(g.map(p=>p.match)).size==g.length)
@@ -156,7 +158,7 @@ function filtered(g){
  return g.filter(p=>(!q||p.match.toLowerCase().includes(q)||p.league.toLowerCase().includes(q))&&(lf=="All Leagues"||p.league==lf));
 }
 function ticketText(){
- let date=addDays(curDay),cat=CATS[curCat],g=allocate(date)[cat.id]||[];
+ let date=ticketDate(),cat=CATS[curCat],g=allocate(date)[cat.id]||[];
  let tot=g.reduce((a,p)=>a*p.odds,1);
  return `MR ABEKO YENUSU\n${cat.name} ${date}\n\n`+
  g.map(p=>`${p.match}\n${p.market} @ ${p.odds.toFixed(2)}`).join("\n\n")+
@@ -193,12 +195,12 @@ function renderGames(){
  if(curView=="results"){renderResults();return}
  if(!P.length){games.innerHTML=STATUS||"Loading picks...";return}
  if(curView=="all"){renderAll();return}
- let date=addDays(curDay),cat=CATS[curCat];
+ let date=ticketDate(),cat=CATS[curCat];
  let all=allocate(date)[cat.id]||[];
  let g=filtered(all);
  let locked=!unlocked(cat,date),tot=all.reduce((a,p)=>a*p.odds,1);
  let html=`<div class="datebar"><span>${date}</span><span>${cat.name}</span></div>`;
- if(!all.length)html+=`<div class="lock">No ticket meets ${cat.target.toFixed(2)} - ${(cat.target+0.50).toFixed(2)} odds today.</div>`;
+ if(!all.length)html+=`<div class="lock">No ticket meets ${cat.target.toFixed(2)} - ${(cat.target+0.50).toFixed(2)} odds on ${date}.</div>`;
  html+=g.map(p=>card(p,locked)).join("");
  if(locked&&all.length){
   let u=user();
@@ -217,11 +219,11 @@ function renderGames(){
  games.innerHTML=html;
 }
 function requestCode(){
- let cat=CATS[curCat],u=user(),date=addDays(curDay);
+ let cat=CATS[curCat],u=user(),date=ticketDate();
  location.href=`https://wa.me/256${PAY.slice(1)}?text=${encodeURIComponent(`Mr Abeko, I paid ${cat.price} for ${cat.name} ${date}. Registered number: ${u.phone}. Transaction ID: ${txnIn.value}. Send my code.`)}`;
 }
 function unlock(){
- let cat=CATS[curCat],u=user(),date=addDays(curDay);
+ let cat=CATS[curCat],u=user(),date=ticketDate();
  if(codeIn.value.trim()==makeCode(u.phone,cat.id,date)){
   localStorage.setItem(cat.id+"_"+date,codeIn.value.trim());renderGames();
  }else alert("Wrong code ❌");
@@ -249,11 +251,14 @@ async function load(){
   });
   let arr=Array.isArray(j)?j:(j.picks||j.data||[]);
   P=arr.map(normalize).filter(p=>p.match.includes(" vs ")&&p.odds>1);
+  DATES=[...new Set(P.map(p=>p.date))].filter(d=>d>=addDays(-1)).sort();
+  if(!DATES.length)DATES=[...new Set(P.map(p=>p.date))].sort();
   STATUS="picks.json loaded but no valid picks: "+arr.length;
  }catch(e){STATUS="Cannot load picks.json: "+e.message}
  let leagues=[...new Set(P.map(p=>p.league))].sort();
  leagueFilter.innerHTML="<option>All Leagues</option>"+leagues.map(l=>`<option>${l}</option>`).join("");
- if(P.length){allocate(addDays(0));allocate(addDays(1));}
+ if(P.length&&DATES[0])allocate(DATES[0]);
+ if(P.length&&DATES[1])allocate(DATES[1]);
  renderGames();
 }
 load();
