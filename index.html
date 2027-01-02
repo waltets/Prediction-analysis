@@ -88,15 +88,15 @@ function poolFor(cat,date,count){
  let pool=[];
  Object.values(byMatch).forEach(list=>{
   list.sort((a,b)=>b.score-a.score);
-  pool.push(...list.slice(0,3).map(x=>x.p));
+  pool.push(...list.slice(0,3));
  });
- return pool;
+ return pool.sort((a,b)=>b.score-a.score).slice(0,180).map(x=>x.p);
 }
 function chooseCount(cat,date,count){
  let pool=poolFor(cat,date,count);
  let rand=seeded(hash(date+cat.id+count));
  let best=null;
- for(let attempt=0;attempt<6000;attempt++){
+ for(let attempt=0;attempt<2500;attempt++){
   let g=[],usedMatch=new Set(),tot=1;
   for(let step=0;step<count;step++){
    let remaining=count-step;
@@ -147,7 +147,6 @@ function renderTabs(){
  tabs.innerHTML=
  `<button class="${curView=="cat"&&curDay==0?"on":""}" onclick="setDay(0)">Today</button>
   <button class="${curView=="cat"&&curDay==1?"on":""}" onclick="setDay(1)">Tomorrow</button>
-  <button class="${curView=="all"?"on":""}" onclick="setView('all')">All Games</button>
   <button class="${curView=="results"?"on":""}" onclick="setView('results')">Results</button>
   <button onclick="authBox();scrollTo(0,0)">Account</button>`+
   CATS.map((c,i)=>`<button class="${curView=="cat"&&curCat==i?"on":""}" onclick="setCat(${i})">${c.name}</button>`).join("");
@@ -185,13 +184,6 @@ async function copyTicket(){
  catch{prompt("Copy ticket:",ticketText())}
 }
 function shareTicket(){location.href="https://wa.me/?text="+encodeURIComponent(ticketText())}
-function renderAll(){
- let byMatch={};
- P.forEach(p=>{if(!byMatch[p.match]||p.confidence>byMatch[p.match].confidence)byMatch[p.match]=p});
- let g=filtered(Object.values(byMatch)).sort((a,b)=>b.confidence-a.confidence).slice(0,100);
- games.innerHTML=`<div class="datebar"><span>All Games</span><span>${g.length}</span></div>`+
- g.map(p=>card(p,false)).join("");
-}
 function renderResults(){
  let h={};try{h=JSON.parse(localStorage.getItem("abeko_history")||"{}")}catch{}
  let dates=Object.keys(h).sort().reverse();
@@ -210,7 +202,6 @@ function renderResults(){
 function renderGames(){
  if(curView=="results"){renderResults();return}
  if(!P.length){games.innerHTML=STATUS||"Loading picks...";return}
- if(curView=="all"){renderAll();return}
  let date=ticketDate(),cat=CATS[curCat];
  let all=allocate(date)[cat.id]||[];
  let g=filtered(all);
@@ -267,8 +258,11 @@ async function load(){
   });
   let arr=Array.isArray(j)?j:(j.picks||j.data||[]);
   P=arr.map(normalize).filter(p=>p.match.includes(" vs ")&&p.odds>1);
-  DATES=[...new Set(P.map(p=>p.date))].filter(d=>d>=addDays(-1)).sort();
-  if(!DATES.length)DATES=[...new Set(P.map(p=>p.date))].sort();
+  let counts={};
+  P.forEach(p=>{counts[p.date]=counts[p.date]||new Set();counts[p.date].add(p.match)});
+  DATES=Object.keys(counts).filter(d=>d>=addDays(0)&&counts[d].size>=15).sort();
+  if(!DATES.length)DATES=Object.keys(counts).filter(d=>d>=addDays(0)).sort();
+  if(!DATES.length)DATES=Object.keys(counts).sort();
   STATUS="picks.json loaded but no valid picks: "+arr.length;
  }catch(e){STATUS="Cannot load picks.json: "+e.message}
  let leagues=[...new Set(P.map(p=>p.league))].sort();
