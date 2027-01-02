@@ -1,16 +1,17 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mr Abeko Yenusu</title>
 <style>
-body{margin:0;font-family:Arial;background:#eef5ef;color:#111;padding-bottom:82px}
-header{background:#06281b;color:#fff;text-align:center;padding:20px 10px;position:relative}
-header h1{margin:0;color:#f5b301;font-size:25px}header p{margin:5px 0;font-weight:bold}
+body{margin:0;font-family:Arial;background:#eef5ef;color:#111;padding-bottom:86px}
+header{background:linear-gradient(135deg,#06281b,#0b4d31);color:#fff;text-align:center;padding:24px 10px;position:relative}
+header h1{margin:0;color:#f5b301;font-size:27px;letter-spacing:1px}header p{margin:6px 0;font-weight:bold}
+.badge{display:inline-block;background:#f5b301;color:#111;border-radius:20px;padding:5px 12px;font-weight:bold;font-size:13px}
 .gear{position:absolute;right:14px;top:14px;background:none;border:0;font-size:24px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#06281b}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#06281b;position:sticky;top:0;z-index:4}
 .tabs button{flex:none;border:0;border-radius:12px;padding:13px 18px;font-weight:bold;background:#173d2c;color:#fff}
 .tabs button.on{background:#f5b301;color:#111}
 .wrap{max-width:850px;margin:auto;padding:12px}
 input,select{width:100%;padding:16px;border:1px solid #cbd5d1;border-radius:14px;font-size:16px;box-sizing:border-box;margin:7px 0;background:#fff}
 .datebar{background:#dff3e4;color:#087a3d;border-radius:12px;padding:16px;font-weight:bold;display:flex;justify-content:space-between;margin:14px 0}
-.card{background:#fff;border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.card{background:#fff;border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #0002;border-left:5px solid #f5b301}
 .league{color:#087a3d;font-weight:bold}.time{float:right;font-weight:bold}
 .teams{display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:18px;margin:22px 0;gap:8px}
 .team{flex:1;display:flex;align-items:center;gap:9px}.team.away{justify-content:flex-end;text-align:right}
@@ -20,13 +21,15 @@ input,select{width:100%;padding:16px;border:1px solid #cbd5d1;border-radius:14px
 .blur{filter:blur(8px);user-select:none}
 .lock{background:#fff;border:2px solid #f5b301;border-radius:20px;padding:18px;text-align:center;margin:12px 0}
 .unlock{width:100%;padding:15px;border:0;border-radius:13px;background:#f5b301;font-weight:bold;font-size:16px;margin:7px 0}
+.green{background:#079447;color:#fff}.dark{background:#06281b;color:#fff}
 .total{font-weight:bold;font-size:19px;margin:12px 4px}.total span{color:#f59e0b}
-nav{position:fixed;bottom:0;left:0;right:0;background:#06281b;display:flex;z-index:5}
-nav button{flex:1;background:none;border:0;color:#fff;padding:12px 2px;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#06281b;display:flex;z-index:5;overflow-x:auto}
+nav button{flex:1;min-width:62px;background:none;border:0;color:#fff;padding:11px 2px;font-weight:bold;font-size:12px}
 nav button.on{color:#f5b301}
 </style></head><body>
 <header><button class="gear" onclick="admin()">⚙️</button>
-<h1>MR ABEKO YENUSU</h1><p>WALTERS THE MASTER OF PICKS</p><div id="today"></div></header>
+<h1>MR ABEKO YENUSU</h1><p>WALTERS THE MASTER OF PICKS</p>
+<span class="badge">🔥 VIP FOOTBALL PICKS</span><div id="today"></div></header>
 <div class="tabs" id="tabs"></div>
 <div class="wrap">
 <input id="search" placeholder="Search team or league..." oninput="renderGames()">
@@ -37,7 +40,7 @@ nav button.on{color:#f5b301}
 <nav id="bottom"></nav>
 <script>
 const PAY="0752077397",ADMIN_KEY="2027",SECRET="ABEKO_SECRET_CHANGE_ME";
-let P=[],adminUnlocked=false,ALLOC={},curCat=0,curDay=0,STATUS="";
+let P=[],adminUnlocked=false,ALLOC={},curCat=0,curDay=0,STATUS="",curView="cat";
 let CATS=[
 {id:"sure3",name:"Sure 3",price:"UGX 6,000",target:3,count:2},
 {id:"odd2",name:"Odd 2 🔒",price:"UGX 1,000",target:2,count:2},
@@ -45,6 +48,8 @@ let CATS=[
 {id:"odd10",name:"Odd 10",price:"UGX 5,000",target:10,count:3},
 {id:"single",name:"Single Odd 2",price:"UGX 4,000",target:2,count:1}
 ];
+try{let saved=JSON.parse(localStorage.getItem("abeko_prices")||"{}");
+CATS.forEach(c=>{if(saved[c.id])c.price=saved[c.id]})}catch{}
 function dayStr(d){return d.toLocaleDateString("en-CA")}
 function addDays(n){let d=new Date();d.setDate(d.getDate()+n);return dayStr(d)}
 function clean(n){return (n||"").replace(/\D/g,"").replace(/^256/,"0")}
@@ -54,8 +59,17 @@ function user(){try{return JSON.parse(localStorage.getItem("abeko_user"))}catch{
 function authBox(){let u=user();auth.innerHTML=u?`<div class="lock">✅ ${u.phone}<br><small>${u.email}</small><button class="unlock" onclick="localStorage.removeItem('abeko_user');location.reload()">LOGOUT</button></div>`:`<div class="lock"><h2>Register / Login</h2><input id="regPhone" placeholder="Phone number"><input id="regEmail" placeholder="Email"><input id="regPass" type="password" placeholder="Password"><button class="unlock" onclick="register()">REGISTER</button><button class="unlock" onclick="login()">LOGIN</button></div>`}
 function register(){let phone=clean(regPhone.value),email=regEmail.value.trim(),pass=regPass.value;if(phone.length<10||!email.includes("@")||pass.length<4)return alert("Enter phone, email, password 4+");let users=JSON.parse(localStorage.getItem("abeko_users")||"{}");users[phone]={phone,email,pass:hash(pass+phone)};localStorage.setItem("abeko_users",JSON.stringify(users));localStorage.setItem("abeko_user",JSON.stringify({phone,email}));location.reload()}
 function login(){let phone=clean(regPhone.value),users=JSON.parse(localStorage.getItem("abeko_users")||"{}"),u=users[phone];if(!u||u.pass!=hash(regPass.value+phone))return alert("Wrong number/password");localStorage.setItem("abeko_user",JSON.stringify({phone:u.phone,email:u.email}));location.reload()}
-function admin(){if(!adminUnlocked){if(prompt("Mr Abeko key")!=ADMIN_KEY)return alert("Wrong key");adminUnlocked=true;renderGames();return}
-let n=prompt("ADMIN:\n1 Generate code\n2 Lock now");if(n=="1"){let phone=prompt("Registered number:"),c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name).join("\n")),d=prompt("Date",addDays(curDay));if(phone&&CATS[c-1])prompt("Send code:",makeCode(phone,CATS[c-1].id,d))}if(n=="2"){adminUnlocked=false;renderGames()}}
+function admin(){
+ if(!adminUnlocked){if(prompt("Mr Abeko key")!=ADMIN_KEY)return alert("Wrong key");adminUnlocked=true;renderGames();return}
+ let n=prompt("ADMIN:\n1 Generate code\n2 Change price\n3 Lock now");
+ if(n=="1"){let phone=prompt("Registered number:"),c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name).join("\n")),d=prompt("Date",addDays(curDay));
+  if(phone&&CATS[c-1])prompt("Send code:",makeCode(phone,CATS[c-1].id,d))}
+ if(n=="2"){let c=prompt(CATS.map((x,i)=>(i+1)+" "+x.name+" "+x.price).join("\n"));
+  if(CATS[c-1]){let price=prompt("New price",CATS[c-1].price);
+   if(price){CATS[c-1].price=price;let saved={};CATS.forEach(x=>saved[x.id]=x.price);
+   localStorage.setItem("abeko_prices",JSON.stringify(saved));renderGames()}}}
+ if(n=="3"){adminUnlocked=false;renderGames()}
+}
 function combos(arr,k,start=0,cur=[],out=[]){if(cur.length==k){out.push([...cur]);return out}for(let i=start;i<arr.length;i++){cur.push(arr[i]);combos(arr,k,i+1,cur,out);cur.pop()}return out}
 function poolFor(cat,date){
  let entries=P.filter(p=>p.date==date);
@@ -86,6 +100,10 @@ function choose(cat,date,used){
  });
  return options[0]?options[0].g:[];
 }
+function saveHistory(date,result){
+ try{let h=JSON.parse(localStorage.getItem("abeko_history")||"{}");
+ h[date]=result;localStorage.setItem("abeko_history",JSON.stringify(h))}catch{}
+}
 function allocate(date){
  if(ALLOC[date])return ALLOC[date];
  let used=new Set(),result={};
@@ -93,58 +111,106 @@ function allocate(date){
   let best=choose(cat,date,used);
   result[cat.id]=best;best.forEach(p=>used.add(p.match));
  });
- ALLOC[date]=result;return result;
+ ALLOC[date]=result;saveHistory(date,result);return result;
 }
 function unlocked(cat,date){
  if(adminUnlocked)return true;
  let u=user();return u&&localStorage.getItem(cat.id+"_"+date)==makeCode(u.phone,cat.id,date);
 }
-function setDay(n){curDay=n;renderTabs();renderGames()}
-function setCat(i){curCat=i;renderTabs();renderGames()}
+function setDay(n){curDay=n;curView="cat";renderTabs();renderGames()}
+function setCat(i){curCat=i;curView="cat";renderTabs();renderGames()}
+function setView(v){curView=v;renderTabs();renderGames()}
 function renderTabs(){
  tabs.innerHTML=
- `<button class="${curDay==0?"on":""}" onclick="setDay(0)">Today</button>
-  <button class="${curDay==1?"on":""}" onclick="setDay(1)">Tomorrow</button>`+
-  CATS.map((c,i)=>`<button class="${curCat==i?"on":""}" onclick="setCat(${i})">${c.name}</button>`).join("");
- bottom.innerHTML=CATS.map((c,i)=>`<button class="${curCat==i?"on":""}" onclick="setCat(${i})">${c.name.replace(" 🔒","")}</button>`).join("")+
- `<button onclick="authBox();scrollTo(0,0)">👤<br>ACCOUNT</button>`;
+ `<button class="${curView=="cat"&&curDay==0?"on":""}" onclick="setDay(0)">Today</button>
+  <button class="${curView=="cat"&&curDay==1?"on":""}" onclick="setDay(1)">Tomorrow</button>
+  <button class="${curView=="all"?"on":""}" onclick="setView('all')">All Games</button>
+  <button class="${curView=="results"?"on":""}" onclick="setView('results')">Results</button>`+
+  CATS.map((c,i)=>`<button class="${curView=="cat"&&curCat==i?"on":""}" onclick="setCat(${i})">${c.name}</button>`).join("");
+ bottom.innerHTML=CATS.map((c,i)=>`<button class="${curView=="cat"&&curCat==i?"on":""}" onclick="setCat(${i})">${c.name.replace(" 🔒","")}</button>`).join("")+
+ `<button class="${curView=="all"?"on":""}" onclick="setView('all')">⚽<br>ALL</button>
+  <button class="${curView=="results"?"on":""}" onclick="setView('results')">📊<br>RESULTS</button>
+  <button onclick="authBox();scrollTo(0,0)">👤<br>ACCOUNT</button>`;
+}
+function card(p,locked){
+ let t=p.match.split(" vs ");
+ return `<div class="card">
+  <span class="league">${p.league}</span>
+  <span class="time">⚽ ${p.date} ${p.time}</span>
+  <div class="teams">
+   <div class="team">${p.homeLogo?`<img src="${p.homeLogo}">`:""}<span>${t[0]}</span></div>
+   <div class="vs">VS</div>
+   <div class="team away"><span>${t[1]||""}</span>${p.awayLogo?`<img src="${p.awayLogo}">`:""}</div>
+  </div>
+  <div class="cols ${locked?"blur":""}">
+   <div><small>Pick</small><br><span class="pick">${p.market}</span></div>
+   <div><small>Research</small><br><b>${p.confidence}%</b></div>
+   <div><small>Score</small><br><b>${p.score||"- : -"}</b></div>
+   <div><small>Odds</small><br><span class="odd">${p.odds.toFixed(2)}</span></div>
+  </div></div>`;
+}
+function filtered(g){
+ let q=search.value.toLowerCase(),lf=leagueFilter.value;
+ return g.filter(p=>(!q||p.match.toLowerCase().includes(q)||p.league.toLowerCase().includes(q))&&(lf=="All Leagues"||p.league==lf));
+}
+function ticketText(){
+ let date=addDays(curDay),cat=CATS[curCat],g=allocate(date)[cat.id]||[];
+ let tot=g.reduce((a,p)=>a*p.odds,1);
+ return `MR ABEKO YENUSU\n${cat.name} ${date}\n\n`+
+ g.map(p=>`${p.match}\n${p.market} @ ${p.odds.toFixed(2)}`).join("\n\n")+
+ `\n\nTotal Odds: ${tot.toFixed(2)}`;
+}
+async function copyTicket(){
+ try{await navigator.clipboard.writeText(ticketText());alert("Copied ✅")}
+ catch{prompt("Copy ticket:",ticketText())}
+}
+function shareTicket(){
+ location.href="https://wa.me/?text="+encodeURIComponent(ticketText());
+}
+function renderAll(){
+ let byMatch={};
+ P.forEach(p=>{if(!byMatch[p.match]||p.confidence>byMatch[p.match].confidence)byMatch[p.match]=p});
+ let g=filtered(Object.values(byMatch)).sort((a,b)=>b.confidence-a.confidence).slice(0,100);
+ games.innerHTML=`<div class="datebar"><span>All Games</span><span>${g.length}</span></div>`+
+ g.map(p=>card(p,false)).join("");
+}
+function renderResults(){
+ let h={};try{h=JSON.parse(localStorage.getItem("abeko_history")||"{}")}catch{}
+ let dates=Object.keys(h).sort().reverse();
+ if(!dates.length){games.innerHTML=`<div class="lock">No results yet. History starts today.</div>`;return}
+ games.innerHTML=dates.map(date=>{
+  return `<div class="datebar"><span>${date}</span><span>Results</span></div>`+
+  CATS.map(cat=>{
+   let g=h[date][cat.id]||[];if(!g.length)return"";
+   let tot=g.reduce((a,p)=>a*p.odds,1);
+   return `<div class="lock"><h3>${cat.name} - ${tot.toFixed(2)}</h3>`+
+   g.map(p=>`<p><b>${p.match}</b><br>${p.market} @ ${p.odds.toFixed(2)}<br>Score: ${p.score||"Pending"}</p>`).join("")+
+   `</div>`;
+  }).join("");
+ }).join("");
 }
 function renderGames(){
+ if(curView=="results"){renderResults();return}
  if(!P.length){games.innerHTML=STATUS||"Loading picks...";return}
+ if(curView=="all"){renderAll();return}
  let date=addDays(curDay),cat=CATS[curCat];
- let g=allocate(date)[cat.id]||[];
- let q=search.value.toLowerCase(),lf=leagueFilter.value;
- g=g.filter(p=>(!q||p.match.toLowerCase().includes(q)||p.league.toLowerCase().includes(q))&&(lf=="All Leagues"||p.league==lf));
+ let g=filtered(allocate(date)[cat.id]||[]);
  let locked=!unlocked(cat,date),tot=g.reduce((a,p)=>a*p.odds,1);
  let html=`<div class="datebar"><span>${date}</span><span>${cat.name}</span></div>`;
- html+=g.map(p=>{
-  let t=p.match.split(" vs ");
-  return `<div class="card">
-   <span class="league">${p.league}</span>
-   <span class="time">⚽ ${p.time}</span>
-   <div class="teams">
-    <div class="team">${p.homeLogo?`<img src="${p.homeLogo}">`:""}<span>${t[0]}</span></div>
-    <div class="vs">VS</div>
-    <div class="team away"><span>${t[1]||""}</span>${p.awayLogo?`<img src="${p.awayLogo}">`:""}</div>
-   </div>
-   <div class="cols ${locked?"blur":""}">
-    <div><small>Pick</small><br><span class="pick">${p.market}</span></div>
-    <div><small>Research</small><br><b>${p.confidence}%</b></div>
-    <div><small>Score</small><br><b>- : -</b></div>
-    <div><small>Odds</small><br><span class="odd">${p.odds.toFixed(2)}</span></div>
-   </div></div>`;
- }).join("");
+ html+=g.map(p=>card(p,locked)).join("");
  if(locked){
   let u=user();
   html+=`<div class="lock"><h2>🔒 ${cat.name}</h2><p><b>${cat.price}</b></p>`+
   (u?`<p>Registered: <b>${u.phone}</b><br>Pay to <b>${PAY}</b></p>
   <input id="txnIn" placeholder="Transaction ID">
-  <button class="unlock" onclick="requestCode()">📲 REQUEST CODE</button>
+  <button class="unlock green" onclick="requestCode()">📲 REQUEST CODE</button>
   <input id="codeIn" placeholder="Code from Mr Abeko">
   <button class="unlock" onclick="unlock()">UNLOCK</button>`
   :`<button class="unlock" onclick="authBox();scrollTo(0,0)">REGISTER FIRST</button>`)+`</div>`;
  }else{
-  html+=`<div class="total">Total Odds: <span>${tot.toFixed(2)}</span> (${g.length} game${g.length==1?"":"s"})</div>`;
+  html+=`<div class="total">Total Odds: <span>${tot.toFixed(2)}</span> (${g.length} game${g.length==1?"":"s"})</div>
+  <button class="unlock dark" onclick="copyTicket()">📋 COPY PICKS</button>
+  <button class="unlock green" onclick="shareTicket()">📲 SHARE WHATSAPP</button>`;
  }
  games.innerHTML=html;
 }
@@ -165,11 +231,10 @@ function normalize(p){
  let time=rawTime.length==5?rawTime:(!isNaN(d)?d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false}):"");
  return{
   match:p.match||((p.home||"")+" vs "+(p.away||"")),
-  league:p.league||"Football",
-  date:date,time:time,
+  league:p.league||"Football",date:date,time:time,
   market:p.market||p.pick||"",
   confidence:Math.round(p.confidence||p.probability||50),
-  odds:+p.odds||1,
+  odds:+p.odds||1,score:p.score||"",
   homeLogo:p.homeLogo||p.home_logo||"",
   awayLogo:p.awayLogo||p.away_logo||""
  };
@@ -178,15 +243,12 @@ async function load(){
  today.textContent=addDays(0);renderTabs();
  try{
   let j=await fetch("picks.json?v="+Date.now()).then(r=>{
-   if(!r.ok)throw new Error(r.status);
-   return r.json();
+   if(!r.ok)throw new Error(r.status);return r.json();
   });
   let arr=Array.isArray(j)?j:(j.picks||j.data||[]);
   P=arr.map(normalize).filter(p=>p.match.includes(" vs ")&&p.odds>1);
   STATUS="picks.json loaded but no valid picks: "+arr.length;
- }catch(e){
-  STATUS="Cannot load picks.json: "+e.message;
- }
+ }catch(e){STATUS="Cannot load picks.json: "+e.message}
  let leagues=[...new Set(P.map(p=>p.league))].sort();
  leagueFilter.innerHTML="<option>All Leagues</option>"+leagues.map(l=>`<option>${l}</option>`).join("");
  renderGames();
