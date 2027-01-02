@@ -1,25 +1,32 @@
-name: Daily Picks
+name: Daily picks
+
 on:
-  workflow_dispatch:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "0 5 * * *"
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: daily-picks
+  cancel-in-progress: false
+
 jobs:
-  picks:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
       - run: python analyse.py
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_KEYS: ${{ secrets.API_FOOTBALL_KEYS }}
       - run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add picks.json
-          git commit -m "Update daily picks" || exit 0
+          git diff --cached --quiet || git commit -m "Update picks"
           git push
