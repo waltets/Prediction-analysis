@@ -42,8 +42,8 @@ input,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px 
 <footer>Predictions are analysis only, not guaranteed. Bet responsibly.</footer>
 <script>
 // CHANGE THESE TO YOUR OWN SECRET CODES
-const MASTER_PIN="2854";
-const PERSONAL_CODE="2856";
+const MASTER_PIN="2468";
+const PERSONAL_CODE="123456";
 const SECRET="AbekoSureTips2027";
 const PAY_NUMBER="0752077397";
 const CATS=[
@@ -59,9 +59,10 @@ const CATS=[
 {id:"akatambula",name:"Akatambula 100+",locked:true},
 {id:"live",name:"🔴 Live",locked:false}
 ];
-const LIVE_LEAGUES=["eng.1","eng.2","eng.3","eng.4","esp.1","esp.2","ita.1","ita.2","ger.1","ger.2","fra.1","fra.2","ned.1","ned.2","por.1","bel.1","sco.1","sco.2","tur.1","aut.1","sui.1","den.1","nor.1","swe.1","usa.1","mex.1","bra.1","arg.1","uefa.champions","uefa.europa","uefa.europa.conf"];
+const LIVE_LEAGUES=["eng.1","eng.2","eng.3","eng.4","esp.1","esp.2","ita.1","ita.2","ger.1","ger.2","fra.1","fra.2","ned.1","ned.2","por.1","bel.1","sco.1","sco.2","tur.1","aut.1","sui.1","den.1","nor.1","swe.1","aus.1","jpn.1","kor.1","chn.1","ind.1","usa.1","mex.1","bra.1","arg.1","uefa.champions","uefa.europa","uefa.europa.conf"];
 let DATA={picks:[],tickets:{}};
 let curDay=0,curCat=0,curView="cat",liveTimer=null;
+let unlockedCats=new Set();
 const tabs=document.getElementById("tabs");
 const content=document.getElementById("content");
 function dates(){return Object.keys(DATA.tickets||{}).sort()}
@@ -74,15 +75,14 @@ function makeCode(phone,cat){
  for(let i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}
  return String(Math.abs(h)%900000+100000);
 }
-function isUnlocked(cat){return localStorage.getItem("unlock_"+cat)==="1"}
+function isUnlocked(cat){return unlockedCats.has(cat)}
 function unlock(cat){
  const phone=document.getElementById("phone").value;
  const code=document.getElementById("code").value.trim();
  if(code===PERSONAL_CODE){
-  CATS.forEach(c=>localStorage.setItem("unlock_"+c.id,"1"));render();
+  CATS.forEach(c=>unlockedCats.add(c.id));render();
  }else if(code===makeCode(phone,cat)){
-  localStorage.setItem("unlock_"+cat,"1");
-  localStorage.setItem("phone",cleanPhone(phone));render();
+  unlockedCats.add(cat);render();
  }else alert("Wrong code for this number");
 }
 function renderTabs(){
@@ -139,7 +139,7 @@ function renderGames(){
    <h3>🔒 ${cat.name} Locked</h3><p>Pay on Mobile Money:</p>
    <div class="pay">${PAY_NUMBER}</div>
    <p>After paying, send proof on WhatsApp with your number. You will receive a code for this category.</p>
-   <input id="phone" placeholder="Your phone number e.g. 0752..." value="${localStorage.getItem("phone")||""}">
+   <input id="phone" placeholder="Your phone number e.g. 0752...">
    <input id="code" placeholder="Enter unlock code">
    <button class="btn" onclick="unlock('${cat.id}')">Unlock ${cat.name}</button>
   </div><div class="blur">${html}</div>`;
