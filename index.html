@@ -32,12 +32,12 @@ nav button.on{color:#f5b301}
 <input id="search" placeholder="Search team or league..." oninput="renderGames()">
 <select id="leagueFilter" onchange="renderGames()"><option>All Leagues</option></select>
 <div id="auth"></div>
-<div id="games">Loading games...</div>
+<div id="games">Researching games...</div>
 </div>
 <nav id="bottom"></nav>
 <script>
 const PAY="0752077397",ADMIN_KEY="2027",SECRET="ABEKO_SECRET_CHANGE_ME";
-let P=[],adminUnlocked=false,ALLOC={},curCat=0,curDay=0,FUTURE=[];
+let P=[],adminUnlocked=false,ALLOC={},curCat=0,curDay=0,FUTURE=[],STATUS="";
 let CATS=[
 {id:"sure3",name:"Sure 3",price:"UGX 6,000",target:3,count:2},
 {id:"odd2",name:"Odd 2 🔒",price:"UGX 1,000",target:2,count:2},
@@ -70,8 +70,7 @@ function poolFor(cat,date){
 function choose(cat,date,used){
  let pool=poolFor(cat,date);
  let all=combos(pool,Math.min(cat.count,pool.length)).map(g=>({
-  g,
-  tot:g.reduce((a,p)=>a*p.odds,1),
+  g,tot:g.reduce((a,p)=>a*p.odds,1),
   conf:g.reduce((a,p)=>a+p.confidence,0)/g.length,
   reused:g.some(p=>used.has(p.match))
  }));
@@ -81,8 +80,8 @@ function choose(cat,date,used){
  options.sort((a,b)=>{
   let ea=a.tot>=cat.target?a.tot-cat.target:100+(cat.target-a.tot);
   let eb=b.tot>=cat.target?b.tot-cat.target:100+(cat.target-b.tot);
-  let bucketA=Math.floor(ea/0.15),bucketB=Math.floor(eb/0.15);
-  if(bucketA!=bucketB)return bucketA-bucketB;
+  let ba=Math.floor(ea/0.15),bb=Math.floor(eb/0.15);
+  if(ba!=bb)return ba-bb;
   return b.conf-a.conf;
  });
  return options[0]?options[0].g:[];
@@ -111,7 +110,7 @@ function renderTabs(){
  `<button onclick="authBox();scrollTo(0,0)">👤<br>ACCOUNT</button>`;
 }
 function renderGames(){
- if(!P.length){games.innerHTML="Loading games...";return}
+ if(!P.length){games.innerHTML=STATUS||"Researching games...";return}
  let date=addDays(curDay),cat=CATS[curCat];
  let g=allocate(date)[cat.id]||[];
  let q=search.value.toLowerCase(),lf=leagueFilter.value;
@@ -130,7 +129,7 @@ function renderGames(){
    </div>
    <div class="cols ${locked?"blur":""}">
     <div><small>Pick</small><br><span class="pick">${p.market}</span></div>
-    <div><small>Status</small><br><b>Pending</b></div>
+    <div><small>Research</small><br><b>${p.confidence}%</b></div>
     <div><small>Score</small><br><b>- : -</b></div>
     <div><small>Odds</small><br><span class="odd">${p.odds.toFixed(2)}</span></div>
    </div></div>`;
@@ -160,7 +159,7 @@ function unlock(){
  }else alert("Wrong code ❌");
 }
 function pois(k,l){let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-l)*Math.pow(l,k)/f}
-function markets(lh,la){
+function markets(lh,la,hs,as){
  let p={};let add=(m,ok,pr)=>{if(ok)p[m]=(p[m]||0)+pr};
  for(let h=0;h<10;h++)for(let a=0;a<10;a++){
   let pr=pois(h,lh)*pois(a,la),t=h+a;
@@ -182,26 +181,74 @@ function markets(lh,la){
  }
  let tot=p["1 Win"]+p["2 Win"];
  p["Home DNB"]=p["1 Win"]/tot;p["Away DNB"]=p["2 Win"]/tot;
+ if(hs.n&&as.n){
+  let overRate=(hs.over25/hs.n+as.over25/as.n)/2;
+  let bttsRate=(hs.btts/hs.n+as.btts/as.n)/2;
+  p["Over 2.5"]=p["Over 2.5"]*0.65+overRate*0.35;
+  p["Under 2.5"]=1-p["Over 2.5"];
+  p["BTTS"]=p["BTTS"]*0.65+bttsRate*0.35;
+  p["BTTS No"]=1-p["BTTS"];
+ }
  return p;
 }
 async function sportsDay(offset){
  let date=addDays(offset);
  try{
-  let j=await fetch(`https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${date}&s=Soccer`).then(r=>r.json());
+  let j=await fetch(`https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${date}&s=Soccer`).then(r=>r.json());
   return j.events||[];
  }catch{return[]}
 }
-function buildPicks(stats){
- let out=[];
+function newStats(){return{n:0,gf:0,ga:0,pts:0,wgf:0,wga:0,w:0,
+ home:{n:0,gf:0,ga:0},away:{n:0,gf:0,ga:0},over25:0,btts:0}}
+function dummyStats(){let s=newStats();s.n=3;s.gf=4;s.ga=4;s.pts=4;
+ s.wgf=4;s.wga=4;s.w=3;s.home={n:2,gf:3,ga:2};s.away={n:1,gf:1,ga:2};
+ s.over25=1;s.btts=1;return s}
+function buildStats(past){
+ let stats={},leagueGoals={},leagueGames={};
+ past.forEach(e=>{
+  if(e.intHomeScore===null||e.intHomeScore===undefined||e.intHomeScore==="")return;
+  let hg=+e.intHomeScore,ag=+e.intAwayScore;
+  let daysAgo=Math.max(0,(Date.now()-new Date(e.dateEvent))/86400000);
+  let weight=Math.exp(-daysAgo/35);
+  leagueGoals[e.strLeague]=(leagueGoals[e.strLeague]||0)+hg+ag;
+  leagueGames[e.strLeague]=(leagueGames[e.strLeague]||0)+1;
+  [[e.strHomeTeam,hg,ag,"home"],[e.strAwayTeam,ag,hg,"away"]].forEach(([name,gf,ga,side])=>{
+   let s=stats[name]=stats[name]||newStats();
+   s.n++;s.gf+=gf;s.ga+=ga;
+   s.wgf+=gf*weight;s.wga+=ga*weight;s.w+=weight;
+   s.pts+=gf>ga?3:gf==ga?1:0;
+   s[side].n++;s[side].gf+=gf;s[side].ga+=ga;
+   if(hg+ag>2)s.over25++;
+   if(hg>0&&ag>0)s.btts++;
+  });
+ });
+ return{stats,leagueGoals,leagueGames};
+}
+function buildPicks(data,minGames){
+ let out=[],{stats,leagueGoals,leagueGames}=data;
  FUTURE.forEach(e=>{
   if(e.intHomeScore!==null&&e.intHomeScore!==undefined&&e.intHomeScore!=="")return;
-  let hn=e.strHomeTeam,an=e.strAwayTeam,hs=stats[hn],as=stats[an];
-  let lh=1.45,la=1.15;
-  if(hs&&as&&hs.n>=2&&as.n>=2){
-   lh=Math.max(.25,Math.min(3.2,((hs.gf/hs.n)+(as.ga/as.n))/2*1.12));
-   la=Math.max(.2,Math.min(3,((as.gf/as.n)+(hs.ga/hs.n))/2*.92));
-  }
-  Object.entries(markets(lh,la)).forEach(([market,pr])=>{
+  let hn=e.strHomeTeam,an=e.strAwayTeam;
+  let hs=stats[hn]||dummyStats(),as=stats[an]||dummyStats();
+  if(minGames>0&&((stats[hn]?.n||0)<minGames||(stats[an]?.n||0)<minGames))return;
+  let leagueAvg=leagueGames[e.strLeague]>=8
+   ?leagueGoals[e.strLeague]/leagueGames[e.strLeague]/2:1.35;
+  leagueAvg=Math.max(1.05,Math.min(1.7,leagueAvg));
+  let homeAttack=hs.home.n>=2
+   ?(hs.home.gf/hs.home.n)*0.6+(hs.wgf/hs.w)*0.4:hs.wgf/hs.w;
+  let awayDefence=as.away.n>=2
+   ?(as.away.ga/as.away.n)*0.6+(as.wga/as.w)*0.4:as.wga/as.w;
+  let awayAttack=as.away.n>=2
+   ?(as.away.gf/as.away.n)*0.6+(as.wgf/as.w)*0.4:as.wgf/as.w;
+  let homeDefence=hs.home.n>=2
+   ?(hs.home.ga/hs.home.n)*0.6+(hs.wga/hs.w)*0.4:hs.wga/hs.w;
+  let formDiff=(hs.pts/hs.n-as.pts/as.n)*0.06;
+  let lh=leagueAvg*(homeAttack/leagueAvg)*(awayDefence/leagueAvg)*1.10;
+  let la=leagueAvg*(awayAttack/leagueAvg)*(homeDefence/leagueAvg)*0.92;
+  lh*=1+formDiff;la*=1-formDiff;
+  lh=Math.max(.25,Math.min(3.2,lh));
+  la=Math.max(.2,Math.min(3,la));
+  Object.entries(markets(lh,la,hs,as)).forEach(([market,pr])=>{
    let odds=1/pr;
    if(odds>=1.20&&odds<=3.20&&pr>=.31)out.push({
     match:hn+" vs "+an,league:e.strLeague||"Football",
@@ -217,22 +264,27 @@ async function load(){
  today.textContent=addDays(0);renderTabs();
  let futureResults=await Promise.all([0,1].map(sportsDay));
  FUTURE=futureResults.flat();
- P=buildPicks({});ALLOC={};
+ STATUS=`Found ${FUTURE.length} games. Researching...`;
+ games.innerHTML=STATUS;
+ let offsets=[];for(let i=-45;i<0;i+=3)offsets.push(i);
+ let past=[];
+ for(let i=0;i<offsets.length;i+=5){
+  let batch=await Promise.all(offsets.slice(i,i+5).map(sportsDay));
+  past.push(...batch.flat());
+  games.innerHTML=`Found ${FUTURE.length} games. Researching ${Math.min(i+5,offsets.length)}/${offsets.length}...`;
+ }
+ let data=buildStats(past);
+ P=[];
+ for(let min of [3,2,1,0]){
+  P=buildPicks(data,min);
+  let matches=new Set(P.map(p=>p.match)).size;
+  if(matches>=12)break;
+ }
+ ALLOC={};
+ STATUS=`No picks. Future games: ${FUTURE.length}, past games: ${past.length}`;
  let leagues=[...new Set(P.map(p=>p.league))].sort();
  leagueFilter.innerHTML="<option>All Leagues</option>"+leagues.map(l=>`<option>${l}</option>`).join("");
  renderGames();
- let offsets=[];for(let i=-30;i<0;i+=3)offsets.push(i);
- let pastResults=await Promise.all(offsets.map(sportsDay));
- let stats={};
- pastResults.flat().forEach(e=>{
-  if(e.intHomeScore===null||e.intHomeScore===undefined||e.intHomeScore==="")return;
-  [[e.strHomeTeam,+e.intHomeScore,+e.intAwayScore],
-   [e.strAwayTeam,+e.intAwayScore,+e.intHomeScore]].forEach(([name,gf,ga])=>{
-   let s=stats[name]=stats[name]||{gf:0,ga:0,n:0};
-   s.gf+=gf;s.ga+=ga;s.n++;
-  });
- });
- P=buildPicks(stats);ALLOC={};renderGames();
 }
 load();
 </script></body></html>
